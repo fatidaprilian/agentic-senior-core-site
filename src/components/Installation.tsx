@@ -7,24 +7,24 @@ const steps = [
     number: "01",
     title: "Install package",
     body: "Install the global CLI once so asc, agentic-senior-core, and ascx are available.",
-    command: "npm install -g @ryuenn3123/agentic-senior-core",
+    command: "npm install -g @ryuenn3123/agentic-senior-core@latest",
   },
   {
     number: "02",
-    title: "Native plugin",
-    body: "For Codex CLI, install the plugin so rules load through SessionStart hooks.",
-    command: "codex plugins install agentic-senior-core",
+    title: "System-wide setup",
+    body: "Automatically configure all 23+ supported IDEs and Agents at once across your entire system.",
+    command: "asc global --all",
   },
   {
     number: "03",
-    title: "IDE adapters",
-    body: "For instruction-tier IDEs, generate one rules file in the current project.",
+    title: "Project adapter & hook",
+    body: "For project-specific scopes, generate adapter rules and install the universal Git pre-commit hook.",
     command: "asc adapter --all",
   },
   {
     number: "04",
     title: "Verify setup",
-    body: "Detect installed hosts and get host-specific install hints.",
+    body: "Detect installed AI hosts, active hooks, and verify enforcement status.",
     command: "asc status",
   },
 ];
@@ -76,23 +76,22 @@ export default function Installation() {
             viewport={{ once: true, amount: 0.35 }}
             transition={{ duration: 0.3 }}
           >
-            <span className="label-mono">Quick Start</span>
             <h2
               className="heading-lg"
-              style={{ marginTop: 10, marginBottom: 14 }}
+              style={{ marginBottom: 14 }}
             >
               Install once, route by host.
             </h2>
             <p className="text-lead">
               Terminal agents use plugin bundles with hooks. IDE agents use one
-              adapter file per project. v4 projects can clean old bridge files
-              with <code>asc clean</code>.
+              adapter file per project. Universal Git pre-commit hooks enforce
+              duplicate checking across all hosts.
             </p>
             <div
               className="neo-card"
               style={{ marginTop: 28, padding: 18, display: "inline-block" }}
             >
-              <div className="heading-md">v5</div>
+              <div className="heading-md" style={{ fontVariantNumeric: "tabular-nums" }}>v6</div>
               <div className="label-mono" style={{ marginTop: 8 }}>
                 universal plugin system
               </div>

@@ -53,8 +53,8 @@ export default function Footer() {
           }}
         >
           <span className="label-mono">(c) {year} MIT License</span>
-          <span className="label-mono">
-            Synced with Agentic-Senior-Core v5.4.0
+          <span className="label-mono" style={{ fontVariantNumeric: "tabular-nums" }}>
+            Synced with Agentic-Senior-Core v6.16.0
           </span>
         </div>
       </div>

@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import { Check, Copy, ExternalLink } from "lucide-react";
 import { motion } from "motion/react";
 
-const INSTALL_COMMAND = "npm install -g @ryuenn3123/agentic-senior-core";
-const FALLBACK_VERSION = "v5.4.0";
+const INSTALL_COMMAND = "npm install -g @ryuenn3123/agentic-senior-core@latest";
+const FALLBACK_VERSION = "v6.16.0";
 
 type NpmLatestResponse = {
   version?: string;
@@ -56,7 +56,7 @@ export default function Hero() {
     <section
       id="top"
       style={{
-        minHeight: "calc(92vh - 64px)",
+        minHeight: "calc(92dvh - 64px)",
         display: "flex",
         alignItems: "flex-start",
         paddingBlock: "clamp(44px, 7vw, 84px)",
@@ -87,7 +87,9 @@ export default function Hero() {
             <h1 className="display-hero">
               Agentic
               <br />
-              Senior Core
+              Senior
+              <br />
+              Core
             </h1>
 
             <p className="text-lead">
@@ -123,7 +125,7 @@ export default function Hero() {
               padding: "clamp(20px, 3vw, 32px)",
               display: "flex",
               flexDirection: "column",
-              gap: 22,
+              gap: 20,
             }}
             aria-label="Quick install command"
           >
@@ -135,45 +137,35 @@ export default function Hero() {
                 gap: 16,
               }}
             >
-              <span className="label-mono">Start here</span>
+              <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+                <span className="badge">NPM Package</span>
+                <span className="badge badge-live">{version}</span>
+              </div>
               <img
                 src="/logo.png"
-                alt=""
-                width="56"
-                height="56"
+                alt="Agentic Senior Core Logo"
+                width="48"
+                height="48"
                 style={{
-                  width: 56,
-                  height: 56,
+                  width: 48,
+                  height: 48,
                   objectFit: "cover",
-                  border: "3px solid var(--border-strong)",
+                  border: "2px solid var(--border-strong)",
                   background: "var(--bg-surface)",
                 }}
               />
             </div>
 
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                gap: 16,
-              }}
-            >
-              <span className="badge">NPM package</span>
-              <span className="badge badge-live">{version}</span>
-            </div>
-
             <h2 className="heading-md">
-              One global package, many agent surfaces.
+              One global package, 23+ agent surfaces.
             </h2>
             <p className="text-body">
-              Ships native plugin bundles for terminal agents, adapter files for
-              IDE agents, on-demand skills, command metadata, ASCX, and an MCP
-              stdio server.
+              Delivers native plugin hooks, project adapters, 6 on-demand skills,
+              universal Git pre-commit enforcement, and ASCX output compression.
             </p>
 
             <div className="command-box">
-              <code>{INSTALL_COMMAND}</code>
+              <code title={INSTALL_COMMAND}>{INSTALL_COMMAND}</code>
               <button
                 type="button"
                 onClick={handleCopy}
@@ -203,9 +195,20 @@ export default function Hero() {
               </button>
             </div>
 
-            <div className="neo-card-soft" style={{ padding: 16 }}>
-              <div className="label-mono" style={{ marginBottom: 8 }}>
-                What it adds
+            <div
+              style={{
+                borderTop: "2px solid var(--border-strong)",
+                paddingTop: 16,
+                display: "flex",
+                flexDirection: "column",
+                gap: 8,
+              }}
+            >
+              <div
+                className="label-mono"
+                style={{ color: "var(--text-primary)" }}
+              >
+                Included Capabilities
               </div>
               <ul
                 style={{
@@ -213,11 +216,13 @@ export default function Hero() {
                   color: "var(--text-muted)",
                   display: "grid",
                   gap: 6,
+                  fontSize: "0.9rem",
                 }}
               >
-                <li>AGENTS.md always-on rules</li>
-                <li>/asc-review, /asc-audit, /asc-refactor</li>
-                <li>asc adapter, asc status, ascx wrapper</li>
+                <li>AGENTS.md core rules (~1.2k tokens)</li>
+                <li>6 on-demand meta-skills (/asc, /asc-review, ...)</li>
+                <li>Universal Git pre-commit hook (jscpd dedup)</li>
+                <li>asc global, asc status, and ascx wrapper</li>
               </ul>
             </div>
           </motion.aside>

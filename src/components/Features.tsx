@@ -4,26 +4,26 @@ const features = [
   {
     code: "PLUG-001",
     title: "Plugin-tier delivery",
-    body: "Claude Code, Codex CLI, Copilot CLI, Gemini CLI, Devin, Hermes, OpenCode, OpenClaw, and Antigravity get native plugin or extension surfaces.",
+    body: "Claude Code, Antigravity IDE, Copilot CLI, Gemini CLI, Cursor, Windsurf, Zed, Devin, and 23+ hosts get native plugin, extension, or adapter surfaces.",
     metric: "23+ hosts",
   },
   {
     code: "CORE-001",
-    title: "Small always-on core",
-    body: "AGENTS.md stays around 1,200 tokens and keeps the decision ladder, security floor, testing stance, and response compactness active.",
+    title: "Decision ladder core",
+    body: "AGENTS.md stays around 1,200 tokens: Decision Ladder, OWASP ASVS v5 security floor, testing baseline, and compact response style active on every turn.",
     metric: "~1.2k tokens",
   },
   {
     code: "SKIL-001",
-    title: "Skills and commands",
-    body: "Detailed review, audit, refactor, and adapter workflows live in skills and /asc-* commands, so long procedures load only when invoked.",
-    metric: "on demand",
+    title: "6 on-demand skills",
+    body: "Deep review, development, test, reference, UI engineering, and repository governance procedures load only when invoked via /asc-* meta-commands.",
+    metric: "6 skills",
   },
   {
-    code: "ASCX-001",
-    title: "Output compression",
-    body: "ascx wraps commands such as git status, npm test, npm run build, tsc, rg, and npm install to preserve evidence while cutting noisy output.",
-    metric: "safe tee",
+    code: "HOOK-001",
+    title: "Deterministic git gate",
+    body: "Universal Git pre-commit hook runs jscpd token-level dedup & typed ESLint auto-fix; ascx wrapper compresses noisy test and build logs by 80-90%.",
+    metric: "mechanical",
   },
 ];
 
@@ -38,17 +38,16 @@ export default function Features() {
           transition={{ duration: 0.3 }}
           style={{ maxWidth: 680, marginBottom: 28 }}
         >
-          <span className="label-mono">Capabilities</span>
           <h2
             className="heading-lg"
-            style={{ marginTop: 10, marginBottom: 14 }}
+            style={{ marginBottom: 14 }}
           >
-            Current product surface
+            Universal Capabilities
           </h2>
           <p className="text-lead">
-            The repo is now a universal plugin package: short rules always on,
-            longer workflows on demand, and utilities for setup, cleanup, status,
-            MCP, and token-aware command output.
+            Dual-enforcement architecture: lightweight rules always on,
+            6 meta-skills on demand, universal Git pre-commit gating, and
+            token-aware command compression.
           </p>
         </motion.div>
 
@@ -100,10 +99,21 @@ export default function Features() {
               </h3>
               <p className="text-body">{feature.body}</p>
               <div
-                className="neo-card-soft"
-                style={{ marginTop: "auto", padding: 12 }}
+                style={{
+                  marginTop: "auto",
+                  paddingTop: 14,
+                  borderTop: "2px solid var(--border-strong)",
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                }}
               >
-                <span className="label-mono">{feature.metric}</span>
+                <span className="label-mono" style={{ color: "var(--text-muted)" }}>
+                  Specification
+                </span>
+                <span className="badge badge-live" style={{ minHeight: 24, fontSize: "0.68rem" }}>
+                  {feature.metric}
+                </span>
               </div>
             </motion.article>
           ))}

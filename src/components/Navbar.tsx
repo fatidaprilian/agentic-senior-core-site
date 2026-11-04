@@ -44,9 +44,9 @@ export default function Navbar() {
           <span>ASC</span>
           <span
             className="badge badge-live"
-            style={{ minHeight: 24, fontSize: "0.66rem" }}
+            style={{ minHeight: 24, fontSize: "0.66rem", fontVariantNumeric: "tabular-nums" }}
           >
-            v5.4
+            v6.16
           </span>
         </a>
 

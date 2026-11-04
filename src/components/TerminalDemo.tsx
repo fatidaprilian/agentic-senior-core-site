@@ -3,15 +3,15 @@ import { motion } from "motion/react";
 
 const statusLines = [
   "$ asc status",
-  "Agentic Senior Core -- Host Status",
+  "Agentic Senior Core -- Host Status (v6.16.0)",
   "",
-  "  [x] Codex CLI          (plugin)   detected",
-  "      Install: codex plugins install agentic-senior-core",
+  "  [x] Claude Code        (plugin)   detected",
+  "  [x] Antigravity IDE    (plugin)   detected (hard-block: active)",
   "  [x] Cursor             (adapter)  detected",
-  "      Install: asc adapter --cursor",
+  "  [x] Git Pre-Commit     (hook)     installed (jscpd active)",
   "",
-  'Plugin hosts get always-on rules via SessionStart hook.',
-  'Adapter hosts need one file per project via "asc adapter".',
+  "Plugin hosts enforce always-on rules & mechanical hooks.",
+  "Adapter hosts use project rules & deterministic pre-commit gate.",
 ];
 
 const ascxLines = [
@@ -23,6 +23,7 @@ const ascxLines = [
   "exit: 0",
   "classification: compressible",
   "filter: npm-test",
+  "reduction: 90.99%",
   "raw_output: none",
 ];
 
@@ -35,15 +36,14 @@ export default function TerminalDemo() {
       <div className="container">
         <div className="grid-12" style={{ alignItems: "start" }}>
           <div className="col-5">
-            <span className="label-mono">CLI</span>
             <h2
               className="heading-lg"
-              style={{ marginTop: 10, marginBottom: 14 }}
+              style={{ marginBottom: 14 }}
             >
               Setup checks and quieter output.
             </h2>
             <p className="text-lead">
-              <code>asc status</code> reports detected hosts and install hints.{" "}
+              <code>asc status</code> reports detected hosts and active gates.{" "}
               <code>ascx</code> wraps noisy commands and keeps evidence in a
               compact footer.
             </p>
@@ -53,7 +53,7 @@ export default function TerminalDemo() {
               onClick={() => setShowStatus((value) => !value)}
               style={{ marginTop: 24 }}
             >
-              Show {showStatus ? "ASCX" : "Status"}
+              Switch to {showStatus ? "ASCX output" : "Status check"}
             </button>
           </div>
 
