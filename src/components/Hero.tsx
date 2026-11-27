@@ -36,8 +36,8 @@ export default function Hero({ version, status }: HeroProps) {
               <span className="badge badge-live">
                 {statusLabel} · {version}
               </span>
-              <span className="badge badge-violet">23+ Hosts</span>
-              <span className="badge">9 Plugins · 14 Adapters</span>
+              <span className="badge badge-violet">Plugin + Adapter</span>
+              <span className="badge">8 Skills</span>
             </div>
 
             <h1 className="display-hero">
@@ -117,7 +117,7 @@ export default function Hero({ version, status }: HeroProps) {
             </div>
 
             <h2 className="heading-md">
-              One global package, 23+ agent surfaces.
+              One global package, plugin + adapter delivery.
             </h2>
             <p className="text-body">
               Ships 65-line canonical core rules, 7 default skills plus opt-in
@@ -156,7 +156,7 @@ export default function Hero({ version, status }: HeroProps) {
               >
                 <li>65-line canonical core rules (~1.5k tokens)</li>
                 <li>7 default skills + opt-in /asc-pentest</li>
-                <li>Antigravity, Claude, Codex &amp; Copilot hooks</li>
+                <li>Antigravity, Codex, OpenCode &amp; Kilo hooks</li>
                 <li>asc global, asc profile, asc preview &amp; ascx</li>
               </ul>
             </div>

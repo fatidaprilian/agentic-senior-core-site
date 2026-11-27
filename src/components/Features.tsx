@@ -1,9 +1,9 @@
 const features = [
   {
     code: "PLUG-001",
-    title: "Two-tier host delivery",
-    body: "Supports 9 plugin-capable hosts (Claude Code, Antigravity, Codex, Copilot CLI, Gemini, OpenCode, Devin, Hermes, OpenClaw) and 14 instruction-tier editors.",
-    metric: "23+ hosts",
+    title: "Plugin + adapter delivery",
+    body: "Ships one universal bundle for native plugin hosts (Antigravity, Codex, Gemini CLI, Hermes, OpenCode, Kilo Code) plus global and per-project adapters for major editors.",
+    metric: "plugin + adapter",
   },
   {
     code: "CORE-001",

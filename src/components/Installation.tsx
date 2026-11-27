@@ -57,7 +57,7 @@ export default function Installation({
                 {shortVersion}
               </div>
               <div className="label-mono" style={{ marginTop: 8 }}>
-                9 plugin hosts · 14 adapters
+                Plugin + adapter system
               </div>
             </div>
           </div>

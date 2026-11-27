@@ -6,7 +6,7 @@ This project implements the public landing page for **Agentic-Senior-Core**, the
 
 The current source repo is a two-tier universal plugin and adapter system. The site should:
 
-1. Explain the v6.26.0 product surface: 65-line canonical core rules (`~1.5k tokens`), 9 plugin-capable hosts, 14 instruction-tier editors, 8 domain skills (`7 default + 1 opt-in /asc-pentest`), mechanical lifecycle hooks, out-of-repo `asc profile`, headless `asc preview`, and prompt-cache-safe `ascx`.
+1. Explain the v6.26.0 product surface: 65-line canonical core rules (`~1.5k tokens`), plugin-capable hosts and instruction-tier editors (Plugin + Adapter), 8 domain skills (`7 default + 1 opt-in /asc-pentest`), mechanical lifecycle hooks, out-of-repo `asc profile`, headless `asc preview`, and prompt-cache-safe `ascx`.
 2. Provide copyable setup commands grounded in the README and CLI: global npm install, `asc global --all`, `asc adapter --all`, and `asc status`.
 3. Show compact CLI samples matching the real output of `asc status` and `ascx`.
 4. Link directly to the source repository docs for installation, architecture, configuration, and grounding.

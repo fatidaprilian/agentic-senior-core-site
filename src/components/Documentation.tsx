@@ -4,12 +4,12 @@ import { GITHUB_REPO_URL } from "../constants/release";
 const docs = [
   [
     "Installation & Hosts",
-    "Setup commands and enforcement matrix for 9 plugin-capable hosts and 14 instruction-tier editors.",
+    "Setup commands and enforcement matrix for plugin-capable hosts and instruction-tier editors.",
     `${GITHUB_REPO_URL}/blob/main/docs/INSTALLATION.md`,
   ],
   [
     "Architecture & Hooks",
-    "Two-tier architecture, Antigravity/Claude/Codex hooks, 8 domain skills, and cache-safety invariants.",
+    "Two-tier architecture, Antigravity/Codex/OpenCode hooks, 8 domain skills, and cache-safety invariants.",
     `${GITHUB_REPO_URL}/blob/main/docs/architecture.md`,
   ],
   [
@@ -67,16 +67,16 @@ const groups = {
       "Native plugin with SessionStart, PreToolUse, PreInvocation, PostInvocation, and Stop verification gates across App, IDE, and CLI.",
     ],
     [
-      "Claude Code, Codex & Copilot CLI",
-      "Plugin hooks enforce dependency gates, duplicate code checks, and session rule injection without per-project files.",
+      "Codex CLI & Extension",
+      "Plugin bundle and lifecycle hooks (.codex-plugin/ and hooks/hooks.json) installed globally via asc global --codex.",
     ],
     [
-      "OpenCode, Gemini, Devin, Hermes, OpenClaw",
-      "Native plugin manifests, slash commands, and extension hooks across terminal and autonomous agent runtimes.",
+      "Gemini CLI, Hermes, OpenCode & Kilo",
+      "Native extension and plugin manifests (gemini-extension.json, plugin.yaml, and JS plugins) shipped in the npm package.",
     ],
     [
-      "14 Instruction-Tier Editors",
-      "Global user rules or single-file project adapters for Cursor, Windsurf, Cline, Copilot, Kiro, Continue, Zed, Aider, Kilo, Roo, and OpenHands.",
+      "Editor Adapters",
+      "Global user rules or single-file project adapters for Cursor, Devin Desktop, Windsurf, Cline, Copilot, Kiro, Continue, Zed, Aider, Roo Code, and OpenHands.",
     ],
   ],
   Utilities: [
