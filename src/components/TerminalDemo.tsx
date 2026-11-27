@@ -1,68 +1,86 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 
+type CliTab = "status" | "ascx";
+
 const statusLines = [
   "$ asc status",
-  "Agentic Senior Core -- Host Status (v6.16.0)",
+  "Agentic Senior Core -- Host Status",
   "",
   "  [x] Claude Code        (plugin)   detected",
-  "  [x] Antigravity IDE    (plugin)   detected (hard-block: active)",
+  "      Install: claude plugin add fatidaprilian/Agentic-Senior-Core",
+  "  [x] Antigravity        (plugin)   detected",
+  "      Install: agy plugin install https://github.com/fatidaprilian/Agentic-Senior-Core.git",
+  "  [x] OpenCode           (plugin)   detected",
+  "      Install: asc global --opencode (or asc adapter --opencode)",
   "  [x] Cursor             (adapter)  detected",
-  "  [x] Git Pre-Commit     (hook)     installed (jscpd active)",
+  "      Install: asc adapter --cursor",
   "",
-  "Plugin hosts enforce always-on rules & mechanical hooks.",
-  "Adapter hosts use project rules & deterministic pre-commit gate.",
+  "Plugin hosts get always-on rules via SessionStart hook.",
+  'Adapter hosts need one file per project via "asc adapter".',
 ];
 
 const ascxLines = [
   "$ ascx npm test",
   "PASS tests/adapter.test.mjs",
+  "PASS tests/ascx-runtime.test.mjs",
+  "PASS tests/host-parity.test.mjs",
+  "# tests 142 | pass 142 | fail 0",
   "",
-  "[ascx]",
-  "command: npm test",
-  "exit: 0",
-  "classification: compressible",
-  "filter: npm-test",
-  "reduction: 90.99%",
-  "raw_output: none",
+  "[ascx: npm-test | exit 0 | 4820->434t (-91%)]",
+];
+
+const tabs: Array<{ id: CliTab; label: string }> = [
+  { id: "status", label: "asc status" },
+  { id: "ascx", label: "ascx" },
 ];
 
 export default function TerminalDemo() {
-  const [showStatus, setShowStatus] = useState(true);
-  const lines = showStatus ? statusLines : ascxLines;
+  const [activeTab, setActiveTab] = useState<CliTab>("status");
+  const lines = activeTab === "status" ? statusLines : ascxLines;
 
   return (
     <section id="demo" className="section" aria-label="CLI Demo">
       <div className="container">
         <div className="grid-12" style={{ alignItems: "start" }}>
           <div className="col-5">
-            <h2
-              className="heading-lg"
-              style={{ marginBottom: 14 }}
-            >
+            <h2 className="heading-lg" style={{ marginBottom: 14 }}>
               Setup checks and quieter output.
             </h2>
             <p className="text-lead">
-              <code>asc status</code> reports detected hosts and active gates.{" "}
-              <code>ascx</code> wraps noisy commands and keeps evidence in a
-              compact footer.
+              <code>asc status</code> lists detected hosts and exact install
+              commands. <code>ascx</code> passes short outputs verbatim for
+              prompt-cache safety and filters verbose runs into a compact
+              single-line footer.
             </p>
-            <button
-              type="button"
-              className="btn btn-primary"
-              onClick={() => setShowStatus((value) => !value)}
+            <div
+              className="tab-list"
+              role="tablist"
+              aria-label="CLI sample mode"
               style={{ marginTop: 24 }}
             >
-              Switch to {showStatus ? "ASCX output" : "Status check"}
-            </button>
+              {tabs.map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  id={`cli-tab-${tab.id}`}
+                  aria-selected={activeTab === tab.id}
+                  aria-controls="cli-tabpanel"
+                  className="tab-btn"
+                  onClick={() => setActiveTab(tab.id)}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
           </div>
 
-          <motion.div
+          <div
+            id="cli-tabpanel"
+            role="tabpanel"
+            aria-labelledby={`cli-tab-${activeTab}`}
             className="col-7 neo-card"
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.28 }}
             style={{ overflow: "hidden", minWidth: 0 }}
           >
             <div
@@ -79,44 +97,33 @@ export default function TerminalDemo() {
               <span className="label-mono">CLI sample</span>
               <span
                 className={
-                  showStatus ? "badge badge-live" : "badge badge-violet"
+                  activeTab === "status"
+                    ? "badge badge-live"
+                    : "badge badge-violet"
                 }
               >
-                {showStatus ? "STATUS" : "ASCX"}
+                {activeTab === "status" ? "STATUS" : "ASCX"}
               </span>
             </div>
-            <pre
-              style={{
-                margin: 0,
-                padding: 22,
-                minHeight: 260,
-                background: "#111111",
-                color: "#f7f8fb",
-                overflowX: "auto",
-                maxWidth: "100%",
-                fontFamily: "var(--font-mono)",
-                fontSize: "clamp(0.76rem, 1.5vw, 0.88rem)",
-                lineHeight: 1.9,
-              }}
-            >
+            <pre className="terminal-body">
               {lines.map((line, index) => (
                 <motion.div
-                  key={`${showStatus}-${line}`}
+                  key={`${activeTab}-${index}`}
                   initial={{ opacity: 0, y: 4 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.16, delay: index * 0.035 }}
+                  transition={{ duration: 0.16, delay: index * 0.03 }}
                   style={{
                     color:
-                      line.startsWith("  [x]") || line.startsWith("[ascx]")
+                      line.startsWith("  [x]") || line.startsWith("[ascx:")
                         ? "var(--accent-live)"
                         : "inherit",
                   }}
                 >
-                  {line}
+                  {line || " "}
                 </motion.div>
               ))}
             </pre>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

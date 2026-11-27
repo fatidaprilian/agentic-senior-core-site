@@ -1,4 +1,6 @@
-export default function Footer() {
+import { GITHUB_REPO_URL } from "../constants/release";
+
+export default function Footer({ version }: { version: string }) {
   const year = new Date().getFullYear();
 
   return (
@@ -12,8 +14,8 @@ export default function Footer() {
           <div className="col-7">
             <div className="heading-md">Agentic-Senior-Core</div>
             <p className="text-body" style={{ marginTop: 10, maxWidth: 520 }}>
-              Universal plugin package for AI coding agents. Small always-on
-              rules, deeper workflows on demand, and practical CLI utilities.
+              Universal plugin and adapter package for AI coding agents. Lean
+              always-on rules, 8 domain skills, and mechanical enforcement hooks.
             </p>
           </div>
           <div
@@ -33,7 +35,7 @@ export default function Footer() {
             </a>
             <a
               className="btn"
-              href="https://github.com/fatidaprilian/Agentic-Senior-Core"
+              href={GITHUB_REPO_URL}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -53,8 +55,11 @@ export default function Footer() {
           }}
         >
           <span className="label-mono">(c) {year} MIT License</span>
-          <span className="label-mono" style={{ fontVariantNumeric: "tabular-nums" }}>
-            Synced with Agentic-Senior-Core v6.16.0
+          <span
+            className="label-mono"
+            style={{ fontVariantNumeric: "tabular-nums" }}
+          >
+            Synced with Agentic-Senior-Core {version}
           </span>
         </div>
       </div>

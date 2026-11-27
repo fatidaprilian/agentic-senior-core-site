@@ -1,43 +1,101 @@
 import { useState } from "react";
-import { motion } from "motion/react";
+import { GITHUB_REPO_URL } from "../constants/release";
 
 const docs = [
   [
     "Installation & Hosts",
-    "Setup guide for Claude Code, Antigravity IDE, Cursor, Copilot, Zed, and 23+ hosts with pre-commit gates.",
-    "https://github.com/fatidaprilian/Agentic-Senior-Core/blob/main/docs/INSTALLATION.md",
+    "Setup commands and enforcement matrix for 9 plugin-capable hosts and 14 instruction-tier editors.",
+    `${GITHUB_REPO_URL}/blob/main/docs/INSTALLATION.md`,
   ],
   [
     "Architecture & Hooks",
-    "Dual-layer enforcement: SessionStart hooks, PreToolUse hard-blocks, skills, and token reduction benchmarks.",
-    "https://github.com/fatidaprilian/Agentic-Senior-Core/blob/main/docs/architecture.md",
+    "Two-tier architecture, Antigravity/Claude/Codex hooks, 8 domain skills, and cache-safety invariants.",
+    `${GITHUB_REPO_URL}/blob/main/docs/architecture.md`,
+  ],
+  [
+    "Configuration & Profiles",
+    "Zero-footprint out-of-repo profiles via asc profile, optional .asc/ overrides, and ASC_CACHE_SAFE=1.",
+    `${GITHUB_REPO_URL}/blob/main/docs/CONFIGURATION.md`,
+  ],
+  [
+    "Benchmarks & Grounding",
+    "Primary citations behind every rule (OWASP, USENIX Security, IEEE TSE, PointFive) and empirical caveats.",
+    `${GITHUB_REPO_URL}/blob/main/docs/GROUNDING.md`,
   ],
 ] as const;
 
 const groups = {
   Rules: [
-    ["Decision ladder", "Reuse first, use standard tools, then write the smallest working code."],
-    ["Security floor", "Validate boundaries, protect secrets, authorize resources, and avoid unsafe shell/query interpolation."],
-    ["Testing stance", "Cover business behavior, boundary failures, edge cases, and critical data paths."],
-    ["Response style", "Keep answers compact while preserving exact paths, commands, errors, risks, and validation status."],
+    [
+      "Claim Evaluation Protocol",
+      "Verify technical claims against files, tests, and constraints before agreeing; never flip a DISAGREE verdict on repetition alone.",
+    ],
+    [
+      "6-step Decision Ladder",
+      "Check existing codebase, stdlib/native features, and installed dependencies before writing minimal code.",
+    ],
+    [
+      "Security & Contracts",
+      "Parameterize queries and shell calls, isolate DTOs (CWE-915), dispose resources deterministically (CWE-404), and never swallow errors (CWE-390).",
+    ],
+    [
+      "Zero-footprint hygiene",
+      "Keep team repository roots free of .asc/ or .agents/ scaffolding unless explicitly requested; store project overrides out of repo.",
+    ],
   ],
   Skills: [
-    ["/asc & /asc-develop", "Repository meta, configuration, debt ledger, feature engineering, and clean refactoring."],
-    ["/asc-review", "Adversarial code review, OWASP ASVS v5, Agentic Risk (ASI01-ASI10), and clone dedup."],
-    ["/asc-test", "Testing baseline enforcement, TDD reproduction, and E2E/UAT verification checklists."],
-    ["/asc-reference & /asc-ui", "API design, SQL optimization, Docker resilience, UI/UX anti-slop, and WCAG AA standards."],
+    [
+      "/asc & /asc-develop",
+      "Codebase fingerprinting, adaptive preferences, debt scanning, execution plans, subagent orchestration, and clean refactoring.",
+    ],
+    [
+      "/asc-review & /asc-test",
+      "Concrete-case PR reviews, OWASP/ASI audits, clone dedup, 4-phase root-cause debugging, and TDD/E2E verification.",
+    ],
+    [
+      "/asc-backend & /asc-deploy",
+      "REST/GraphQL APIs, RFC 9457 error contracts, PostgreSQL/SQL migrations, service resilience, Docker, CI/CD, and cloud/VPS targets.",
+    ],
+    [
+      "/asc-ui & /asc-pentest (opt-in)",
+      "Pre-JSX language lock, anti-card-soup semantic layouts, 4-state contracts, WCAG 2.2 AA, and authorized DAST verification.",
+    ],
   ],
   Hosts: [
-    ["Claude Code", "Plugin hooks load AGENTS.md at SessionStart/SubagentStart with PreToolUse protection."],
-    ["Antigravity IDE", "Native extension loads core rules with mechanical decision: deny hard-blocking."],
-    ["Cursor & Copilot", "Instruction rules file in project root coupled with universal Git pre-commit enforcement."],
-    ["23+ AI Tools", "Universal coverage for Windsurf, Codex, Kiro, Cline, Zed, Roo, Continue, and OpenHands."],
+    [
+      "Google Antigravity",
+      "Native plugin with SessionStart, PreToolUse, PreInvocation, PostInvocation, and Stop verification gates across App, IDE, and CLI.",
+    ],
+    [
+      "Claude Code, Codex & Copilot CLI",
+      "Plugin hooks enforce dependency gates, duplicate code checks, and session rule injection without per-project files.",
+    ],
+    [
+      "OpenCode, Gemini, Devin, Hermes, OpenClaw",
+      "Native plugin manifests, slash commands, and extension hooks across terminal and autonomous agent runtimes.",
+    ],
+    [
+      "14 Instruction-Tier Editors",
+      "Global user rules or single-file project adapters for Cursor, Windsurf, Cline, Copilot, Kiro, Continue, Zed, Aider, Kilo, Roo, and OpenHands.",
+    ],
   ],
   Utilities: [
-    ["asc global --all", "One-command global setup across all detected tools on your workstation."],
-    ["asc status", "Detect installed AI hosts, active hooks, and verify enforcement status."],
-    ["asc install-git-hook", "Install native Git pre-commit hook that blocks duplicate code via jscpd."],
-    ["ascx", "Compress noisy test/build output while preserving exit code and raw evidence safety tee."],
+    [
+      "asc global & asc adapter",
+      "Install rules globally across detected hosts (add --with-git-hook for global pre-commit dedup) or emit per-repo adapters.",
+    ],
+    [
+      "asc profile & asc status",
+      "Inspect solo vs. team-guest context with out-of-repo overrides under ~/.config/agentic-senior-core/projects/ and verify installed hosts.",
+    ],
+    [
+      "asc preview & asc dedup",
+      "Run zero-dependency headless Chromium CDP audits (--audit, --scroll, --mobile) in OS tmpdir and jscpd Rule-of-Three clone scans.",
+    ],
+    [
+      "ascx",
+      "Passes short outputs verbatim to protect LLM prompt caches, filters noisy runs into a single-line footer, and logs SHA-256 raw tees on failures.",
+    ],
   ],
 } as const;
 
@@ -48,66 +106,60 @@ export default function Documentation() {
     <section id="docs" className="section" aria-label="Documentation">
       <div className="container">
         <div style={{ maxWidth: 720, marginBottom: 28 }}>
-          <h2
-            className="heading-lg"
-            style={{ marginBottom: 14 }}
-          >
+          <h2 className="heading-lg" style={{ marginBottom: 14 }}>
             Rules, skills, and hosts.
           </h2>
           <p className="text-lead">
-            The source repository documents portability and architecture directly.
-            Use these references to inspect what ships in the npm package.
+            The source repository documents portability, hooks, configuration,
+            and verified citations directly. Inspect what ships in the package.
           </p>
         </div>
 
-        <div className="grid-12">
-          <div className="col-5" style={{ display: "grid", gap: 14 }}>
+        <div className="grid-12" style={{ alignItems: "start" }}>
+          <ul className="col-5 neo-card doc-links-list">
             {docs.map(([title, body, href], index) => (
-              <motion.a
-                key={title}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="neo-card"
-                initial={{ opacity: 0, y: 8 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.22, delay: index * 0.04 }}
-                style={{ padding: 18, textDecoration: "none" }}
-              >
-                <div
-                  className="label-mono"
-                  style={{ color: "var(--accent-violet)" }}
+              <li key={title} className="doc-link-item">
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="doc-link-anchor"
                 >
-                  Manual 0{index + 1}
-                </div>
-                <h3 className="heading-md" style={{ marginTop: 8 }}>
-                  {title}
-                </h3>
-                <p className="text-body" style={{ marginTop: 8 }}>
-                  {body}
-                </p>
-              </motion.a>
+                  <div
+                    className="label-mono"
+                    style={{ color: "var(--accent-violet)" }}
+                  >
+                    Manual 0{index + 1}
+                  </div>
+                  <h3 className="heading-md" style={{ marginTop: 8 }}>
+                    {title}
+                  </h3>
+                  <p className="text-body" style={{ marginTop: 8 }}>
+                    {body}
+                  </p>
+                </a>
+              </li>
             ))}
-          </div>
+          </ul>
 
           <div className="col-7 neo-card" style={{ padding: 20 }}>
             <div
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                gap: 10,
-                marginBottom: 20,
-              }}
+              className="tab-list"
+              role="tablist"
+              aria-label="Reference categories"
+              style={{ marginBottom: 20 }}
             >
               {(Object.keys(groups) as Array<keyof typeof groups>).map(
                 (key) => (
                   <button
                     type="button"
                     key={key}
+                    id={`docs-tab-${key}`}
+                    role="tab"
+                    aria-selected={key === active}
+                    aria-controls="docs-tabpanel"
                     onClick={() => setActive(key)}
-                    className={key === active ? "btn btn-primary" : "btn"}
-                    style={{ minHeight: 40, padding: "8px 12px" }}
+                    className="tab-btn"
                   >
                     {key}
                   </button>
@@ -115,7 +167,12 @@ export default function Documentation() {
               )}
             </div>
 
-            <div style={{ display: "flex", flexDirection: "column" }}>
+            <div
+              id="docs-tabpanel"
+              role="tabpanel"
+              aria-labelledby={`docs-tab-${active}`}
+              style={{ display: "flex", flexDirection: "column" }}
+            >
               {groups[active].map(([name, body], idx) => (
                 <div
                   key={name}
@@ -123,7 +180,8 @@ export default function Documentation() {
                   style={{
                     paddingInline: 4,
                     paddingBlock: 16,
-                    borderTop: idx > 0 ? "2px solid var(--border-strong)" : "none",
+                    borderTop:
+                      idx > 0 ? "2px solid var(--border-strong)" : "none",
                     borderBottom: "none",
                   }}
                 >

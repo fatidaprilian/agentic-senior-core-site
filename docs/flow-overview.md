@@ -6,25 +6,23 @@ This document maps the current user journey and interaction flow.
 sequenceDiagram
     autonumber
     actor Visitor as Web Visitor
-    participant Hero as Hero Section
+    participant App as App Shell
     participant Registry as NPM Registry
     participant Clipboard as Clipboard
     participant CLI as CLI Demo
     participant Docs as Docs Section
 
-    Visitor->>Hero: Lands on page
-    Hero->>Registry: Fetch latest @ryuenn3123/agentic-senior-core version
-    Registry-->>Hero: Returns latest version or request fails
-    Hero-->>Visitor: Shows live version or compiled fallback v5.4.0
+    Visitor->>App: Lands on page
+    App->>Registry: Fetch latest @ryuenn3123/agentic-senior-core version (5s timeout)
+    Registry-->>App: Returns validated semver or falls back
+    App-->>Visitor: Shows live version or compiled fallback v6.26.0 across Navbar, Hero, Install, and Footer
 
-    Visitor->>Hero: Copies global install command
-    Hero->>Clipboard: Write npm install command
-    Clipboard-->>Hero: Copy succeeds
-    Hero-->>Visitor: Button state changes to Copied
+    Visitor->>Clipboard: Copies install or setup command via CopyCommand
+    Clipboard-->>Visitor: Shows Copied or Copy failed (aria-live)
 
-    Visitor->>CLI: Toggles CLI sample
-    CLI-->>Visitor: Switches between asc status and ascx samples
+    Visitor->>CLI: Selects asc status or ascx tab
+    CLI-->>Visitor: Updates tabpanel with exact CLI output sample
 
-    Visitor->>Docs: Selects a docs tab
-    Docs-->>Visitor: Shows current rule, plugin, adapter, or utility summaries
+    Visitor->>Docs: Selects a documentation tab
+    Docs-->>Visitor: Displays Rules, Skills, Hosts, or Utilities summaries
 ```

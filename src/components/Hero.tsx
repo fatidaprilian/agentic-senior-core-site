@@ -1,56 +1,20 @@
-import { useEffect, useState } from "react";
-import { Check, Copy, ExternalLink } from "lucide-react";
-import { motion } from "motion/react";
+import { ExternalLink } from "lucide-react";
+import CopyCommand from "./CopyCommand";
+import { GITHUB_REPO_URL, INSTALL_COMMAND } from "../constants/release";
+import type { NpmVersionStatus } from "../hooks/useNpmVersion";
 
-const INSTALL_COMMAND = "npm install -g @ryuenn3123/agentic-senior-core@latest";
-const FALLBACK_VERSION = "v6.16.0";
-
-type NpmLatestResponse = {
-  version?: string;
+type HeroProps = {
+  version: string;
+  status: NpmVersionStatus;
 };
 
-function useNpmVersion() {
-  const [version, setVersion] = useState(FALLBACK_VERSION);
-  const [status, setStatus] = useState<"loading" | "live" | "fallback">(
-    "loading",
-  );
-
-  useEffect(() => {
-    const controller = new AbortController();
-
-    fetch("https://registry.npmjs.org/@ryuenn3123/agentic-senior-core/latest", {
-      signal: controller.signal,
-    })
-      .then((res) => {
-        if (!res.ok) throw new Error("NPM registry unavailable");
-        return res.json() as Promise<NpmLatestResponse>;
-      })
-      .then((data) => {
-        if (!data.version) throw new Error("Missing package version");
-        setVersion(`v${data.version}`);
-        setStatus("live");
-      })
-      .catch((error) => {
-        if ((error as Error).name === "AbortError") return;
-        setVersion(FALLBACK_VERSION);
-        setStatus("fallback");
-      });
-
-    return () => controller.abort();
-  }, []);
-
-  return { version, status };
-}
-
-export default function Hero() {
-  const { version, status } = useNpmVersion();
-  const [copied, setCopied] = useState(false);
-
-  const handleCopy = async () => {
-    await navigator.clipboard.writeText(INSTALL_COMMAND);
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1800);
-  };
+export default function Hero({ version, status }: HeroProps) {
+  const statusLabel =
+    status === "live"
+      ? "Live NPM"
+      : status === "loading"
+        ? "Checking NPM"
+        : "Compiled";
 
   return (
     <section
@@ -64,24 +28,16 @@ export default function Hero() {
     >
       <div className="container">
         <div className="grid-12" style={{ alignItems: "start" }}>
-          <motion.div
+          <div
             className="col-7"
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.42 }}
             style={{ display: "flex", flexDirection: "column", gap: 28 }}
           >
             <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
               <span className="badge badge-live">
-                {status === "live"
-                  ? "Live NPM"
-                  : status === "loading"
-                    ? "Loading NPM"
-                    : "Fallback"}{" "}
-                · {version}
+                {statusLabel} · {version}
               </span>
               <span className="badge badge-violet">23+ Hosts</span>
-              <span className="badge">Plugin + Adapter</span>
+              <span className="badge">9 Plugins · 14 Adapters</span>
             </div>
 
             <h1 className="display-hero">
@@ -93,9 +49,9 @@ export default function Hero() {
             </h1>
 
             <p className="text-lead">
-              Universal AI coding rules for agents that need to stay small,
-              secure, and maintainable. Install once for plugin hosts, or add
-              one adapter file per IDE project.
+              Engineering rules, 8 domain skills, and deterministic hooks for AI
+              coding agents. Install globally for plugin hosts, or generate one
+              adapter file per IDE project.
             </p>
 
             <div
@@ -107,20 +63,17 @@ export default function Hero() {
               </a>
               <a
                 className="btn"
-                href="https://github.com/fatidaprilian/Agentic-Senior-Core"
+                href={GITHUB_REPO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                GitHub <ExternalLink size={16} />
+                GitHub <ExternalLink size={16} aria-hidden="true" />
               </a>
             </div>
-          </motion.div>
+          </div>
 
-          <motion.aside
+          <aside
             className="col-5 neo-card"
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.42, delay: 0.08 }}
             style={{
               padding: "clamp(20px, 3vw, 32px)",
               display: "flex",
@@ -137,9 +90,16 @@ export default function Hero() {
                 gap: 16,
               }}
             >
-              <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+              <div
+                style={{
+                  display: "flex",
+                  gap: 8,
+                  alignItems: "center",
+                  flexWrap: "wrap",
+                }}
+              >
                 <span className="badge">NPM Package</span>
-                <span className="badge badge-live">{version}</span>
+                <span className="badge badge-live">Zero-Footprint</span>
               </div>
               <img
                 src="/logo.png"
@@ -160,40 +120,15 @@ export default function Hero() {
               One global package, 23+ agent surfaces.
             </h2>
             <p className="text-body">
-              Delivers native plugin hooks, project adapters, 6 on-demand skills,
-              universal Git pre-commit enforcement, and ASCX output compression.
+              Ships 65-line canonical core rules, 7 default skills plus opt-in
+              pentest, lifecycle hooks, out-of-repo project profiles, and
+              cache-safe ascx filtering.
             </p>
 
-            <div className="command-box">
-              <code title={INSTALL_COMMAND}>{INSTALL_COMMAND}</code>
-              <button
-                type="button"
-                onClick={handleCopy}
-                aria-label="Copy install command"
-              >
-                {copied ? (
-                  <span
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: 6,
-                    }}
-                  >
-                    <Check size={15} /> Copied
-                  </span>
-                ) : (
-                  <span
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: 6,
-                    }}
-                  >
-                    <Copy size={15} /> Copy
-                  </span>
-                )}
-              </button>
-            </div>
+            <CopyCommand
+              command={INSTALL_COMMAND}
+              label="Copy install command"
+            />
 
             <div
               style={{
@@ -219,13 +154,13 @@ export default function Hero() {
                   fontSize: "0.9rem",
                 }}
               >
-                <li>AGENTS.md core rules (~1.2k tokens)</li>
-                <li>6 on-demand meta-skills (/asc, /asc-review, ...)</li>
-                <li>Universal Git pre-commit hook (jscpd dedup)</li>
-                <li>asc global, asc status, and ascx wrapper</li>
+                <li>65-line canonical core rules (~1.5k tokens)</li>
+                <li>7 default skills + opt-in /asc-pentest</li>
+                <li>Antigravity, Claude, Codex &amp; Copilot hooks</li>
+                <li>asc global, asc profile, asc preview &amp; ascx</li>
               </ul>
             </div>
-          </motion.aside>
+          </aside>
         </div>
       </div>
     </section>

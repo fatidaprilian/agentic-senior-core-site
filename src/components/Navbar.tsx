@@ -1,4 +1,5 @@
 import ThemeToggle from "./ThemeToggle";
+import { GITHUB_REPO_URL } from "../constants/release";
 
 function GitHubMark({ size = 18 }: { size?: number }) {
   return (
@@ -25,7 +26,7 @@ const links = [
   { href: "#docs", label: "Docs" },
 ];
 
-export default function Navbar() {
+export default function Navbar({ shortVersion }: { shortVersion: string }) {
   return (
     <nav className="navbar" aria-label="Primary navigation">
       <div className="navbar-inner">
@@ -44,13 +45,17 @@ export default function Navbar() {
           <span>ASC</span>
           <span
             className="badge badge-live"
-            style={{ minHeight: 24, fontSize: "0.66rem", fontVariantNumeric: "tabular-nums" }}
+            style={{
+              minHeight: 24,
+              fontSize: "0.66rem",
+              fontVariantNumeric: "tabular-nums",
+            }}
           >
-            v6.16
+            {shortVersion}
           </span>
         </a>
 
-        <div className="nav-links" aria-label="Section navigation">
+        <div className="nav-links">
           {links.map((link) => (
             <a key={link.href} href={link.href}>
               {link.label}
@@ -60,21 +65,12 @@ export default function Navbar() {
 
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
           <a
-            href="https://github.com/fatidaprilian/Agentic-Senior-Core"
+            href={GITHUB_REPO_URL}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Open GitHub repository"
             title="GitHub repository"
-            style={{
-              width: 44,
-              height: 44,
-              display: "inline-flex",
-              alignItems: "center",
-              justifyContent: "center",
-              border: "3px solid var(--border-strong)",
-              background: "var(--bg-surface)",
-              boxShadow: "var(--shadow-hard-small)",
-            }}
+            className="icon-btn"
           >
             <GitHubMark size={18} />
           </a>

@@ -1,29 +1,27 @@
-import { motion } from "motion/react";
-
 const features = [
   {
     code: "PLUG-001",
-    title: "Plugin-tier delivery",
-    body: "Claude Code, Antigravity IDE, Copilot CLI, Gemini CLI, Cursor, Windsurf, Zed, Devin, and 23+ hosts get native plugin, extension, or adapter surfaces.",
+    title: "Two-tier host delivery",
+    body: "Supports 9 plugin-capable hosts (Claude Code, Antigravity, Codex, Copilot CLI, Gemini, OpenCode, Devin, Hermes, OpenClaw) and 14 instruction-tier editors.",
     metric: "23+ hosts",
   },
   {
     code: "CORE-001",
-    title: "Decision ladder core",
-    body: "AGENTS.md stays around 1,200 tokens: Decision Ladder, OWASP ASVS v5 security floor, testing baseline, and compact response style active on every turn.",
-    metric: "~1.2k tokens",
+    title: "65-line canonical core",
+    body: "Always-on rules (~1.5k tokens) enforce the Claim Evaluation Protocol, 6-step Decision Ladder, OWASP/CWE security floor, DTO isolation, and zero-footprint repo hygiene.",
+    metric: "~1.5k tokens",
   },
   {
     code: "SKIL-001",
-    title: "6 on-demand skills",
-    body: "Deep review, development, test, reference, UI engineering, and repository governance procedures load only when invoked via /asc-* meta-commands.",
-    metric: "6 skills",
+    title: "7 default + 1 opt-in skill",
+    body: "On-demand workflows for /asc, /asc-develop, /asc-review, /asc-test, /asc-backend, /asc-deploy, and /asc-ui, plus opt-in /asc-pentest for authorized DAST.",
+    metric: "8 skills",
   },
   {
     code: "HOOK-001",
-    title: "Deterministic git gate",
-    body: "Universal Git pre-commit hook runs jscpd token-level dedup & typed ESLint auto-fix; ascx wrapper compresses noisy test and build logs by 80-90%.",
-    metric: "mechanical",
+    title: "Mechanical hooks & CLI",
+    body: "Deterministic PreToolUse, PostInvocation, and Stop gates, opt-in global Git pre-commit dedup, out-of-repo asc profile, headless asc preview, and cache-safe ascx.",
+    metric: "deterministic",
   },
 ];
 
@@ -31,25 +29,16 @@ export default function Features() {
   return (
     <section id="features" className="section" aria-label="Capabilities">
       <div className="container">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.35 }}
-          transition={{ duration: 0.3 }}
-          style={{ maxWidth: 680, marginBottom: 28 }}
-        >
-          <h2
-            className="heading-lg"
-            style={{ marginBottom: 14 }}
-          >
+        <div style={{ maxWidth: 680, marginBottom: 28 }}>
+          <h2 className="heading-lg" style={{ marginBottom: 14 }}>
             Universal Capabilities
           </h2>
           <p className="text-lead">
-            Dual-enforcement architecture: lightweight rules always on,
-            6 meta-skills on demand, universal Git pre-commit gating, and
-            token-aware command compression.
+            Two-tier enforcement architecture: lean always-on rules, 8 domain
+            skills on demand, mechanical lifecycle hooks, and zero-footprint CLI
+            tooling.
           </p>
-        </motion.div>
+        </div>
 
         <div
           style={{
@@ -60,13 +49,9 @@ export default function Features() {
           }}
         >
           {features.map((feature, index) => (
-            <motion.article
+            <article
               key={feature.code}
               className="neo-card"
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.25, delay: index * 0.04 }}
               style={{
                 padding: 22,
                 minHeight: 260,
@@ -111,11 +96,14 @@ export default function Features() {
                 <span className="label-mono" style={{ color: "var(--text-muted)" }}>
                   Specification
                 </span>
-                <span className="badge badge-live" style={{ minHeight: 24, fontSize: "0.68rem" }}>
+                <span
+                  className="badge badge-live"
+                  style={{ minHeight: 24, fontSize: "0.68rem" }}
+                >
                   {feature.metric}
                 </span>
               </div>
-            </motion.article>
+            </article>
           ))}
         </div>
       </div>

@@ -1,114 +1,70 @@
-import { useState } from "react";
-import { Check, Copy } from "lucide-react";
-import { motion } from "motion/react";
+import CopyCommand from "./CopyCommand";
+import { INSTALL_COMMAND } from "../constants/release";
 
 const steps = [
   {
     number: "01",
-    title: "Install package",
-    body: "Install the global CLI once so asc, agentic-senior-core, and ascx are available.",
-    command: "npm install -g @ryuenn3123/agentic-senior-core@latest",
+    title: "Install or update globally",
+    body: "Install the global npm package so asc, agentic-senior-core, and ascx are available in PATH.",
+    command: INSTALL_COMMAND,
   },
   {
     number: "02",
-    title: "System-wide setup",
-    body: "Automatically configure all 23+ supported IDEs and Agents at once across your entire system.",
+    title: "Configure global hosts",
+    body: "Install rules, skills, and hooks across detected hosts with zero project files. Add --with-git-hook to enable the global Git pre-commit gate.",
     command: "asc global --all",
   },
   {
     number: "03",
-    title: "Project adapter & hook",
-    body: "For project-specific scopes, generate adapter rules and install the universal Git pre-commit hook.",
+    title: "Optional per-project adapter",
+    body: "For editors without global rules or per-repo scoping, generate local instruction adapters and a repo pre-commit hook.",
     command: "asc adapter --all",
   },
   {
     number: "04",
-    title: "Verify setup",
-    body: "Detect installed AI hosts, active hooks, and verify enforcement status.",
+    title: "Verify hosts and profile",
+    body: "Check detected AI hosts and install hints, or inspect zero-footprint repo context with asc profile.",
     command: "asc status",
   },
 ];
 
-function CopyCommand({ command }: { command: string }) {
-  const [copied, setCopied] = useState(false);
-
-  const copy = async () => {
-    await navigator.clipboard.writeText(command);
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1800);
-  };
-
-  return (
-    <div className="command-box" style={{ marginTop: 16 }}>
-      <code>{command}</code>
-      <button
-        type="button"
-        onClick={copy}
-        aria-label={`Copy command: ${command}`}
-      >
-        {copied ? (
-          <span
-            style={{ display: "inline-flex", alignItems: "center", gap: 6 }}
-          >
-            <Check size={15} /> Copied
-          </span>
-        ) : (
-          <span
-            style={{ display: "inline-flex", alignItems: "center", gap: 6 }}
-          >
-            <Copy size={15} /> Copy
-          </span>
-        )}
-      </button>
-    </div>
-  );
-}
-
-export default function Installation() {
+export default function Installation({
+  shortVersion,
+}: {
+  shortVersion: string;
+}) {
   return (
     <section id="install" className="section" aria-label="Quick Start">
       <div className="container">
         <div className="grid-12" style={{ alignItems: "start" }}>
-          <motion.div
-            className="col-5"
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.35 }}
-            transition={{ duration: 0.3 }}
-          >
-            <h2
-              className="heading-lg"
-              style={{ marginBottom: 14 }}
-            >
+          <div className="col-5">
+            <h2 className="heading-lg" style={{ marginBottom: 14 }}>
               Install once, route by host.
             </h2>
             <p className="text-lead">
-              Terminal agents use plugin bundles with hooks. IDE agents use one
-              adapter file per project. Universal Git pre-commit hooks enforce
-              duplicate checking across all hosts.
+              Plugin hosts load rules and hooks with zero project files. IDE
+              editors use global user rules or one adapter file per repo, with
+              opt-in Git pre-commit enforcement.
             </p>
             <div
               className="neo-card"
               style={{ marginTop: 28, padding: 18, display: "inline-block" }}
             >
-              <div className="heading-md" style={{ fontVariantNumeric: "tabular-nums" }}>v6</div>
+              <div
+                className="heading-md"
+                style={{ fontVariantNumeric: "tabular-nums" }}
+              >
+                {shortVersion}
+              </div>
               <div className="label-mono" style={{ marginTop: 8 }}>
-                universal plugin system
+                9 plugin hosts · 14 adapters
               </div>
             </div>
-          </motion.div>
+          </div>
 
-          <div className="col-7" style={{ display: "grid", gap: 18 }}>
-            {steps.map((step, index) => (
-              <motion.article
-                key={step.number}
-                className="neo-card"
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.25, delay: index * 0.05 }}
-                style={{ padding: 20 }}
-              >
+          <ol className="col-7 install-stepper">
+            {steps.map((step) => (
+              <li key={step.number} className="install-step">
                 <div className="install-step-inner">
                   <span className="badge badge-live">{step.number}</span>
                   <div className="install-step-content">
@@ -116,12 +72,15 @@ export default function Installation() {
                     <p className="text-body" style={{ marginTop: 8 }}>
                       {step.body}
                     </p>
-                    <CopyCommand command={step.command} />
+                    <CopyCommand
+                      command={step.command}
+                      className="install-step-command"
+                    />
                   </div>
                 </div>
-              </motion.article>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </div>
     </section>

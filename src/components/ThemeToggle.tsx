@@ -2,11 +2,27 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Moon, Sun } from "lucide-react";
 
+const THEME_STORAGE_KEY = "theme";
+
+function readStoredTheme(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    return window.localStorage.getItem(THEME_STORAGE_KEY) === "dark";
+  } catch {
+    return false;
+  }
+}
+
+function writeStoredTheme(isDark: boolean): void {
+  try {
+    window.localStorage.setItem(THEME_STORAGE_KEY, isDark ? "dark" : "light");
+  } catch {
+    // Ignore storage access failures in restricted browser contexts.
+  }
+}
+
 export default function ThemeToggle() {
-  const [isDark, setIsDark] = useState(() => {
-    if (typeof window === "undefined") return false;
-    return localStorage.getItem("theme") === "dark";
-  });
+  const [isDark, setIsDark] = useState(readStoredTheme);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", isDark);
@@ -15,7 +31,7 @@ export default function ThemeToggle() {
   const toggleTheme = () => {
     setIsDark((current) => {
       const next = !current;
-      localStorage.setItem("theme", next ? "dark" : "light");
+      writeStoredTheme(next);
       document.documentElement.classList.toggle("dark", next);
       return next;
     });
@@ -27,18 +43,7 @@ export default function ThemeToggle() {
       onClick={toggleTheme}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       title={isDark ? "Light mode" : "Dark mode"}
-      style={{
-        width: 44,
-        height: 44,
-        display: "inline-flex",
-        alignItems: "center",
-        justifyContent: "center",
-        border: "3px solid var(--border-strong)",
-        background: "var(--bg-surface)",
-        color: "var(--text-primary)",
-        boxShadow: "var(--shadow-hard-small)",
-        cursor: "pointer",
-      }}
+      className="icon-btn"
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.span
@@ -49,7 +54,11 @@ export default function ThemeToggle() {
           transition={{ duration: 0.14 }}
           style={{ display: "inline-flex" }}
         >
-          {isDark ? <Moon size={18} /> : <Sun size={18} />}
+          {isDark ? (
+            <Moon size={18} aria-hidden="true" />
+          ) : (
+            <Sun size={18} aria-hidden="true" />
+          )}
         </motion.span>
       </AnimatePresence>
     </button>
