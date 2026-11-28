@@ -15,12 +15,12 @@ sequenceDiagram
     Visitor->>App: Lands on page
     App->>Registry: Fetch latest @ryuenn3123/agentic-senior-core version (5s timeout)
     Registry-->>App: Returns validated semver or falls back
-    App-->>Visitor: Shows live version or compiled fallback v6.26.0 across Navbar, Hero, Install, and Footer
+    App-->>Visitor: Shows live version or compiled fallback v6.27.1 across Navbar, Hero, Install, and Footer
 
     Visitor->>Clipboard: Copies install or setup command via CopyCommand
     Clipboard-->>Visitor: Shows Copied or Copy failed (aria-live)
 
-    Visitor->>CLI: Selects asc status or ascx tab
+    Visitor->>CLI: Selects asc status, asc doctor, or ascx tab
     CLI-->>Visitor: Updates tabpanel with exact CLI output sample
 
     Visitor->>Docs: Selects a documentation tab

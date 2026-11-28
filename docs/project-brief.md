@@ -2,13 +2,13 @@
 
 ## Scope And Objective
 
-This project implements the public landing page for **Agentic-Senior-Core**, the npm package at `E:\Project\Agentic-Senior-Core` (`v6.26.0`).
+This project implements the public landing page for **Agentic-Senior-Core**, the npm package at `E:\Project\Agentic-Senior-Core` (`v6.27.1`).
 
 The current source repo is a two-tier universal plugin and adapter system. The site should:
 
-1. Explain the v6.26.0 product surface: 65-line canonical core rules (`~1.5k tokens`), plugin-capable hosts and instruction-tier editors (Plugin + Adapter), 8 domain skills (`7 default + 1 opt-in /asc-pentest`), mechanical lifecycle hooks, out-of-repo `asc profile`, headless `asc preview`, and prompt-cache-safe `ascx`.
-2. Provide copyable setup commands grounded in the README and CLI: global npm install, `asc global --all`, `asc adapter --all`, and `asc status`.
-3. Show compact CLI samples matching the real output of `asc status` and `ascx`.
+1. Explain the v6.27.1 product surface: 65-line canonical core rules (`~1.5k tokens`), 5-host mechanical lifecycle hooks (Antigravity, Claude Code, Codex CLI, Cursor, OpenCode), 4-tier host classification across 23+ editors, 8 domain skills (`7 default + 1 opt-in /asc-pentest`), codebase profiling (`asc profile --scan`), evidence learning (`asc insights` / `asc learn`), `asc doctor`, headless `asc preview`, and polyglot cache-safe `ascx` (`npm`, `tsc`, `pytest`, `go test`, `cargo test`).
+2. Provide copyable setup commands grounded in the README and CLI: global npm install, `asc global --all`, `asc adapter --all`, and `asc doctor`.
+3. Show compact CLI samples matching the real output of `asc status`, `asc doctor`, and `ascx`.
 4. Link directly to the source repository docs for installation, architecture, configuration, and grounding.
 
 ## Target Audience

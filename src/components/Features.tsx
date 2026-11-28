@@ -2,7 +2,7 @@ const features = [
   {
     code: "PLUG-001",
     title: "Plugin + adapter delivery",
-    body: "Ships one universal bundle for native plugin hosts (Antigravity, Codex, Gemini CLI, Hermes, OpenCode, Kilo Code) plus global and per-project adapters for major editors.",
+    body: "Ships one universal bundle for native plugin hosts (Claude Code, Antigravity, Codex CLI, Copilot CLI, Gemini CLI, OpenCode, Hermes) plus global and per-project adapters across 23+ editors.",
     metric: "plugin + adapter",
   },
   {
@@ -20,7 +20,7 @@ const features = [
   {
     code: "HOOK-001",
     title: "Mechanical hooks & CLI",
-    body: "Deterministic PreToolUse, PostInvocation, and Stop gates, opt-in global Git pre-commit dedup, out-of-repo asc profile, headless asc preview, and cache-safe ascx.",
+    body: "5-host PreToolUse, Post-Edit (46 slop + OWASP checks), and Stop Scope Drift gates, plus codebase profiling, evidence learning (asc insights/learn), asc doctor, asc preview, and polyglot ascx.",
     metric: "deterministic",
   },
 ];
@@ -34,9 +34,9 @@ export default function Features() {
             Universal Capabilities
           </h2>
           <p className="text-lead">
-            Two-tier enforcement architecture: lean always-on rules, 8 domain
-            skills on demand, mechanical lifecycle hooks, and zero-footprint CLI
-            tooling.
+            Two-tier enforcement architecture: 65-line always-on rules, 8 domain
+            skills on demand, 5-host lifecycle hooks, and zero-footprint
+            profiling and learning.
           </p>
         </div>
 

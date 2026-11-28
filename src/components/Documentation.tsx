@@ -4,17 +4,17 @@ import { GITHUB_REPO_URL } from "../constants/release";
 const docs = [
   [
     "Installation & Hosts",
-    "Setup commands and enforcement matrix for plugin-capable hosts and instruction-tier editors.",
+    "Setup commands and 4-tier enforcement matrix across Claude Code, Antigravity, Codex, Cursor, OpenCode, and 18+ editors.",
     `${GITHUB_REPO_URL}/blob/main/docs/INSTALLATION.md`,
   ],
   [
     "Architecture & Hooks",
-    "Two-tier architecture, Antigravity/Codex/OpenCode hooks, 8 domain skills, and cache-safety invariants.",
+    "Two-tier architecture, 5-host lifecycle hooks, 8 domain skills, codebase profiling, and prompt-cache safety.",
     `${GITHUB_REPO_URL}/blob/main/docs/architecture.md`,
   ],
   [
     "Configuration & Profiles",
-    "Zero-footprint out-of-repo profiles via asc profile, optional .asc/ overrides, and ASC_CACHE_SAFE=1.",
+    "Zero-footprint out-of-repo profiles, repo-identity storage, asc insights/learn privacy controls, and ASC_CACHE_SAFE=1.",
     `${GITHUB_REPO_URL}/blob/main/docs/CONFIGURATION.md`,
   ],
   [
@@ -39,8 +39,8 @@ const groups = {
       "Parameterize queries and shell calls, isolate DTOs (CWE-915), dispose resources deterministically (CWE-404), and never swallow errors (CWE-390).",
     ],
     [
-      "Zero-footprint hygiene",
-      "Keep team repository roots free of .asc/ or .agents/ scaffolding unless explicitly requested; store project overrides out of repo.",
+      "Zero-footprint & Writing",
+      "Keep team repo roots free of .asc/ or .agents/ files by default, store overrides out of repo, and enforce direct human commit and PR prose without AI boilerplate.",
     ],
   ],
   Skills: [
@@ -64,37 +64,37 @@ const groups = {
   Hosts: [
     [
       "Google Antigravity",
-      "Native plugin with SessionStart, PreToolUse, PreInvocation, PostInvocation, and Stop verification gates across App, IDE, and CLI.",
+      "Tier 1 native plugin (hooks.json) with SessionStart, PreInvocation, PreToolUse, PostInvocation, and Stop verification plus Scope Drift gates across App, IDE, and CLI.",
     ],
     [
-      "Codex CLI & Extension",
-      "Plugin bundle and lifecycle hooks (.codex-plugin/ and hooks/hooks.json) installed globally via asc global --codex.",
+      "Claude Code & Codex CLI",
+      "Tier 1 plugins (.claude-plugin/ hooks/hooks.json and .codex-plugin/ hooks/codex-hooks.json with apply_patch and commandWindows) via marketplace or asc global.",
     ],
     [
-      "Gemini CLI, Hermes, OpenCode & Kilo",
-      "Native extension and plugin manifests (gemini-extension.json, plugin.yaml, and JS plugins) shipped in the npm package.",
+      "Cursor, OpenCode & Copilot CLI",
+      "Cursor Tier 1 hooks (beforeShellExecution, preToolUse, postToolUse), OpenCode V2 setup(ctx) and Kilo JS plugins (Tier 2), plus Copilot CLI hooks (copilot-hooks.json).",
     ],
     [
-      "Editor Adapters",
-      "Global user rules or single-file project adapters for Cursor, Devin Desktop, Windsurf, Cline, Copilot, Kiro, Continue, Zed, Aider, Roo Code, and OpenHands.",
+      "Gemini CLI & Editor Adapters",
+      "Native Gemini CLI extension (gemini-extension.json) and Hermes (plugin.yaml), plus global rules or single-file adapters for Windsurf/Devin, Cline, Kiro, Continue, Zed, Aider, Roo Code, and OpenHands.",
     ],
   ],
   Utilities: [
     [
-      "asc global & asc adapter",
-      "Install rules globally across detected hosts (add --with-git-hook for global pre-commit dedup) or emit per-repo adapters.",
+      "asc global, adapter & status",
+      "Install rules globally across detected hosts (add --with-git-hook for pre-commit dedup), emit per-repo adapters, and inspect 4-tier host detection.",
     ],
     [
-      "asc profile & asc status",
-      "Inspect solo vs. team-guest context with out-of-repo overrides under ~/.config/agentic-senior-core/projects/ and verify installed hosts.",
+      "asc doctor & asc profile",
+      "Verify hook manifests with live latency dry-runs via asc doctor; scan stack, layers, and imports (asc profile --scan) and store solo/team-guest overrides out of repo by Repo Identity.",
     ],
     [
-      "asc preview & asc dedup",
-      "Run zero-dependency headless Chromium CDP audits (--audit, --scroll, --mobile) in OS tmpdir and jscpd Rule-of-Three clone scans.",
+      "asc insights & asc learn",
+      "Track per-repo 3-outcome gate precision and git reverts, auto-demote noisy non-security rules, toggle learning (off/on/clear/shadow), and promote context-free rules across >= 2 repos.",
     ],
     [
-      "ascx",
-      "Passes short outputs verbatim to protect LLM prompt caches, filters noisy runs into a single-line footer, and logs SHA-256 raw tees on failures.",
+      "ascx, asc preview & asc dedup",
+      "Polyglot cache-safe ascx (npm, tsc, pytest, go test, cargo test) with SHA-256 failure tees, headless Chromium CDP asc preview, and jscpd clone scans.",
     ],
   ],
 } as const;

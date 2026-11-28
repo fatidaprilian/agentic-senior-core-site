@@ -1,29 +1,46 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 
-type CliTab = "status" | "ascx";
+type CliTab = "status" | "doctor" | "ascx";
 
 const statusLines = [
   "$ asc status",
   "Agentic Senior Core -- Host Status",
   "",
-  "  [x] Antigravity        (plugin)   detected",
+  "  [x] Claude Code        [Tier 1 plugin]  detected",
+  "      Install: claude plugin marketplace add fatidaprilian/Agentic-Senior-Core && claude plugin install agentic-senior-core@agentic-senior-core (or asc global --claude)",
+  "  [x] Antigravity        [Tier 1 plugin]  detected",
   "      Install: agy plugin install https://github.com/fatidaprilian/Agentic-Senior-Core.git",
-  "  [x] Codex CLI          (plugin)   detected",
-  "      Install: codex plugins install agentic-senior-core",
-  "  [x] OpenCode           (plugin)   detected",
+  "  [x] Codex CLI          [Tier 1 plugin]  detected",
+  "      Install: codex plugin marketplace add fatidaprilian/Agentic-Senior-Core (or asc global --codex)",
+  "  [x] OpenCode           [Tier 2 plugin]  detected",
   "      Install: asc global --opencode (or asc adapter --opencode)",
-  "  [x] Cursor             (adapter)  detected",
+  "  [x] Cursor             [Tier 1 adapter] detected",
   "      Install: asc adapter --cursor",
   "",
-  "Plugin hosts get always-on rules via SessionStart hook.",
-  'Adapter hosts need one file per project via "asc adapter".',
+  "Capability tiers: Tier 1=Full Hooks | Tier 2=JS Plugin | Tier 3=Skills Only | Tier 4=Instruction Only.",
+  'Hosts without runtime hooks (Tier 3/4) should install git hooks via "asc install-git-hook".',
+];
+
+const doctorLines = [
+  "$ asc doctor",
+  "Agentic Senior Core — Doctor",
+  "",
+  "  [PASS] manifest:rules/agentic-senior-core.md OK",
+  "  [PASS] manifest:hooks.json      OK",
+  "  [PASS] hook:agy-pre-tool-deny   OK (18.4ms)",
+  "  [PASS] hook:claude-pre-compact  OK (16.1ms)",
+  "  [PASS] hook:cursor-pre-shell    OK (15.7ms)",
+  "  [PASS] hook:codex-apply-patch   OK (17.2ms)",
+  "  [PASS] config:root              ~/.config/agentic-senior-core (profile=solo)",
+  "",
+  "Summary: 17 passed, 0 warnings, 0 failed | Hook dry-run total: 164.2ms",
 ];
 
 const ascxLines = [
   "$ ascx npm test",
   "PASS tests/adapter.test.mjs",
-  "PASS tests/ascx-runtime.test.mjs",
+  "PASS tests/ascx-polyglot-adapters.test.mjs",
   "PASS tests/host-parity.test.mjs",
   "# tests 142 | pass 142 | fail 0",
   "",
@@ -32,12 +49,18 @@ const ascxLines = [
 
 const tabs: Array<{ id: CliTab; label: string }> = [
   { id: "status", label: "asc status" },
+  { id: "doctor", label: "asc doctor" },
   { id: "ascx", label: "ascx" },
 ];
 
 export default function TerminalDemo() {
   const [activeTab, setActiveTab] = useState<CliTab>("status");
-  const lines = activeTab === "status" ? statusLines : ascxLines;
+  const lines =
+    activeTab === "status"
+      ? statusLines
+      : activeTab === "doctor"
+        ? doctorLines
+        : ascxLines;
 
   return (
     <section id="demo" className="section" aria-label="CLI Demo">
@@ -48,10 +71,12 @@ export default function TerminalDemo() {
               Setup checks and quieter output.
             </h2>
             <p className="text-lead">
-              <code>asc status</code> lists detected hosts and exact install
-              commands. <code>ascx</code> passes short outputs verbatim for
-              prompt-cache safety and filters verbose runs into a compact
-              single-line footer.
+              <code>asc status</code> lists detected hosts by capability tier,{" "}
+              <code>asc doctor</code> runs live hook dry-runs with latency
+              timing, and <code>ascx</code> filters verbose runs across{" "}
+              <code>npm</code>, <code>tsc</code>, <code>pytest</code>,{" "}
+              <code>go test</code>, and <code>cargo test</code> while preserving
+              prompt caches.
             </p>
             <div
               className="tab-list"
@@ -97,12 +122,16 @@ export default function TerminalDemo() {
               <span className="label-mono">CLI sample</span>
               <span
                 className={
-                  activeTab === "status"
-                    ? "badge badge-live"
-                    : "badge badge-violet"
+                  activeTab === "ascx"
+                    ? "badge badge-violet"
+                    : "badge badge-live"
                 }
               >
-                {activeTab === "status" ? "STATUS" : "ASCX"}
+                {activeTab === "status"
+                  ? "STATUS"
+                  : activeTab === "doctor"
+                    ? "DOCTOR"
+                    : "ASCX"}
               </span>
             </div>
             <pre className="terminal-body">
@@ -114,7 +143,9 @@ export default function TerminalDemo() {
                   transition={{ duration: 0.16, delay: index * 0.03 }}
                   style={{
                     color:
-                      line.startsWith("  [x]") || line.startsWith("[ascx:")
+                      line.startsWith("  [x]") ||
+                      line.startsWith("  [PASS]") ||
+                      line.startsWith("[ascx:")
                         ? "var(--accent-live)"
                         : "inherit",
                   }}

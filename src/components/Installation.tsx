@@ -11,20 +11,20 @@ const steps = [
   {
     number: "02",
     title: "Configure global hosts",
-    body: "Install rules, skills, and hooks across detected hosts with zero project files. Add --with-git-hook to enable the global Git pre-commit gate.",
+    body: "Install rules, skills, and hooks globally with zero project files (or target one host like --antigravity, --claude, or --codex). Add --with-git-hook for the global Git pre-commit gate.",
     command: "asc global --all",
   },
   {
     number: "03",
     title: "Optional per-project adapter",
-    body: "For editors without global rules or per-repo scoping, generate local instruction adapters and a repo pre-commit hook.",
+    body: "Generate local instruction adapters and a repo pre-commit hook for instruction-tier editors (or target one editor like --cursor, --windsurf, --cline, --zed, or --roo).",
     command: "asc adapter --all",
   },
   {
     number: "04",
-    title: "Verify hosts and profile",
-    body: "Check detected AI hosts and install hints, or inspect zero-footprint repo context with asc profile.",
-    command: "asc status",
+    title: "Verify hooks and host health",
+    body: "Validate hook manifests and run live latency dry-runs, inspect 4-tier host detection with asc status, or fingerprint repo conventions with asc profile --scan.",
+    command: "asc doctor",
   },
 ];
 

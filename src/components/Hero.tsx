@@ -49,9 +49,9 @@ export default function Hero({ version, status }: HeroProps) {
             </h1>
 
             <p className="text-lead">
-              Engineering rules, 8 domain skills, and deterministic hooks for AI
-              coding agents. Install globally for plugin hosts, or generate one
-              adapter file per IDE project.
+              Engineering rules, 8 domain skills, and 5-host lifecycle hooks for
+              AI coding agents. Install globally with zero project files, or
+              emit one adapter per IDE project.
             </p>
 
             <div
@@ -121,8 +121,8 @@ export default function Hero({ version, status }: HeroProps) {
             </h2>
             <p className="text-body">
               Ships 65-line canonical core rules, 7 default skills plus opt-in
-              pentest, lifecycle hooks, out-of-repo project profiles, and
-              cache-safe ascx filtering.
+              pentest, 5-host lifecycle hooks, codebase profiling, evidence
+              learning, and polyglot ascx filtering.
             </p>
 
             <CopyCommand
@@ -156,8 +156,8 @@ export default function Hero({ version, status }: HeroProps) {
               >
                 <li>65-line canonical core rules (~1.5k tokens)</li>
                 <li>7 default skills + opt-in /asc-pentest</li>
-                <li>Antigravity, Codex, OpenCode &amp; Kilo hooks</li>
-                <li>asc global, asc profile, asc preview &amp; ascx</li>
+                <li>5-host hooks: Antigravity, Claude, Codex, Cursor, OpenCode</li>
+                <li>asc doctor, profile, insights, learn, preview &amp; ascx</li>
               </ul>
             </div>
           </aside>

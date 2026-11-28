@@ -11,11 +11,11 @@ The site displays the latest published package version from the public NPM regis
 ```json
 {
   "name": "@ryuenn3123/agentic-senior-core",
-  "version": "6.26.0"
+  "version": "6.27.1"
 }
 ```
 
-- Fallback: if the request fails, times out, or returns an invalid payload, display the compiled fallback version `v6.26.0` (`v6.26` short badge in Navbar and Installation).
+- Fallback: if the request fails, times out, or returns an invalid payload, display the compiled fallback version `v6.27.1` (`v6.27` short badge in Navbar and Installation).
 - UX rule: rendering must not block while the version loads.
 
 ## 2. Theme Token API
