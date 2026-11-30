@@ -1,167 +1,153 @@
-import { ExternalLink } from "lucide-react";
+import { useState } from "react";
+import { AnimatePresence, m } from "motion/react";
+import { ArrowRight, ArrowUpRight, ShieldAlert } from "lucide-react";
 import CopyCommand from "./CopyCommand";
+import TelemetryStrip from "./TelemetryStrip";
+import UnderlineTabs from "./UnderlineTabs";
 import { GITHUB_REPO_URL, INSTALL_COMMAND } from "../constants/release";
-import type { NpmVersionStatus } from "../hooks/useNpmVersion";
+import { INTERCEPT_MOMENTS, type InterceptMoment } from "../data/hooks";
 
-type HeroProps = {
-  version: string;
-  status: NpmVersionStatus;
-};
+const INTERCEPT_TABS = INTERCEPT_MOMENTS.map((item) => ({
+  id: item.id,
+  label: item.tabLabel,
+}));
 
-export default function Hero({ version, status }: HeroProps) {
-  const statusLabel =
-    status === "live"
-      ? "Live NPM"
-      : status === "loading"
-        ? "Checking NPM"
-        : "Compiled";
+export default function Hero() {
+  const [activeMomentId, setActiveMomentId] =
+    useState<InterceptMoment["id"]>("before-run");
+
+  const activeMoment =
+    INTERCEPT_MOMENTS.find((item) => item.id === activeMomentId) ??
+    INTERCEPT_MOMENTS[0];
+
+  const verdictBadgeClass =
+    activeMoment.verdictTone === "accent"
+      ? "badge badge-accent"
+      : activeMoment.verdictTone === "amber"
+        ? "badge badge-amber"
+        : "badge badge-live";
 
   return (
-    <section
-      id="top"
-      style={{
-        minHeight: "calc(92dvh - 64px)",
-        display: "flex",
-        alignItems: "flex-start",
-        paddingBlock: "clamp(44px, 7vw, 84px)",
-      }}
-    >
-      <div className="container">
-        <div className="grid-12" style={{ alignItems: "start" }}>
-          <div
-            className="col-7"
-            style={{ display: "flex", flexDirection: "column", gap: 28 }}
+    <section id="top" className="hero-section" aria-label="Overview">
+      <div className="container hero-content">
+        <div className="studio-colophon">
+          <div className="mono-meta">
+            Claude Code / Antigravity / Codex / Cursor / OpenCode + 18 more
+          </div>
+        </div>
+
+        <h1 className="display-hero">
+          <m.span
+            className="hero-line-mask"
+            initial={{ y: 12, opacity: 0.88 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-              <span className="badge badge-live">
-                {statusLabel} · {version}
-              </span>
-              <span className="badge badge-violet">Plugin + Adapter</span>
-              <span className="badge">8 Skills</span>
-            </div>
+            Stop AI coding agents
+          </m.span>
+          <m.span
+            className="hero-line-mask"
+            initial={{ y: 12, opacity: 0.88 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{
+              duration: 0.34,
+              delay: 0.05,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+          >
+            from shipping <em className="serif-italic">slop or secrets.</em>
+          </m.span>
+        </h1>
 
-            <h1 className="display-hero">
-              Agentic
-              <br />
-              Senior
-              <br />
-              Core
-            </h1>
-
-            <p className="text-lead">
-              Engineering rules, 8 domain skills, and 5-host lifecycle hooks for
-              AI coding agents. Install globally with zero project files, or
-              emit one adapter per IDE project.
+        <div className="grid-12 hero-editorial-split">
+          <div className="col-6">
+            <p className="text-lead mt-0">
+              One npm plugin and CLI for Claude Code, Cursor, Codex,
+              Antigravity, and 18+ editors—blocking unsafe commands, catching
+              security and UI defects on edit, and holding turn stop until tests
+              pass.
             </p>
 
-            <div
-              className="btn-row"
-              style={{ display: "flex", flexWrap: "wrap", gap: 12 }}
-            >
+            <div className="hero-cta-row">
               <a className="btn btn-primary" href="#install">
-                Install now
+                <span>Start Setup</span>
+                <ArrowRight size={15} aria-hidden="true" />
               </a>
               <a
-                className="btn"
+                className="btn-link"
                 href={GITHUB_REPO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                GitHub <ExternalLink size={16} aria-hidden="true" />
+                <span>Inspect Source on GitHub</span>
+                <ArrowUpRight size={14} aria-hidden="true" />
               </a>
+            </div>
+
+            <div className="hero-command-wrap">
+              <CopyCommand
+                command={INSTALL_COMMAND}
+                label="Copy global install command"
+              />
             </div>
           </div>
 
           <aside
-            className="col-5 neo-card"
-            style={{
-              padding: "clamp(20px, 3vw, 32px)",
-              display: "flex",
-              flexDirection: "column",
-              gap: 20,
-            }}
-            aria-label="Quick install command"
+            className="col-6 studio-specimen"
+            aria-label="Runtime enforcement examples"
           >
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                gap: 16,
-              }}
-            >
-              <div
-                style={{
-                  display: "flex",
-                  gap: 8,
-                  alignItems: "center",
-                  flexWrap: "wrap",
-                }}
-              >
-                <span className="badge">NPM Package</span>
-                <span className="badge badge-live">Zero-Footprint</span>
-              </div>
-              <img
-                src="/logo.png"
-                alt="Agentic Senior Core Logo"
-                width="48"
-                height="48"
-                style={{
-                  width: 48,
-                  height: 48,
-                  objectFit: "cover",
-                  border: "2px solid var(--border-strong)",
-                  background: "var(--bg-surface)",
-                }}
-              />
+            <div className="specimen-plate-header">
+              <span className="mono-meta">
+                Plate {activeMoment.index} — {activeMoment.hookStage}
+              </span>
+              <span className="mono-meta">{activeMoment.ruleMeta}</span>
             </div>
 
-            <h2 className="heading-md">
-              One global package, plugin + adapter delivery.
-            </h2>
-            <p className="text-body">
-              Ships 65-line canonical core rules, 7 default skills plus opt-in
-              pentest, 5-host lifecycle hooks, codebase profiling, evidence
-              learning, and polyglot ascx filtering.
-            </p>
-
-            <CopyCommand
-              command={INSTALL_COMMAND}
-              label="Copy install command"
-            />
-
-            <div
-              style={{
-                borderTop: "2px solid var(--border-strong)",
-                paddingTop: 16,
-                display: "flex",
-                flexDirection: "column",
-                gap: 8,
-              }}
-            >
-              <div
-                className="label-mono"
-                style={{ color: "var(--text-primary)" }}
+            <AnimatePresence mode="wait">
+              <m.div
+                key={activeMoment.id}
+                id="hero-intercept-panel"
+                role="tabpanel"
+                aria-labelledby={`hero-tab-${activeMoment.id}`}
+                className="intercept-body"
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.16 }}
               >
-                Included Capabilities
-              </div>
-              <ul
-                style={{
-                  paddingInlineStart: 18,
-                  color: "var(--text-muted)",
-                  display: "grid",
-                  gap: 6,
-                  fontSize: "0.9rem",
-                }}
-              >
-                <li>65-line canonical core rules (~1.5k tokens)</li>
-                <li>7 default skills + opt-in /asc-pentest</li>
-                <li>5-host hooks: Antigravity, Claude, Codex, Cursor, OpenCode</li>
-                <li>asc doctor, profile, insights, learn, preview &amp; ascx</li>
-              </ul>
+                <div className="intercept-attempt">
+                  <div className="mono-meta">{activeMoment.attemptLabel}</div>
+                  <pre className="intercept-code">
+                    <code>{activeMoment.attemptSnippet}</code>
+                  </pre>
+                </div>
+
+                <div className="intercept-verdict-row">
+                  <span className={verdictBadgeClass}>
+                    <ShieldAlert size={12} aria-hidden="true" />
+                    <span>{activeMoment.verdict}</span>
+                  </span>
+                  <p className="text-body">{activeMoment.summary}</p>
+                </div>
+              </m.div>
+            </AnimatePresence>
+
+            <div className="specimen-footer">
+              <UnderlineTabs
+                tabs={INTERCEPT_TABS}
+                activeId={activeMoment.id}
+                onSelect={setActiveMomentId}
+                ariaLabel="Inspect runtime enforcement moments"
+                layoutId="hero-intercept-tab"
+                idPrefix="hero-tab"
+                panelId="hero-intercept-panel"
+                className="specimen-tabs"
+              />
             </div>
           </aside>
         </div>
+
+        <TelemetryStrip />
       </div>
     </section>
   );

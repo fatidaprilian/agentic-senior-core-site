@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { Moon, Sun } from "lucide-react";
 
 const THEME_STORAGE_KEY = "theme";
@@ -42,24 +42,24 @@ export default function ThemeToggle() {
       type="button"
       onClick={toggleTheme}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      title={isDark ? "Light mode" : "Dark mode"}
+      title={isDark ? "Switch to light mode" : "Switch to dark mode"}
       className="icon-btn"
     >
       <AnimatePresence mode="wait" initial={false}>
-        <motion.span
+        <m.span
           key={isDark ? "moon" : "sun"}
-          initial={{ opacity: 0, y: -4 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 4 }}
-          transition={{ duration: 0.14 }}
-          style={{ display: "inline-flex" }}
+          initial={{ opacity: 0, rotate: -18, scale: 0.85 }}
+          animate={{ opacity: 1, rotate: 0, scale: 1 }}
+          exit={{ opacity: 0, rotate: 18, scale: 0.85 }}
+          transition={{ duration: 0.16 }}
+          className="row-inline"
         >
           {isDark ? (
             <Moon size={18} aria-hidden="true" />
           ) : (
             <Sun size={18} aria-hidden="true" />
           )}
-        </motion.span>
+        </m.span>
       </AnimatePresence>
     </button>
   );

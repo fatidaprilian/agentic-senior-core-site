@@ -1,20 +1,22 @@
-# Architecture Decision Record: v6.27.1 Product-Sheet Sync
+# Architecture Decision Record: v6.28.2 Atelier Editorial & LazyMotion Architecture
 
 ## Context
 
-The source project at `E:\Project\Agentic-Senior-Core` evolved from v6.26.0 through v6.27.1 with a 5-host split hook architecture (Antigravity, Claude Code, Codex CLI, Cursor, OpenCode V2), 4-tier host classification in `asc status`, live hook manifest/latency dry-runs in `asc doctor`, deterministic codebase profiling (`asc profile --scan`), out-of-repo evidence learning (`asc insights`, `asc learn`, Repo Identity keys), `Stop` Scope Drift and commit/PR writing gates, and polyglot `ascx` test adapters (`pytest`, `go test`, `cargo test`), building on the v6.26.0 65-line canonical rules file, 8 domain skills, and headless `asc preview`.
+The source project at `E:\Project\Agentic-Senior-Core` reached v6.28.2 with 3-bucket evidence insights (`overrideRate`, `fixRate`, `ignoreRate`), passive `SHADOW` tracking, Host-LLM Scout payloads (`asc insights --scout-payload`, `asc learn candidates/approve`), weekly `evidence-rollup.json` summaries, AI-agent bot and `.mailmap` author filtering, and headless `asc preview` hardening.
+
+Previously, the landing page used a v6.27.1 neo-brutalist static sheet, then a dark system-telemetry prototype with a 1.28 MB unoptimized `public/logo.png`, eager `motion` bundle imports, and duplicated tablist markup across 7 components.
 
 ## Decision
 
-Keep the restrained neo-brutal product sheet and UI/accessibility invariants established in v6.26.0 while syncing product copy, CLI samples, and fallback versions to v6.27.1:
+Adopt a cohesive **Atelier Editorial / UI Design Studio** architecture synced to v6.28.2:
 
-1. Centralize release constants (`src/constants/release.ts`), validated NPM fetching with timeout (`src/hooks/useNpmVersion.ts`), and clipboard copying with error recovery (`src/components/CopyCommand.tsx`), updating fallback versions to `v6.27.1` / `v6.27`.
-2. Enforce WCAG 2.2 AA contrast on `.badge-violet` in dark mode via `--ink-on-violet: #111111`, 44px minimum touch targets, a skip link, and `MotionConfig reducedMotion="user"`.
-3. Replace consecutive card-soup grids in Installation and Documentation links with semantic `<ol className="install-stepper">` and `<ul className="neo-card doc-links-list">` structures, plus proper `role="tablist"` / `role="tabpanel"` controls.
-4. Sync all copy, CLI samples (`asc status`, `asc doctor`, and compact `ascx`), and GitHub manual links (`INSTALLATION.md`, `architecture.md`, `CONFIGURATION.md`, `GROUNDING.md`) to `E:\Project\Agentic-Senior-Core` v6.27.1.
+1. **Clarity-First Hero & Consolidated IA:** Lead with AI coding agents and major hosts (`Claude Code`, `Antigravity`, `Codex`, `Cursor`, `OpenCode`) above the fold alongside an interactive 3-moment Runtime Enforcement Specimen (`01 Before Run`, `02 After Edit`, `03 Before Stop`) and integrated `<TelemetryStrip />`. Consolidate navigation to 6 landmarks (`Code`, `Hooks`, `Skills`, `Hosts`, `Install`, `Docs`) and embed `<TerminalDemo />` inside `#install`.
+2. **Performance & Bundle Hygiene:** Compress `public/logo.png` to `64x64` (`~9.3 KB`), remove unused Vite starter assets, and migrate `App.tsx` to `<LazyMotion features={loadMotionFeatures} strict>` with `m.*` components.
+3. **Reusable Primitives & Pure Unit Tests:** Extract `UnderlineTabs.tsx` with full WAI-ARIA APG keyboard support (`ArrowLeft`, `ArrowRight`, `Home`, `End`) and extract pure `src/utils/releaseHelpers.ts` and `src/utils/hostFilter.ts` tested via `node --test ./tests/*.test.mjs`.
+4. **Warm Archival Light Default + Dark Mode Parity:** Default to warm archival paper (`#f5f3ef`) with optional dark mode (`#111110`), single neutral warm-stone scale, `Instrument Serif` + `Plus Jakarta Sans` + `IBM Plex Mono`, and `scroll-padding-top: 84px`.
 
 ## Consequences
 
-- Every version badge, CLI sample, host tier, skill name, and doc link reflects the actual v6.27.1 package.
-- The visual identity remains intact while preserving contrast, focus, motion, and anti-card-soup invariants.
-- Future updates should verify `package.json`, `README.md`, `CHANGELOG.md`, `docs/INSTALLATION.md`, `docs/architecture.md`, `docs/CONFIGURATION.md`, and `docs/GROUNDING.md` in the source repo.
+- First-5-second comprehension improves without sacrificing design-studio craft.
+- Main bundle size and image payload drop sharply, while `LazyMotion strict` prevents accidental full-bundle `motion.*` imports.
+- Bottom-of-page scroll highlighting resolves accurately via explicit scroll-edge detection in `useActiveSection.ts`.

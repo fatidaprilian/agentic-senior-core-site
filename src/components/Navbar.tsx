@@ -1,5 +1,22 @@
+import { useEffect, useState } from "react";
+import { AnimatePresence, m, useScroll, useSpring } from "motion/react";
+import { Menu, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import { GITHUB_REPO_URL } from "../constants/release";
+
+type NavbarProps = {
+  shortVersion: string;
+  activeSection: string;
+};
+
+const NAV_LINKS = [
+  { id: "how", href: "#how", label: "Code" },
+  { id: "hooks", href: "#hooks", label: "Hooks" },
+  { id: "skills", href: "#skills", label: "Skills" },
+  { id: "hosts", href: "#hosts", label: "Hosts" },
+  { id: "install", href: "#install", label: "Install" },
+  { id: "docs", href: "#docs", label: "Docs" },
+] as const;
 
 function GitHubMark({ size = 18 }: { size?: number }) {
   return (
@@ -19,64 +36,125 @@ function GitHubMark({ size = 18 }: { size?: number }) {
   );
 }
 
-const links = [
-  { href: "#features", label: "Capabilities" },
-  { href: "#install", label: "Install" },
-  { href: "#demo", label: "CLI" },
-  { href: "#docs", label: "Docs" },
-];
+export default function Navbar({ shortVersion, activeSection }: NavbarProps) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 32,
+    restDelta: 0.001,
+  });
 
-export default function Navbar({ shortVersion }: { shortVersion: string }) {
+  useEffect(() => {
+    if (!menuOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [menuOpen]);
+
   return (
-    <nav className="navbar" aria-label="Primary navigation">
-      <div className="navbar-inner">
-        <a
-          href="#top"
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 10,
-            textDecoration: "none",
-            fontFamily: "var(--font-display)",
-            letterSpacing: 0,
-            textTransform: "uppercase",
-          }}
-        >
-          <span>ASC</span>
-          <span
-            className="badge badge-live"
-            style={{
-              minHeight: 24,
-              fontSize: "0.66rem",
-              fontVariantNumeric: "tabular-nums",
-            }}
-          >
-            {shortVersion}
-          </span>
-        </a>
-
-        <div className="nav-links">
-          {links.map((link) => (
-            <a key={link.href} href={link.href}>
-              {link.label}
-            </a>
-          ))}
-        </div>
-
-        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <a
-            href={GITHUB_REPO_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Open GitHub repository"
-            title="GitHub repository"
-            className="icon-btn"
-          >
-            <GitHubMark size={18} />
+    <>
+      <nav className="navbar" aria-label="Primary navigation">
+        <div className="navbar-inner">
+          <a href="#top" className="brand-link">
+            <img
+              src="/logo.png"
+              alt="Agentic Senior Core"
+              width={26}
+              height={26}
+              className="brand-logo"
+            />
+            <span>Agentic-Senior-Core</span>
+            <span className="badge badge-live">{shortVersion}</span>
           </a>
-          <ThemeToggle />
+
+          <div className="nav-links">
+            {NAV_LINKS.map((link) => {
+              const isActive = activeSection === link.id;
+              return (
+                <a
+                  key={link.id}
+                  href={link.href}
+                  className="nav-link"
+                  data-active={isActive}
+                >
+                  <span>{link.label}</span>
+                  {isActive ? (
+                    <m.span
+                      layoutId="nav-active-pill"
+                      className="nav-active-underline"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    />
+                  ) : null}
+                </a>
+              );
+            })}
+          </div>
+
+          <div className="nav-actions">
+            <a
+              href={GITHUB_REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open GitHub repository"
+              title="GitHub repository"
+              className="icon-btn"
+            >
+              <GitHubMark size={18} />
+            </a>
+            <ThemeToggle />
+            <button
+              type="button"
+              className="icon-btn mobile-menu-btn"
+              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-nav-drawer"
+              onClick={() => setMenuOpen((prev) => !prev)}
+            >
+              {menuOpen ? (
+                <X size={18} aria-hidden="true" />
+              ) : (
+                <Menu size={18} aria-hidden="true" />
+              )}
+            </button>
+          </div>
         </div>
-      </div>
-    </nav>
+
+        <div className="scroll-progress-track" aria-hidden="true">
+          <m.div
+            className="scroll-progress-bar"
+            style={{ scaleX: smoothProgress }}
+          />
+        </div>
+      </nav>
+
+      <AnimatePresence>
+        {menuOpen ? (
+          <m.div
+            id="mobile-nav-drawer"
+            className="mobile-drawer"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.18 }}
+          >
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.id}
+                href={link.href}
+                onClick={() => setMenuOpen(false)}
+              >
+                <span>{link.label}</span>
+                <span className="mono-meta">#{link.id}</span>
+              </a>
+            ))}
+          </m.div>
+        ) : null}
+      </AnimatePresence>
+    </>
   );
 }

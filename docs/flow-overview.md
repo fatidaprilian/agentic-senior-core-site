@@ -6,23 +6,23 @@ This document maps the current user journey and interaction flow.
 sequenceDiagram
     autonumber
     actor Visitor as Web Visitor
-    participant App as App Shell
+    participant App as App Shell (LazyMotion + Lenis)
     participant Registry as NPM Registry
-    participant Clipboard as Clipboard
-    participant CLI as CLI Demo
-    participant Docs as Docs Section
+    participant Hero as Hero Specimen
+    participant Matrix as Host Matrix
+    participant Install as Install & CLI Workbench
 
-    Visitor->>App: Lands on page
+    Visitor->>App: Lands on page (light studio default)
     App->>Registry: Fetch latest @ryuenn3123/agentic-senior-core version (5s timeout)
-    Registry-->>App: Returns validated semver or falls back
-    App-->>Visitor: Shows live version or compiled fallback v6.27.1 across Navbar, Hero, Install, and Footer
+    Registry-->>App: Returns validated semver or falls back to v6.28.2
+    App-->>Visitor: Shows live or fallback version across Navbar, Hero, Install, and Footer
 
-    Visitor->>Clipboard: Copies install or setup command via CopyCommand
-    Clipboard-->>Visitor: Shows Copied or Copy failed (aria-live)
+    Visitor->>Hero: Inspects 01 Before Run / 02 After Edit / 03 Before Stop via UnderlineTabs
+    Hero-->>Visitor: Displays concrete attempted command/diff and deterministic hook verdict
 
-    Visitor->>CLI: Selects asc status, asc doctor, or ascx tab
-    CLI-->>Visitor: Updates tabpanel with exact CLI output sample
+    Visitor->>Matrix: Filters 18 hosts by capability tier or search query
+    Matrix-->>Visitor: Filters via pure filterHosts() and copies setup command inline
 
-    Visitor->>Docs: Selects a documentation tab
-    Docs-->>Visitor: Displays Rules, Skills, Hosts, or Utilities summaries
+    Visitor->>Install: Selects target host preset and inspects CLI tabs
+    Install-->>Visitor: Updates 4-step setup commands and replays CLI sample lines
 ```

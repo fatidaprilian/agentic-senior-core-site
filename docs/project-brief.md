@@ -2,22 +2,21 @@
 
 ## Scope And Objective
 
-This project implements the public landing page for **Agentic-Senior-Core**, the npm package at `E:\Project\Agentic-Senior-Core` (`v6.27.1`).
+This project implements the public landing page for **Agentic-Senior-Core**, the npm package at `E:\Project\Agentic-Senior-Core` (`v6.28.2`).
 
-The current source repo is a two-tier universal plugin and adapter system. The site should:
+The site should:
 
-1. Explain the v6.27.1 product surface: 65-line canonical core rules (`~1.5k tokens`), 5-host mechanical lifecycle hooks (Antigravity, Claude Code, Codex CLI, Cursor, OpenCode), 4-tier host classification across 23+ editors, 8 domain skills (`7 default + 1 opt-in /asc-pentest`), codebase profiling (`asc profile --scan`), evidence learning (`asc insights` / `asc learn`), `asc doctor`, headless `asc preview`, and polyglot cache-safe `ascx` (`npm`, `tsc`, `pytest`, `go test`, `cargo test`).
-2. Provide copyable setup commands grounded in the README and CLI: global npm install, `asc global --all`, `asc adapter --all`, and `asc doctor`.
-3. Show compact CLI samples matching the real output of `asc status`, `asc doctor`, and `ascx`.
-4. Link directly to the source repository docs for installation, architecture, configuration, and grounding.
+1. Explain the v6.28.2 product surface immediately above the fold: runtime guardrails for AI coding agents across Claude Code, Google Antigravity, OpenAI Codex CLI, Cursor, OpenCode, and 18+ editors, backed by 65-line canonical core rules (`~1.5k tokens`), 8 domain skills (`7 default + 1 opt-in /asc-pentest`), 46 post-edit slop/OWASP checks, and zero-footprint out-of-repo configuration (`asc profile --scan`, `asc insights`, `asc learn`).
+2. Demonstrate concrete enforcement moments (`01 Before Run`, `02 After Edit`, `03 Before Stop`), the 6-step Decision Ladder, interactive 4-stage hook simulator, 4-tier host portability matrix, and indicative benchmarks with methodology caveats.
+3. Provide host-tailored setup commands (`All Hosts`, `Claude Code`, `Antigravity`, `Codex CLI`, `Cursor`, `OpenCode`) paired with authentic CLI output samples (`asc status`, `asc doctor`, `asc insights`, `asc profile`, `ascx`).
+4. Link directly to the source repository manuals (`INSTALLATION.md`, `architecture.md`, `CONFIGURATION.md`, `agent-portability.md`, `benchmarks/RESULTS.md`, `GROUNDING.md`).
 
 ## Target Audience
 
-Developers who use AI coding agents across terminal tools and IDEs, and want one small rule package that enforces staff-engineer habits without large project scaffolding.
+Developers and engineering teams who use AI coding agents across terminal CLIs and IDEs and want deterministic runtime enforcement without polluting repository roots.
 
 ## Technical Parameters
 
-- Framework stack: React 19, TypeScript 6, Vite 8, Motion, Lucide React.
-- Design paradigm: restrained neo-brutal product sheet with strong borders, flat surfaces, copyable commands, and a visible product mark.
-- Styling: CSS custom properties, responsive grid, no horizontal scroll (`overflow-x: clip`, `min-h-dvh`).
-- Accessibility floor: WCAG 2.2 AA contrast and target sizing, keyboard-accessible ARIA tabs and skip link, visible focus states, and `prefers-reduced-motion` support.
+- Stack: React 19, TypeScript 6, Vite 8, Motion (`LazyMotion` + `domMax`), Lenis smooth scroll, Lucide React.
+- Design system: Atelier Editorial / UI Design Studio aesthetic with warm archival paper light mode default (`#f5f3ef` / `#fdfcfa`), deep charcoal dark mode (`#111110`), `Instrument Serif` + `Plus Jakarta Sans` + `IBM Plex Mono`, hairline borders (`2px` radius), and zero AI-slop telemetry boxes.
+- Verification & accessibility: `node:test` unit suite for pure release and host-filter helpers, WCAG 2.2 AA contrast, WAI-ARIA APG keyboard navigation (`ArrowLeft`/`ArrowRight`/`Home`/`End`) in `UnderlineTabs`, `min-h-dvh`, `overflow-x: clip`, `44px` minimum touch targets, and `prefers-reduced-motion` support.

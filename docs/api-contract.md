@@ -2,7 +2,7 @@
 
 ## 1. NPM Version Fetch
 
-The site displays the latest published package version from the public NPM registry via a single shared `useNpmVersion` hook in `App.tsx`.
+The site displays the latest published package version from the public NPM registry via a single shared `useNpmVersion` hook in `App.tsx`, delegating parsing to `src/utils/releaseHelpers.ts`.
 
 - Endpoint URL: `https://registry.npmjs.org/@ryuenn3123/agentic-senior-core/latest`
 - Method: `GET` (5-second `AbortController` timeout + strict runtime semver validation)
@@ -11,39 +11,33 @@ The site displays the latest published package version from the public NPM regis
 ```json
 {
   "name": "@ryuenn3123/agentic-senior-core",
-  "version": "6.27.1"
+  "version": "6.28.2"
 }
 ```
 
-- Fallback: if the request fails, times out, or returns an invalid payload, display the compiled fallback version `v6.27.1` (`v6.27` short badge in Navbar and Installation).
+- Fallback: if the request fails, times out, or returns an invalid payload, display the compiled fallback version `v6.28.2` (`v6.28` short badge in Navbar, Installation, and Footer).
 - UX rule: rendering must not block while the version loads.
 
 ## 2. Theme Token API
 
-The site uses CSS custom properties on `:root` and `html.dark`. Light mode is default; dark mode is opt-in through the theme toggle.
+The site uses CSS custom properties on `:root` and `html.dark`. Warm archival paper light mode is default; dark mode is opt-in through `ThemeToggle`.
 
 | Variable | Light mode | Dark mode | Purpose |
 |---|---:|---:|---|
-| `--bg-base` | `#f7f8fb` | `#151515` | Page background |
-| `--bg-surface` | `#ffffff` | `#222222` | Primary card surface |
-| `--bg-muted` | `#e7edf3` | `#2f2f2f` | Secondary panels |
-| `--text-primary` | `#111111` | `#f7f1df` | Main text |
-| `--text-muted` | `#566170` | `#c0b7a4` | Secondary text |
-| `--border-strong` | `#111111` | `#f7f1df` | Neo-brutal structural border |
-| `--accent` | `#ff6b35` | `#ff875c` | Primary action and focus |
-| `--accent-live` | `#96f550` | `#baff63` | Live version/status and active tab |
-| `--accent-violet` | `#7b61ff` | `#a996ff` | Secondary metadata accent |
-| `--ink-on-accent` | `#111111` | `#111111` | High-contrast text on `--accent` |
-| `--ink-on-live` | `#111111` | `#111111` | High-contrast text on `--accent-live` |
-| `--ink-on-violet` | `#ffffff` | `#111111` | WCAG AA text on `--accent-violet` |
-| `--surface-terminal` | `#111111` | `#111111` | Terminal and command block background |
-| `--ink-terminal` | `#f7f8fb` | `#f7f8fb` | Terminal text |
-| `--ink-terminal-code` | `#fff7df` | `#fff7df` | Command block text |
+| `--bg-base` | `#f5f3ef` | `#111110` | Page background |
+| `--bg-surface` | `#fdfcfa` | `#181715` | Studio surface panels |
+| `--bg-muted` | `#eae6df` | `#22211e` | Table headers and secondary fills |
+| `--text-primary` | `#141311` | `#f4f1eb` | Main ink |
+| `--text-muted` | `#57534e` | `#a8a29e` | Secondary ink |
+| `--border-strong` | `#141311` | `rgba(244, 241, 235, 0.3)` | Primary hairline controls |
+| `--border-soft` | `rgba(20, 19, 17, 0.14)` | `rgba(244, 241, 235, 0.12)` | Section and cell dividers |
+| `--accent` | `#c83e1b` | `#eb5e38` | Editorial italic accent and primary hover |
+| `--accent-live` | `#1f6e43` | `#52c482` | Verified status and passing checks |
+| `--accent-violet` | `#4f46a8` | `#b4a8f8` | Shadow/filter secondary indicator |
+| `--surface-terminal` | `#181715` | `#0c0b0a` | Code diff and CLI workbench background |
 
 ## 3. Responsive Recomposition
 
-- Mobile `< 720px`: one-column hero, nav links hidden, stepper/tab panels stack vertically, command blocks full width.
-- Tablet `720px-900px`: 12-column grid collapses cleanly with reduced hard shadows.
-- Desktop `> 900px`: hero and major sections use the exposed 12-column grid.
-
-No layout may require horizontal scroll.
+- Mobile `<= 768px`: single-column grids (`minmax(0, 1fr)`), mobile drawer navigation with `Escape` handling, wrapped command strips, and `overflow-x-auto` table containment.
+- Tablet `<= 1024px`: 12-column grid collapses cleanly to `minmax(0, 1fr)` and sticky inspector unpins.
+- Desktop `> 1024px`: 12-column editorial grid with `LazyMotion` (`domMax` async chunk) and Lenis smooth scroll (`prefers-reduced-motion` aware).

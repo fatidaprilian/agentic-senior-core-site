@@ -1,162 +1,113 @@
 import { useState } from "react";
-import { motion } from "motion/react";
+import { m } from "motion/react";
+import { RotateCcw } from "lucide-react";
+import CopyCommand from "./CopyCommand";
+import UnderlineTabs from "./UnderlineTabs";
+import { CLI_SAMPLES, type CliTabId } from "../data/skills";
 
-type CliTab = "status" | "doctor" | "ascx";
+const CLI_TABS = CLI_SAMPLES.map((sample) => ({
+  id: sample.id,
+  label: sample.label,
+}));
 
-const statusLines = [
-  "$ asc status",
-  "Agentic Senior Core -- Host Status",
-  "",
-  "  [x] Claude Code        [Tier 1 plugin]  detected",
-  "      Install: claude plugin marketplace add fatidaprilian/Agentic-Senior-Core && claude plugin install agentic-senior-core@agentic-senior-core (or asc global --claude)",
-  "  [x] Antigravity        [Tier 1 plugin]  detected",
-  "      Install: agy plugin install https://github.com/fatidaprilian/Agentic-Senior-Core.git",
-  "  [x] Codex CLI          [Tier 1 plugin]  detected",
-  "      Install: codex plugin marketplace add fatidaprilian/Agentic-Senior-Core (or asc global --codex)",
-  "  [x] OpenCode           [Tier 2 plugin]  detected",
-  "      Install: asc global --opencode (or asc adapter --opencode)",
-  "  [x] Cursor             [Tier 1 adapter] detected",
-  "      Install: asc adapter --cursor",
-  "",
-  "Capability tiers: Tier 1=Full Hooks | Tier 2=JS Plugin | Tier 3=Skills Only | Tier 4=Instruction Only.",
-  'Hosts without runtime hooks (Tier 3/4) should install git hooks via "asc install-git-hook".',
-];
-
-const doctorLines = [
-  "$ asc doctor",
-  "Agentic Senior Core — Doctor",
-  "",
-  "  [PASS] manifest:rules/agentic-senior-core.md OK",
-  "  [PASS] manifest:hooks.json      OK",
-  "  [PASS] hook:agy-pre-tool-deny   OK (18.4ms)",
-  "  [PASS] hook:claude-pre-compact  OK (16.1ms)",
-  "  [PASS] hook:cursor-pre-shell    OK (15.7ms)",
-  "  [PASS] hook:codex-apply-patch   OK (17.2ms)",
-  "  [PASS] config:root              ~/.config/agentic-senior-core (profile=solo)",
-  "",
-  "Summary: 17 passed, 0 warnings, 0 failed | Hook dry-run total: 164.2ms",
-];
-
-const ascxLines = [
-  "$ ascx npm test",
-  "PASS tests/adapter.test.mjs",
-  "PASS tests/ascx-polyglot-adapters.test.mjs",
-  "PASS tests/host-parity.test.mjs",
-  "# tests 142 | pass 142 | fail 0",
-  "",
-  "[ascx: npm-test | exit 0 | 4820->434t (-91%)]",
-];
-
-const tabs: Array<{ id: CliTab; label: string }> = [
-  { id: "status", label: "asc status" },
-  { id: "doctor", label: "asc doctor" },
-  { id: "ascx", label: "ascx" },
-];
+function getLineColor(line: string): string {
+  if (
+    line.startsWith("  [x]") ||
+    line.startsWith("  [PASS]") ||
+    line.startsWith("[ascx:")
+  ) {
+    return "var(--accent-live)";
+  }
+  if (line.startsWith("  [WARN]")) {
+    return "var(--accent-amber)";
+  }
+  if (line.startsWith("  [SHADOW]")) {
+    return "var(--accent-violet)";
+  }
+  if (line.startsWith("$ ")) {
+    return "var(--accent)";
+  }
+  return "inherit";
+}
 
 export default function TerminalDemo() {
-  const [activeTab, setActiveTab] = useState<CliTab>("status");
-  const lines =
-    activeTab === "status"
-      ? statusLines
-      : activeTab === "doctor"
-        ? doctorLines
-        : ascxLines;
+  const [activeTab, setActiveTab] = useState<CliTabId>("status");
+  const [replayCount, setReplayCount] = useState(0);
+
+  const activeSample =
+    CLI_SAMPLES.find((sample) => sample.id === activeTab) ?? CLI_SAMPLES[0];
+
+  const handleSelectTab = (tabId: CliTabId) => {
+    setActiveTab(tabId);
+    setReplayCount((count) => count + 1);
+  };
 
   return (
-    <section id="demo" className="section" aria-label="CLI Demo">
-      <div className="container">
-        <div className="grid-12" style={{ alignItems: "start" }}>
-          <div className="col-5">
-            <h2 className="heading-lg" style={{ marginBottom: 14 }}>
-              Setup checks and quieter output.
-            </h2>
-            <p className="text-lead">
-              <code>asc status</code> lists detected hosts by capability tier,{" "}
-              <code>asc doctor</code> runs live hook dry-runs with latency
-              timing, and <code>ascx</code> filters verbose runs across{" "}
-              <code>npm</code>, <code>tsc</code>, <code>pytest</code>,{" "}
-              <code>go test</code>, and <code>cargo test</code> while preserving
-              prompt caches.
-            </p>
-            <div
-              className="tab-list"
-              role="tablist"
-              aria-label="CLI sample mode"
-              style={{ marginTop: 24 }}
-            >
-              {tabs.map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  id={`cli-tab-${tab.id}`}
-                  aria-selected={activeTab === tab.id}
-                  aria-controls="cli-tabpanel"
-                  className="tab-btn"
-                  onClick={() => setActiveTab(tab.id)}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
+    <div id="demo" className="cli-subblock" aria-label="CLI Verification">
+      <div className="grid-12 grid-align-start">
+        <div className="col-5">
+          <h3 className="heading-md">
+            Setup checks, insights, and{" "}
+            <em className="serif-italic">quieter logs.</em>
+          </h3>
+          <p className="text-body mt-sm">{activeSample.description}</p>
+
+          <div className="mt-md mb-md">
+            <UnderlineTabs
+              tabs={CLI_TABS}
+              activeId={activeSample.id}
+              onSelect={handleSelectTab}
+              ariaLabel="CLI command samples"
+              layoutId="cli-tab"
+              idPrefix="cli-tab"
+              panelId="cli-tabpanel"
+            />
           </div>
 
-          <div
-            id="cli-tabpanel"
-            role="tabpanel"
-            aria-labelledby={`cli-tab-${activeTab}`}
-            className="col-7 neo-card"
-            style={{ overflow: "hidden", minWidth: 0 }}
-          >
-            <div
-              style={{
-                padding: "14px 18px",
-                borderBottom: "3px solid var(--border-strong)",
-                display: "flex",
-                justifyContent: "space-between",
-                gap: 12,
-                alignItems: "center",
-                background: "var(--bg-muted)",
-              }}
-            >
-              <span className="label-mono">CLI sample</span>
-              <span
-                className={
-                  activeTab === "ascx"
-                    ? "badge badge-violet"
-                    : "badge badge-live"
-                }
-              >
-                {activeTab === "status"
-                  ? "STATUS"
-                  : activeTab === "doctor"
-                    ? "DOCTOR"
-                    : "ASCX"}
+          <CopyCommand
+            command={activeSample.command}
+            label={`Copy ${activeSample.label} command`}
+          />
+        </div>
+
+        <div
+          id="cli-tabpanel"
+          role="tabpanel"
+          aria-labelledby={`cli-tab-${activeSample.id}`}
+          className="col-7 terminal-workbench"
+        >
+          <div className="terminal-topbar">
+            <div className="row-inline">
+              <span className="mono-meta text-terminal">
+                {activeSample.label}
               </span>
+              <span className="badge badge-live">{activeSample.badge}</span>
             </div>
-            <pre className="terminal-body">
-              {lines.map((line, index) => (
-                <motion.div
-                  key={`${activeTab}-${index}`}
-                  initial={{ opacity: 0, y: 4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.16, delay: index * 0.03 }}
-                  style={{
-                    color:
-                      line.startsWith("  [x]") ||
-                      line.startsWith("  [PASS]") ||
-                      line.startsWith("[ascx:")
-                        ? "var(--accent-live)"
-                        : "inherit",
-                  }}
-                >
-                  {line || " "}
-                </motion.div>
-              ))}
-            </pre>
+            <button
+              type="button"
+              className="telemetry-toggle"
+              onClick={() => setReplayCount((count) => count + 1)}
+            >
+              <RotateCcw size={13} aria-hidden="true" />
+              <span>Replay</span>
+            </button>
           </div>
+
+          <pre className="terminal-body">
+            {activeSample.lines.map((line, index) => (
+              <m.div
+                key={`${activeSample.id}-${replayCount}-${index}`}
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.14, delay: index * 0.025 }}
+                style={{ color: getLineColor(line) }}
+              >
+                {line || " "}
+              </m.div>
+            ))}
+          </pre>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

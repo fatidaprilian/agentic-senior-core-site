@@ -1,87 +1,95 @@
+import { useState } from "react";
+import { AnimatePresence, m } from "motion/react";
 import CopyCommand from "./CopyCommand";
-import { INSTALL_COMMAND } from "../constants/release";
+import TerminalDemo from "./TerminalDemo";
+import UnderlineTabs from "./UnderlineTabs";
+import { INSTALL_PRESETS, type InstallPreset } from "../data/hosts";
 
-const steps = [
-  {
-    number: "01",
-    title: "Install or update globally",
-    body: "Install the global npm package so asc, agentic-senior-core, and ascx are available in PATH.",
-    command: INSTALL_COMMAND,
-  },
-  {
-    number: "02",
-    title: "Configure global hosts",
-    body: "Install rules, skills, and hooks globally with zero project files (or target one host like --antigravity, --claude, or --codex). Add --with-git-hook for the global Git pre-commit gate.",
-    command: "asc global --all",
-  },
-  {
-    number: "03",
-    title: "Optional per-project adapter",
-    body: "Generate local instruction adapters and a repo pre-commit hook for instruction-tier editors (or target one editor like --cursor, --windsurf, --cline, --zed, or --roo).",
-    command: "asc adapter --all",
-  },
-  {
-    number: "04",
-    title: "Verify hooks and host health",
-    body: "Validate hook manifests and run live latency dry-runs, inspect 4-tier host detection with asc status, or fingerprint repo conventions with asc profile --scan.",
-    command: "asc doctor",
-  },
-];
+const PRESET_TABS = INSTALL_PRESETS.map((preset) => ({
+  id: preset.id,
+  label: preset.label,
+}));
 
 export default function Installation({
   shortVersion,
 }: {
   shortVersion: string;
 }) {
+  const [presetId, setPresetId] = useState<InstallPreset["id"]>("all");
+  const activePreset =
+    INSTALL_PRESETS.find((item) => item.id === presetId) ?? INSTALL_PRESETS[0];
+
   return (
-    <section id="install" className="section" aria-label="Quick Start">
+    <section id="install" className="section" aria-label="Quick Start and CLI">
       <div className="container">
-        <div className="grid-12" style={{ alignItems: "start" }}>
+        <div className="grid-12 grid-align-start">
           <div className="col-5">
-            <h2 className="heading-lg" style={{ marginBottom: 14 }}>
-              Install once, route by host.
+            <h2 className="heading-lg">
+              Install once, <em className="serif-italic">route by host.</em>
             </h2>
-            <p className="text-lead">
-              Plugin hosts load rules and hooks with zero project files. IDE
-              editors use global user rules or one adapter file per repo, with
-              opt-in Git pre-commit enforcement.
-            </p>
-            <div
-              className="neo-card"
-              style={{ marginTop: 28, padding: 18, display: "inline-block" }}
-            >
-              <div
-                className="heading-md"
-                style={{ fontVariantNumeric: "tabular-nums" }}
-              >
-                {shortVersion}
+            <p className="text-lead">{activePreset.summary}</p>
+
+            <div className="mt-md">
+              <UnderlineTabs
+                tabs={PRESET_TABS}
+                activeId={activePreset.id}
+                onSelect={setPresetId}
+                ariaLabel="Choose target host setup"
+                layoutId="install-host"
+                idPrefix="install-tab"
+                panelId="install-stepper-panel"
+              />
+            </div>
+
+            <div className="panel p-panel mt-md">
+              <div className="row-between">
+                <span className="heading-sm">Zero-Footprint Store</span>
+                <span className="badge badge-live">{shortVersion}</span>
               </div>
-              <div className="label-mono" style={{ marginTop: 8 }}>
-                Plugin + adapter system
-              </div>
+              <p className="text-body mt-xs">
+                Per-project profiles, codebase caches, and evidence logs live
+                outside team repositories under{" "}
+                <code className="inline-code">
+                  ~/.config/agentic-senior-core/projects/&lt;hash&gt;/
+                </code>
+                .
+              </p>
             </div>
           </div>
 
-          <ol className="col-7 install-stepper">
-            {steps.map((step) => (
-              <li key={step.number} className="install-step">
-                <div className="install-step-inner">
-                  <span className="badge badge-live">{step.number}</span>
-                  <div className="install-step-content">
-                    <h3 className="heading-md">{step.title}</h3>
-                    <p className="text-body" style={{ marginTop: 8 }}>
-                      {step.body}
-                    </p>
-                    <CopyCommand
-                      command={step.command}
-                      className="install-step-command"
-                    />
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <div
+            id="install-stepper-panel"
+            role="tabpanel"
+            aria-labelledby={`install-tab-${activePreset.id}`}
+            className="col-7"
+          >
+            <AnimatePresence mode="wait">
+              <m.ol
+                key={activePreset.id}
+                className="install-stepper"
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.16 }}
+              >
+                {activePreset.steps.map((step) => (
+                  <li key={step.number} className="install-step">
+                    <div className="install-step-inner">
+                      <span className="badge badge-live">{step.number}</span>
+                      <div className="install-step-content">
+                        <h3 className="heading-sm">{step.title}</h3>
+                        <p className="text-body">{step.body}</p>
+                        <CopyCommand command={step.command} />
+                      </div>
+                    </div>
+                  </li>
+                ))}
+              </m.ol>
+            </AnimatePresence>
+          </div>
         </div>
+
+        <TerminalDemo />
       </div>
     </section>
   );
