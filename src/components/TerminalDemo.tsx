@@ -1,6 +1,4 @@
 import { useState } from "react";
-import { m } from "motion/react";
-import { RotateCcw } from "lucide-react";
 import CopyCommand from "./CopyCommand";
 import UnderlineTabs from "./UnderlineTabs";
 import { CLI_SAMPLES, type CliTabId } from "../data/skills";
@@ -10,45 +8,38 @@ const CLI_TABS = CLI_SAMPLES.map((sample) => ({
   label: sample.label,
 }));
 
-function getLineColor(line: string): string {
+function getLineClassName(line: string): string | undefined {
   if (
     line.startsWith("  [x]") ||
     line.startsWith("  [PASS]") ||
     line.startsWith("[ascx:")
   ) {
-    return "var(--accent-live)";
+    return "terminal-line-live";
   }
   if (line.startsWith("  [WARN]")) {
-    return "var(--accent-amber)";
+    return "terminal-line-amber";
   }
   if (line.startsWith("  [SHADOW]")) {
-    return "var(--accent-violet)";
+    return "terminal-line-violet";
   }
   if (line.startsWith("$ ")) {
-    return "var(--accent)";
+    return "terminal-line-cmd";
   }
-  return "inherit";
+  return undefined;
 }
 
 export default function TerminalDemo() {
   const [activeTab, setActiveTab] = useState<CliTabId>("status");
-  const [replayCount, setReplayCount] = useState(0);
 
   const activeSample =
     CLI_SAMPLES.find((sample) => sample.id === activeTab) ?? CLI_SAMPLES[0];
-
-  const handleSelectTab = (tabId: CliTabId) => {
-    setActiveTab(tabId);
-    setReplayCount((count) => count + 1);
-  };
 
   return (
     <div id="demo" className="cli-subblock" aria-label="CLI Verification">
       <div className="grid-12 grid-align-start">
         <div className="col-5">
           <h3 className="heading-md">
-            Setup checks, insights, and{" "}
-            <em className="serif-italic">quieter logs.</em>
+            Setup checks, insights, and quieter logs.
           </h3>
           <p className="text-body mt-sm">{activeSample.description}</p>
 
@@ -56,7 +47,7 @@ export default function TerminalDemo() {
             <UnderlineTabs
               tabs={CLI_TABS}
               activeId={activeSample.id}
-              onSelect={handleSelectTab}
+              onSelect={setActiveTab}
               ariaLabel="CLI command samples"
               layoutId="cli-tab"
               idPrefix="cli-tab"
@@ -83,27 +74,16 @@ export default function TerminalDemo() {
               </span>
               <span className="badge badge-live">{activeSample.badge}</span>
             </div>
-            <button
-              type="button"
-              className="telemetry-toggle"
-              onClick={() => setReplayCount((count) => count + 1)}
-            >
-              <RotateCcw size={13} aria-hidden="true" />
-              <span>Replay</span>
-            </button>
           </div>
 
           <pre className="terminal-body">
             {activeSample.lines.map((line, index) => (
-              <m.div
-                key={`${activeSample.id}-${replayCount}-${index}`}
-                initial={{ opacity: 0, y: 4 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.14, delay: index * 0.025 }}
-                style={{ color: getLineColor(line) }}
+              <div
+                key={`${activeSample.id}-${index}`}
+                className={getLineClassName(line)}
               >
                 {line || " "}
-              </m.div>
+              </div>
             ))}
           </pre>
         </div>

@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { m, useScroll, useSpring } from "motion/react";
+import { m, useReducedMotion, useScroll, useSpring } from "motion/react";
 import { ShieldAlert, ShieldCheck } from "lucide-react";
 import UnderlineTabs from "./UnderlineTabs";
 import {
@@ -23,6 +23,7 @@ export default function CodeCraftSection() {
     "parameterized",
   );
   const ladderRef = useRef<HTMLDivElement | null>(null);
+  const shouldReduceMotion = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
     target: ladderRef,
@@ -55,8 +56,7 @@ export default function CodeCraftSection() {
       <div className="container">
         <div className="section-header">
           <h2 className="heading-lg">
-            The 6-step <em className="serif-italic">Decision Ladder</em> in
-            practice.
+            The 6-step Decision Ladder in practice.
           </h2>
           <p className="text-lead">
             Every active session applies a strict 6-step filter before writing
@@ -101,7 +101,8 @@ export default function CodeCraftSection() {
             <div
               id="code-diff-panel"
               className="code-lines"
-              role="region"
+              role="tabpanel"
+              aria-labelledby={`diff-tab-${mode}`}
               aria-label="Code snippet"
             >
               {lines.map((line) => {
@@ -149,7 +150,9 @@ export default function CodeCraftSection() {
             <m.div
               className="ladder-rail-fill"
               aria-hidden="true"
-              style={{ scaleY: railScale }}
+              style={{
+                scaleY: shouldReduceMotion ? scrollYProgress : railScale,
+              }}
             />
             <ol className="ladder-list">
               {DECISION_LADDER.map((item) => (

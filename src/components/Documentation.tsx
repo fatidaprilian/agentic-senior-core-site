@@ -25,8 +25,7 @@ export default function Documentation() {
       <div className="container">
         <div className="section-header">
           <h2 className="heading-lg">
-            Manuals, rules, and{" "}
-            <em className="serif-italic">empirical citations.</em>
+            Manuals, rules, and empirical citations.
           </h2>
           <p className="text-lead">
             Every rule and hook in Agentic-Senior-Core traces directly to

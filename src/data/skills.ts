@@ -1,4 +1,5 @@
-import { GITHUB_REPO_URL } from "../constants/release";
+import { GITHUB_REPO_SLUG, GITHUB_REPO_URL } from "../constants/release.ts";
+import { ADDITIONAL_HOST_COUNT } from "./hosts.ts";
 
 export type SkillItem = {
   command: string;
@@ -156,7 +157,7 @@ export const SKILLS_CATALOG: readonly SkillItem[] = [
     domain: "Authorized DAST & Agentic Probes",
     optIn: true,
     summary:
-      "Explicit opt-in only (disable-model-invocation: true). Runs authorized Pentest Task Trees, BOLA/IDOR matrices, OAuth 2.1/Passkey, CSWSH, and ASI01–ASI10 checks.",
+      "Explicit slash command only. Runs authorized Pentest Task Trees, BOLA/IDOR matrices, OAuth 2.1/Passkey, CSWSH, and ASI01–ASI10 checks.",
     mechanism:
       "Hard-gated behind explicit user slash invocation and target scope verification so offensive probes never trigger passively.",
     references: [
@@ -168,6 +169,14 @@ export const SKILLS_CATALOG: readonly SkillItem[] = [
     examplePrompt: "/asc-pentest run authorized BOLA and ASI01 probe on staging",
   },
 ];
+
+export const TOTAL_SKILL_COUNT = SKILLS_CATALOG.length;
+export const DEFAULT_SKILL_COUNT = SKILLS_CATALOG.filter(
+  (skill) => !skill.optIn,
+).length;
+export const OPT_IN_SKILL_COUNT = SKILLS_CATALOG.filter(
+  (skill) => skill.optIn,
+).length;
 
 export const CLI_SAMPLES: readonly CliSample[] = [
   {
@@ -182,11 +191,11 @@ export const CLI_SAMPLES: readonly CliSample[] = [
       "Agentic Senior Core -- Host Status",
       "",
       "  [x] Claude Code        [Tier 1 plugin]  detected",
-      "      Install: claude plugin marketplace add fatidaprilian/Agentic-Senior-Core",
+      `      Install: claude plugin marketplace add ${GITHUB_REPO_SLUG}`,
       "  [x] Antigravity        [Tier 1 plugin]  detected",
-      "      Install: agy plugin install https://github.com/fatidaprilian/Agentic-Senior-Core.git",
+      `      Install: agy plugin install ${GITHUB_REPO_URL}.git`,
       "  [x] Codex CLI          [Tier 1 plugin]  detected",
-      "      Install: codex plugin marketplace add fatidaprilian/Agentic-Senior-Core",
+      `      Install: codex plugin marketplace add ${GITHUB_REPO_SLUG}`,
       "  [x] OpenCode           [Tier 2 plugin]  detected",
       "      Install: asc global --opencode (or asc adapter --opencode)",
       "  [x] Cursor             [Tier 1 adapter] detected",
@@ -201,20 +210,20 @@ export const CLI_SAMPLES: readonly CliSample[] = [
     badge: "HOOK DRY-RUN",
     command: "asc doctor",
     description:
-      "Validates rule and hook manifests, resolves out-of-repo project storage, and executes live millisecond latency dry-runs.",
+      "Validates rule and hook manifests, resolves out-of-repo project storage, and executes live hook dry-runs.",
     lines: [
       "$ asc doctor",
       "Agentic Senior Core — Doctor",
       "",
       "  [PASS] manifest:rules/agentic-senior-core.md OK",
       "  [PASS] manifest:hooks.json      OK",
-      "  [PASS] hook:agy-pre-tool-deny   OK (18.4ms)",
-      "  [PASS] hook:claude-pre-compact  OK (16.1ms)",
-      "  [PASS] hook:cursor-pre-shell    OK (15.7ms)",
-      "  [PASS] hook:codex-apply-patch   OK (17.2ms)",
+      "  [PASS] hook:agy-pre-tool-deny   OK",
+      "  [PASS] hook:claude-pre-compact  OK",
+      "  [PASS] hook:cursor-pre-shell    OK",
+      "  [PASS] hook:codex-apply-patch   OK",
       "  [PASS] config:root              ~/.config/agentic-senior-core (profile=solo)",
       "",
-      "Summary: 17 passed, 0 warnings, 0 failed | Hook dry-run total: 164.2ms",
+      "Summary: 17 passed, 0 warnings, 0 failed",
     ],
   },
   {
@@ -243,7 +252,7 @@ export const CLI_SAMPLES: readonly CliSample[] = [
     badge: "ZERO-FOOTPRINT",
     command: "asc profile --scan",
     description:
-      "Fingerprints stack, layers, and import flow spawn-free, distinguishes solo vs team-guest repos, and stores state outside the repo.",
+      "Fingerprints stack, layers, and import flow without spawning subprocesses, distinguishes solo vs team-guest repos, and stores state outside the repo.",
     lines: [
       "$ asc profile --scan",
       "Agentic Senior Core — Codebase Profile",
@@ -283,7 +292,7 @@ export const DOC_MANUALS: readonly DocManual[] = [
     index: "01",
     title: "Installation & Hosts",
     description:
-      "Setup for Claude Code, Antigravity, Codex CLI, Cursor, OpenCode, and 18+ editors plus Windows/Linux specifics.",
+      `Setup for Claude Code, Antigravity, Codex CLI, Cursor, OpenCode, and ${ADDITIONAL_HOST_COUNT} other editors plus Windows/Linux specifics.`,
     href: `${GITHUB_REPO_URL}/blob/main/docs/INSTALLATION.md`,
   },
   {
@@ -311,7 +320,7 @@ export const DOC_MANUALS: readonly DocManual[] = [
     index: "05",
     title: "Benchmarks & Pilot Logs",
     description:
-      "Token, LOC, Wave 1–3 agy pilot tables, methodology caveats, and headless copyAuditViolations=0 checks.",
+      "Token, LOC, Wave 1–3 agy pilot tables, methodology caveats, and zero copy-audit violations in headless preview checks.",
     href: `${GITHUB_REPO_URL}/blob/main/benchmarks/RESULTS.md`,
   },
   {
@@ -378,7 +387,7 @@ export const REFERENCE_GROUPS: Record<
     },
     {
       name: "Stop Verification & Scope Drift",
-      body: "Tracks completed background tasks, enforces fresh verification after edits, and guards unrequested sensitive files with continuationActive anti-loop caps.",
+      body: "Tracks completed background tasks, enforces fresh verification after edits, and guards unrequested sensitive files with bounded retry caps to prevent loops.",
     },
   ],
   Standards: [

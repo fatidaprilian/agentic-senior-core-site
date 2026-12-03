@@ -1,5 +1,11 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, m, useScroll, useSpring } from "motion/react";
+import {
+  AnimatePresence,
+  m,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+} from "motion/react";
 import { Menu, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import { GITHUB_REPO_URL } from "../constants/release";
@@ -13,6 +19,7 @@ const NAV_LINKS = [
   { id: "how", href: "#how", label: "Code" },
   { id: "hooks", href: "#hooks", label: "Hooks" },
   { id: "skills", href: "#skills", label: "Skills" },
+  { id: "benchmarks", href: "#benchmarks", label: "Benchmarks" },
   { id: "hosts", href: "#hosts", label: "Hosts" },
   { id: "install", href: "#install", label: "Install" },
   { id: "docs", href: "#docs", label: "Docs" },
@@ -38,6 +45,7 @@ function GitHubMark({ size = 18 }: { size?: number }) {
 
 export default function Navbar({ shortVersion, activeSection }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, {
     stiffness: 220,
@@ -127,7 +135,7 @@ export default function Navbar({ shortVersion, activeSection }: NavbarProps) {
         <div className="scroll-progress-track" aria-hidden="true">
           <m.div
             className="scroll-progress-bar"
-            style={{ scaleX: smoothProgress }}
+            style={{ scaleX: shouldReduceMotion ? scrollYProgress : smoothProgress }}
           />
         </div>
       </nav>

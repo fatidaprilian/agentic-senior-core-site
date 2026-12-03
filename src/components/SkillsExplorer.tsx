@@ -1,30 +1,62 @@
-import { useState } from "react";
+import { useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, m } from "motion/react";
 import { ChevronRight } from "lucide-react";
-import { SKILLS_CATALOG } from "../data/skills";
+import { CANONICAL_RULE_LINES } from "../constants/release";
+import {
+  DEFAULT_SKILL_COUNT,
+  OPT_IN_SKILL_COUNT,
+  SKILLS_CATALOG,
+  TOTAL_SKILL_COUNT,
+} from "../data/skills";
 
 export default function SkillsExplorer() {
   const [selectedCmd, setSelectedCmd] = useState(SKILLS_CATALOG[0].command);
+  const buttonRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const activeSkill =
     SKILLS_CATALOG.find((skill) => skill.command === selectedCmd) ??
     SKILLS_CATALOG[0];
+
+  const handleKeyDown = (
+    event: KeyboardEvent<HTMLButtonElement>,
+    index: number,
+  ) => {
+    if (SKILLS_CATALOG.length === 0) return;
+    let nextIndex: number | null = null;
+
+    if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+      nextIndex = (index + 1) % SKILLS_CATALOG.length;
+    } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+      nextIndex = (index - 1 + SKILLS_CATALOG.length) % SKILLS_CATALOG.length;
+    } else if (event.key === "Home") {
+      nextIndex = 0;
+    } else if (event.key === "End") {
+      nextIndex = SKILLS_CATALOG.length - 1;
+    }
+
+    if (nextIndex === null) return;
+    event.preventDefault();
+    const targetSkill = SKILLS_CATALOG[nextIndex];
+    if (!targetSkill) return;
+    setSelectedCmd(targetSkill.command);
+    buttonRefs.current[nextIndex]?.focus();
+  };
 
   return (
     <section
       id="skills"
       className="section"
-      aria-label="8 Orthogonal Domain Skills"
+      aria-label={`${TOTAL_SKILL_COUNT} Orthogonal Domain Skills`}
     >
       <div className="container">
         <div className="section-header">
           <h2 className="heading-lg">
-            7 default skills +{" "}
-            <em className="serif-italic">1 opt-in pentest.</em>
+            {DEFAULT_SKILL_COUNT} default skills + {OPT_IN_SKILL_COUNT} opt-in
+            pentest.
           </h2>
           <p className="text-lead">
-            Always-on rules stay compact at 65 lines. Deeper domain workflows
-            load on demand via natural-language keyword matching or explicit
-            slash commands.
+            Always-on rules stay compact at {CANONICAL_RULE_LINES} lines. Deeper
+            domain workflows load on demand via natural-language keyword
+            matching or explicit slash commands.
           </p>
         </div>
 
@@ -32,20 +64,30 @@ export default function SkillsExplorer() {
           <ul
             className="col-5 skills-roster"
             role="tablist"
+            aria-orientation="vertical"
             aria-label="Available ASC skills"
           >
-            {SKILLS_CATALOG.map((skill) => {
+            {SKILLS_CATALOG.map((skill, index) => {
               const isSelected = skill.command === activeSkill.command;
               return (
-                <li key={skill.command} className="skills-roster-item">
+                <li
+                  key={skill.command}
+                  role="none"
+                  className="skills-roster-item"
+                >
                   <button
+                    ref={(el) => {
+                      buttonRefs.current[index] = el;
+                    }}
                     type="button"
                     role="tab"
                     id={`skill-tab-${skill.command.slice(1)}`}
                     aria-selected={isSelected}
                     aria-controls="skill-inspector-panel"
+                    tabIndex={isSelected ? 0 : -1}
                     className="skills-roster-btn"
                     onClick={() => setSelectedCmd(skill.command)}
+                    onKeyDown={(event) => handleKeyDown(event, index)}
                   >
                     <div>
                       <div className="row-inline">
@@ -84,7 +126,7 @@ export default function SkillsExplorer() {
                   <span className="badge badge-live">{activeSkill.domain}</span>
                   <span className="mono-meta">
                     {activeSkill.optIn
-                      ? "Explicit invocation only (disable-model-invocation: true)"
+                      ? "Explicit slash command only (never auto-triggered)"
                       : "Default active · Natural language + slash command"}
                   </span>
                 </div>

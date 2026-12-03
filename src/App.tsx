@@ -1,4 +1,7 @@
-import { domMax, LazyMotion, MotionConfig } from "motion/react";
+import { LazyMotion, MotionConfig } from "motion/react";
+
+const loadMotionFeatures = () =>
+  import("motion/react").then((mod) => mod.domMax);
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import CodeCraftSection from "./components/CodeCraftSection";
@@ -17,6 +20,7 @@ const SECTION_IDS = [
   "how",
   "hooks",
   "skills",
+  "benchmarks",
   "hosts",
   "install",
   "docs",
@@ -28,7 +32,7 @@ function App() {
   const { version, shortVersion } = useNpmVersion();
 
   return (
-    <LazyMotion features={domMax} strict>
+    <LazyMotion features={loadMotionFeatures} strict>
       <MotionConfig reducedMotion="user">
         <a href="#main-content" className="skip-link">
           Skip to content
@@ -39,7 +43,7 @@ function App() {
           <CodeCraftSection />
           <Features />
           <SkillsExplorer />
-          <BenchmarksSection />
+          <BenchmarksSection shortVersion={shortVersion} />
           <HostMatrix />
           <Installation shortVersion={shortVersion} />
           <Documentation />

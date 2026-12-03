@@ -41,8 +41,7 @@ export default function Features() {
       <div className="container">
         <div className="section-header">
           <h2 className="heading-lg">
-            Why hooks instead of{" "}
-            <em className="serif-italic">prompts alone.</em>
+            Why hooks instead of prompts alone.
           </h2>
           <p className="text-lead">
             Prompt rules fade over long coding sessions. Deterministic Node.js
@@ -52,35 +51,33 @@ export default function Features() {
           </p>
         </div>
 
-        <div className="pipeline-grid" role="list" aria-label="Hook stages">
+        <ol className="pipeline-stepper" aria-label="Hook stages">
           {HOOK_STAGES.map((stage) => {
             const isSelected = stage.id === highlightedStageId;
             const isIntercepted = stage.id === activeScenario.stageId;
             return (
-              <button
-                key={stage.id}
-                type="button"
-                role="listitem"
-                className="pipeline-node"
-                data-active={isSelected}
-                data-intercepted={isIntercepted}
-                onClick={() => setManualStageId(stage.id)}
-                aria-pressed={isSelected}
-              >
-                <div className="pipeline-node-head">
-                  <span className="mono-meta">Stage {stage.index}</span>
-                  {isIntercepted ? (
-                    <span className="badge badge-accent">Intercepts</span>
-                  ) : (
-                    <span className="badge">Active</span>
-                  )}
-                </div>
-                <h3 className="heading-sm">{stage.name}</h3>
-                <div className="mono-meta">{stage.trigger}</div>
-              </button>
+              <li key={stage.id} className="pipeline-step-item">
+                <button
+                  type="button"
+                  className="pipeline-step-btn"
+                  data-active={isSelected}
+                  data-intercepted={isIntercepted}
+                  onClick={() => setManualStageId(stage.id)}
+                  aria-pressed={isSelected}
+                >
+                  <div className="pipeline-node-head">
+                    <span className="mono-meta">Stage {stage.index}</span>
+                    {isIntercepted ? (
+                      <span className="badge badge-accent">Intercepts</span>
+                    ) : null}
+                  </div>
+                  <h3 className="heading-sm">{stage.name}</h3>
+                  <div className="mono-meta">{stage.trigger}</div>
+                </button>
+              </li>
             );
           })}
-        </div>
+        </ol>
 
         <div className="simulator-panel">
           <div className="simulator-toolbar">
@@ -127,7 +124,7 @@ export default function Features() {
                       {activeScenario.verdict}
                     </span>
                     <span className="mono-meta">
-                      Rule: {activeScenario.ruleId} · {activeScenario.latencyMs}
+                      Rule: {activeScenario.ruleId}
                     </span>
                   </div>
                   <p className="text-body text-ink">

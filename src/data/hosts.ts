@@ -1,3 +1,5 @@
+import { GITHUB_REPO_SLUG, INSTALL_COMMAND } from "../constants/release.ts";
+
 export type HostTier = 1 | 2 | 3 | 4;
 
 export type HostEntry = {
@@ -49,7 +51,7 @@ export const HOST_MATRIX: readonly HostEntry[] = [
     preTool: true,
     postTool: true,
     stop: false,
-    installCmd: "claude plugin marketplace add fatidaprilian/Agentic-Senior-Core",
+    installCmd: `claude plugin marketplace add ${GITHUB_REPO_SLUG}`,
     notes: "Marketplace plugin + SubagentStart & PreCompact guards.",
   },
   {
@@ -61,7 +63,7 @@ export const HOST_MATRIX: readonly HostEntry[] = [
     preTool: true,
     postTool: true,
     stop: false,
-    installCmd: "codex plugin marketplace add fatidaprilian/Agentic-Senior-Core",
+    installCmd: `codex plugin marketplace add ${GITHUB_REPO_SLUG}`,
     notes: "Supports apply_patch & commandWindows with SHA-256 trust.",
   },
   {
@@ -109,7 +111,7 @@ export const HOST_MATRIX: readonly HostEntry[] = [
     preTool: true,
     postTool: false,
     stop: false,
-    installCmd: "asc adapter --kilo",
+    installCmd: "asc adapter --kilocode",
     notes: "JS plugin + Markdown rules under .kilo/.",
   },
   {
@@ -145,7 +147,7 @@ export const HOST_MATRIX: readonly HostEntry[] = [
     preTool: false,
     postTool: false,
     stop: false,
-    installCmd: "npm install -g @ryuenn3123/agentic-senior-core@latest",
+    installCmd: INSTALL_COMMAND,
     notes: "Python plugin entrypoint (__init__.py + plugin.yaml).",
   },
   {
@@ -193,7 +195,7 @@ export const HOST_MATRIX: readonly HostEntry[] = [
     preTool: false,
     postTool: false,
     stop: false,
-    installCmd: "asc adapter --copilot-vscode",
+    installCmd: "asc adapter --copilot",
     notes: "Emits .github/copilot-instructions.md.",
   },
   {
@@ -246,6 +248,12 @@ export const HOST_MATRIX: readonly HostEntry[] = [
   },
 ];
 
+export const TOTAL_HOST_COUNT = HOST_MATRIX.length;
+export const NATIVE_HOOK_HOST_COUNT = HOST_MATRIX.filter(
+  (host) => host.tier === 1,
+).length;
+export const ADDITIONAL_HOST_COUNT = TOTAL_HOST_COUNT - NATIVE_HOOK_HOST_COUNT;
+
 export const INSTALL_PRESETS: readonly InstallPreset[] = [
   {
     id: "all",
@@ -257,7 +265,7 @@ export const INSTALL_PRESETS: readonly InstallPreset[] = [
         number: "01",
         title: "Install or force-update globally",
         body: "Use @latest so asc, agentic-senior-core, and ascx are immediately updated in PATH.",
-        command: "npm install -g @ryuenn3123/agentic-senior-core@latest",
+        command: INSTALL_COMMAND,
       },
       {
         number: "02",
@@ -289,7 +297,7 @@ export const INSTALL_PRESETS: readonly InstallPreset[] = [
         number: "01",
         title: "Add the ASC marketplace",
         body: "Register the GitHub marketplace repository inside Claude Code CLI.",
-        command: "claude plugin marketplace add fatidaprilian/Agentic-Senior-Core",
+        command: `claude plugin marketplace add ${GITHUB_REPO_SLUG}`,
       },
       {
         number: "02",
@@ -322,7 +330,7 @@ export const INSTALL_PRESETS: readonly InstallPreset[] = [
         number: "01",
         title: "Install ASC CLI globally",
         body: "Install the global package to expose asc and ascx commands.",
-        command: "npm install -g @ryuenn3123/agentic-senior-core@latest",
+        command: INSTALL_COMMAND,
       },
       {
         number: "02",
@@ -354,13 +362,13 @@ export const INSTALL_PRESETS: readonly InstallPreset[] = [
         number: "01",
         title: "Add Codex plugin marketplace",
         body: "Register the official repository marketplace inside OpenAI Codex CLI.",
-        command: "codex plugin marketplace add fatidaprilian/Agentic-Senior-Core",
+        command: `codex plugin marketplace add ${GITHUB_REPO_SLUG}`,
       },
       {
         number: "02",
         title: "Install agentic-senior-core",
         body: "Install the plugin and approve the SHA-256 hook trust prompt once.",
-        command: "codex plugin install agentic-senior-core",
+        command: "codex plugins install agentic-senior-core",
       },
       {
         number: "03",
@@ -386,7 +394,7 @@ export const INSTALL_PRESETS: readonly InstallPreset[] = [
         number: "01",
         title: "Install ASC CLI globally",
         body: "Install the CLI once globally or run directly with npx.",
-        command: "npm install -g @ryuenn3123/agentic-senior-core@latest",
+        command: INSTALL_COMMAND,
       },
       {
         number: "02",
@@ -418,7 +426,7 @@ export const INSTALL_PRESETS: readonly InstallPreset[] = [
         number: "01",
         title: "Install ASC CLI globally",
         body: "Make asc and ascx available across projects.",
-        command: "npm install -g @ryuenn3123/agentic-senior-core@latest",
+        command: INSTALL_COMMAND,
       },
       {
         number: "02",

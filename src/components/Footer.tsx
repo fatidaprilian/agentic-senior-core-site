@@ -1,5 +1,7 @@
 import { ExternalLink } from "lucide-react";
 import { GITHUB_REPO_URL, NPM_PACKAGE_URL } from "../constants/release";
+import { NATIVE_HOOK_HOST_COUNT } from "../data/hosts";
+import { TOTAL_SKILL_COUNT } from "../data/skills";
 
 export default function Footer({ version }: { version: string }) {
   const year = new Date().getFullYear();
@@ -20,44 +22,55 @@ export default function Footer({ version }: { version: string }) {
               <span className="heading-md">Agentic-Senior-Core</span>
             </div>
             <p className="text-body footer-desc mt-sm">
-              Universal rules, 8 domain skills, and 5-host lifecycle hooks for
-              AI coding agents. Zero project-root clutter by default.
+              Universal rules, {TOTAL_SKILL_COUNT} domain skills, and{" "}
+              {NATIVE_HOOK_HOST_COUNT}-host lifecycle hooks for AI coding
+              agents. Zero project-root clutter by default.
             </p>
           </div>
 
-          <div className="col-5 footer-links">
-            <a className="btn" href="#hooks">
-              Hooks
-            </a>
-            <a className="btn" href="#hosts">
-              Hosts
-            </a>
-            <a className="btn" href="#install">
-              Install
-            </a>
-            <a
-              className="btn"
-              href={NPM_PACKAGE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span>NPM</span>
-              <ExternalLink size={14} aria-hidden="true" />
-            </a>
-            <a
-              className="btn"
-              href={GITHUB_REPO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span>GitHub</span>
-              <ExternalLink size={14} aria-hidden="true" />
-            </a>
-          </div>
+          <ul className="col-5 footer-nav-list" aria-label="Footer navigation">
+            <li>
+              <a className="footer-link" href="#hooks">
+                Hooks
+              </a>
+            </li>
+            <li>
+              <a className="footer-link" href="#hosts">
+                Hosts
+              </a>
+            </li>
+            <li>
+              <a className="footer-link" href="#install">
+                Install
+              </a>
+            </li>
+            <li>
+              <a
+                className="footer-link"
+                href={NPM_PACKAGE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>NPM</span>
+                <ExternalLink size={14} aria-hidden="true" />
+              </a>
+            </li>
+            <li>
+              <a
+                className="footer-link"
+                href={GITHUB_REPO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>GitHub</span>
+                <ExternalLink size={14} aria-hidden="true" />
+              </a>
+            </li>
+          </ul>
         </div>
 
         <div className="footer-bottom">
-          <span className="mono-meta">(c) {year} MIT License · fatidaprilian</span>
+          <span className="mono-meta">© {year} MIT License · fatidaprilian</span>
           <span className="mono-meta">
             Synced with Agentic-Senior-Core {version}
           </span>

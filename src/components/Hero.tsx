@@ -6,6 +6,7 @@ import TelemetryStrip from "./TelemetryStrip";
 import UnderlineTabs from "./UnderlineTabs";
 import { GITHUB_REPO_URL, INSTALL_COMMAND } from "../constants/release";
 import { INTERCEPT_MOMENTS, type InterceptMoment } from "../data/hooks";
+import { ADDITIONAL_HOST_COUNT } from "../data/hosts";
 
 const INTERCEPT_TABS = INTERCEPT_MOMENTS.map((item) => ({
   id: item.id,
@@ -30,12 +31,6 @@ export default function Hero() {
   return (
     <section id="top" className="hero-section" aria-label="Overview">
       <div className="container hero-content">
-        <div className="studio-colophon">
-          <div className="mono-meta">
-            Claude Code / Antigravity / Codex / Cursor / OpenCode + 18 more
-          </div>
-        </div>
-
         <h1 className="display-hero">
           <m.span
             className="hero-line-mask"
@@ -63,9 +58,9 @@ export default function Hero() {
           <div className="col-6">
             <p className="text-lead mt-0">
               One npm plugin and CLI for Claude Code, Cursor, Codex,
-              Antigravity, and 18+ editors—blocking unsafe commands, catching
-              security and UI defects on edit, and holding turn stop until tests
-              pass.
+              Antigravity, and {ADDITIONAL_HOST_COUNT} other editors—blocking
+              unsafe commands, catching security and UI defects on edit, and
+              holding turn stop until tests pass.
             </p>
 
             <div className="hero-cta-row">
@@ -97,9 +92,7 @@ export default function Hero() {
             aria-label="Runtime enforcement examples"
           >
             <div className="specimen-plate-header">
-              <span className="mono-meta">
-                Plate {activeMoment.index} — {activeMoment.hookStage}
-              </span>
+              <span className="mono-meta">{activeMoment.hookStage}</span>
               <span className="mono-meta">{activeMoment.ruleMeta}</span>
             </div>
 

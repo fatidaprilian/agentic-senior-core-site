@@ -2,7 +2,11 @@ import { useState } from "react";
 import { Search } from "lucide-react";
 import CopyCommand from "./CopyCommand";
 import UnderlineTabs, { type TabOption } from "./UnderlineTabs";
-import { HOST_MATRIX, type HostTier } from "../data/hosts";
+import {
+  HOST_MATRIX,
+  TOTAL_HOST_COUNT,
+  type HostTier,
+} from "../data/hosts";
 import { filterHosts } from "../utils/hostFilter";
 
 type TierFilter = "all" | HostTier;
@@ -30,8 +34,7 @@ export default function HostMatrix() {
       <div className="container">
         <div className="section-header">
           <h2 className="heading-lg">
-            23+ AI hosts across{" "}
-            <em className="serif-italic">four tiers.</em>
+            {TOTAL_HOST_COUNT} AI hosts across four tiers.
           </h2>
           <p className="text-lead">
             ASC classifies every editor and terminal agent explicitly so
@@ -68,6 +71,8 @@ export default function HostMatrix() {
 
         <div
           id="host-matrix-panel"
+          role="tabpanel"
+          aria-labelledby={`host-tier-tab-${String(tierFilter)}`}
           className="matrix-table-wrap overflow-x-auto"
         >
           {filteredHosts.length === 0 ? (
@@ -91,12 +96,9 @@ export default function HostMatrix() {
               <thead>
                 <tr>
                   <th scope="col">Host</th>
-                  <th scope="col">Copy</th>
                   <th scope="col">Tier</th>
                   <th scope="col">Delivery</th>
-                  <th scope="col" className="matrix-num-col">
-                    Hooks (S / Pre / Post / Stop)
-                  </th>
+                  <th scope="col">Hooks (S / Pre / Post / Stop)</th>
                   <th scope="col">Setup Command</th>
                   <th scope="col">Notes</th>
                 </tr>
@@ -114,13 +116,6 @@ export default function HostMatrix() {
                     <tr key={host.name}>
                       <td className="font-semibold nowrap">{host.name}</td>
                       <td>
-                        <CopyCommand
-                          variant="inline"
-                          command={host.installCmd}
-                          label={`Copy setup command for ${host.name}`}
-                        />
-                      </td>
-                      <td>
                         <span
                           className={
                             host.tier === 1
@@ -134,11 +129,18 @@ export default function HostMatrix() {
                         </span>
                       </td>
                       <td className="nowrap">{host.delivery}</td>
-                      <td className="matrix-num-col">{hookFlags}</td>
+                      <td className="mono-meta nowrap">{hookFlags}</td>
                       <td>
-                        <code className="inline-code nowrap">
-                          {host.installCmd}
-                        </code>
+                        <div className="cmd-cell">
+                          <code className="inline-code cmd-code">
+                            {host.installCmd}
+                          </code>
+                          <CopyCommand
+                            variant="inline"
+                            command={host.installCmd}
+                            label={`Copy setup command for ${host.name}`}
+                          />
+                        </div>
                       </td>
                       <td className="text-body min-w-note">{host.notes}</td>
                     </tr>

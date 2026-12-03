@@ -1,55 +1,14 @@
 import { useEffect } from "react";
-import Lenis from "lenis";
-
-const NAVBAR_OFFSET_PX = -76;
 
 /**
- * Enables buttery-smooth inertial wheel scrolling via Lenis when the user
- * does not prefer reduced motion, and handles same-page anchor jumps cleanly.
+ * Handles same-page anchor jumps with native smooth scrolling when reduced motion
+ * is not requested, updating browser history and skip-link focus cleanly.
  */
 export function useSmoothScroll(): void {
   useEffect(() => {
     if (typeof window === "undefined") return;
 
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let lenis: Lenis | null = null;
-    let rafId: number | null = null;
-
-    const stopLenis = () => {
-      if (rafId !== null) {
-        window.cancelAnimationFrame(rafId);
-        rafId = null;
-      }
-      if (lenis) {
-        lenis.destroy();
-        lenis = null;
-      }
-    };
-
-    const startLenis = () => {
-      if (motionQuery.matches || lenis) return;
-      lenis = new Lenis({
-        lerp: 0.085,
-        smoothWheel: true,
-        wheelMultiplier: 0.95,
-      });
-
-      const tick = (time: number) => {
-        if (!lenis) return;
-        lenis.raf(time);
-        rafId = window.requestAnimationFrame(tick);
-      };
-
-      rafId = window.requestAnimationFrame(tick);
-    };
-
-    const handleMotionPreference = () => {
-      if (motionQuery.matches) {
-        stopLenis();
-      } else {
-        startLenis();
-      }
-    };
 
     const handleAnchorClick = (event: MouseEvent) => {
       if (
@@ -76,14 +35,10 @@ export function useSmoothScroll(): void {
       if (!sectionEl) return;
 
       event.preventDefault();
-      if (lenis) {
-        lenis.scrollTo(sectionEl, { offset: NAVBAR_OFFSET_PX });
-      } else {
-        sectionEl.scrollIntoView({
-          behavior: motionQuery.matches ? "auto" : "smooth",
-          block: "start",
-        });
-      }
+      sectionEl.scrollIntoView({
+        behavior: motionQuery.matches ? "auto" : "smooth",
+        block: "start",
+      });
 
       if (window.location.hash !== hash) {
         window.history.pushState(null, "", hash);
@@ -95,14 +50,10 @@ export function useSmoothScroll(): void {
       }
     };
 
-    startLenis();
-    motionQuery.addEventListener("change", handleMotionPreference);
     document.addEventListener("click", handleAnchorClick);
 
     return () => {
       document.removeEventListener("click", handleAnchorClick);
-      motionQuery.removeEventListener("change", handleMotionPreference);
-      stopLenis();
     };
   }, []);
 }

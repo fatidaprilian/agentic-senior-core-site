@@ -24,9 +24,7 @@ export default function Installation({
       <div className="container">
         <div className="grid-12 grid-align-start">
           <div className="col-5">
-            <h2 className="heading-lg">
-              Install once, <em className="serif-italic">route by host.</em>
-            </h2>
+            <h2 className="heading-lg">Install once, route by host.</h2>
             <p className="text-lead">{activePreset.summary}</p>
 
             <div className="mt-md">

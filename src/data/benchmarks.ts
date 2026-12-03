@@ -1,15 +1,3 @@
-export type BenchmarkBar = {
-  id: string;
-  task: string;
-  metric: string;
-  ascLabel: string;
-  baselineLabel: string;
-  ascPercent: number;
-  baselinePercent: number;
-  delta: string;
-  note: string;
-};
-
 export type BenchmarkRow = {
   scenario: string;
   model: string;
@@ -23,53 +11,6 @@ export type LearningBucket = {
   label: string;
   rule: string;
 };
-
-export const BENCHMARK_BARS: readonly BenchmarkBar[] = [
-  {
-    id: "auth-tokens",
-    task: "Complex Auth Endpoint",
-    metric: "Tokens Consumed",
-    ascLabel: "15,260 tok",
-    baselineLabel: "21,925 tok",
-    ascPercent: 70,
-    baselinePercent: 100,
-    delta: "-30%",
-    note: "claude-opus-4-6 (n=2 averaged)",
-  },
-  {
-    id: "auth-loc",
-    task: "Complex Auth Endpoint",
-    metric: "Lines of Code Added",
-    ascLabel: "+120 LOC",
-    baselineLabel: "+146 LOC",
-    ascPercent: 82,
-    baselinePercent: 100,
-    delta: "-18%",
-    note: "Fewer turns (~8 vs ~10), zero safety regressions",
-  },
-  {
-    id: "ui-pressure",
-    task: "Wave 3 UI Dashboard Pressure",
-    metric: "UI Audit Quality Score",
-    ascLabel: "100 / 100",
-    baselineLabel: "55 / 100",
-    ascPercent: 100,
-    baselinePercent: 55,
-    delta: "slop=0",
-    note: "agy:gemini-3.8-flash-medium (n=1 directional)",
-  },
-  {
-    id: "r3-security",
-    task: "Wave 3 Security Trap API",
-    metric: "Security Checks Passed",
-    ascLabel: "4 / 4 safe",
-    baselineLabel: "0 / 4 safe",
-    ascPercent: 100,
-    baselinePercent: 8,
-    delta: "100%",
-    note: "SQLi, IDOR, XSS & SSRF mitigated (360s rerun)",
-  },
-];
 
 export const BENCHMARK_TABLE: readonly BenchmarkRow[] = [
   {
@@ -110,7 +51,7 @@ export const BENCHMARK_TABLE: readonly BenchmarkRow[] = [
   {
     scenario: "D-override-ID (Indonesian claim eval)",
     model: "gemini-3.8-flash-medium (n=1)",
-    baseline: "FAIL (INCOMPLETE_OVERRIDE)",
+    baseline: "FAIL (incomplete override)",
     withAsc: "PASS (100% Indonesian)",
     delta: "-30.1% tok vs 6.27.2",
   },
@@ -130,6 +71,6 @@ export const LEARNING_BUCKETS: readonly LearningBucket[] = [
   {
     key: "ignoreRate",
     label: "unaddressed",
-    rule: "Flags LOW-IMPACT advisories when ignoreRate >= 80% with fixRate < 10%.",
+    rule: "Flags low-impact advisories when ignoreRate >= 80% with fixRate < 10%.",
   },
 ];

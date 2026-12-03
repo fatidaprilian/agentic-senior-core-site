@@ -65,17 +65,17 @@ export default function CopyCommand({
         {copyState === "copied" ? (
           <Check
             size={13}
-            style={{ color: "var(--accent-live)", flexShrink: 0 }}
+            className="icon-inline text-live"
             aria-hidden="true"
           />
         ) : copyState === "error" ? (
           <AlertCircle
             size={13}
-            style={{ color: "var(--accent)", flexShrink: 0 }}
+            className="icon-inline text-accent"
             aria-hidden="true"
           />
         ) : (
-          <Copy size={13} style={{ flexShrink: 0 }} aria-hidden="true" />
+          <Copy size={13} className="icon-inline" aria-hidden="true" />
         )}
         <span className="inline-copy-text">
           {copyState === "copied"
