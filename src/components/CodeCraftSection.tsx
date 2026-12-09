@@ -1,7 +1,5 @@
-import { useRef, useState } from "react";
-import { m, useReducedMotion, useScroll, useSpring } from "motion/react";
-import { ShieldAlert, ShieldCheck } from "lucide-react";
-import UnderlineTabs from "./UnderlineTabs";
+import { useState } from "react";
+import { m, useReducedMotion } from "motion/react";
 import {
   DECISION_LADDER,
   WITHOUT_ASC_LINES,
@@ -19,20 +17,10 @@ const DIFF_TABS: Array<{ id: DiffMode; label: string }> = [
 
 export default function CodeCraftSection() {
   const [mode, setMode] = useState<DiffMode>("with");
-  const [selectedIssueId, setSelectedIssueId] = useState<string | null>(
+  const [selectedIssueId, setSelectedIssueId] = useState<string>(
     "parameterized",
   );
-  const ladderRef = useRef<HTMLDivElement | null>(null);
   const shouldReduceMotion = useReducedMotion();
-
-  const { scrollYProgress } = useScroll({
-    target: ladderRef,
-    offset: ["start 80%", "end 60%"],
-  });
-  const railScale = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 26,
-  });
 
   const isWithAsc = mode === "with";
   const lines = isWithAsc ? WITH_ASC_LINES : WITHOUT_ASC_LINES;
@@ -49,122 +37,149 @@ export default function CodeCraftSection() {
 
   return (
     <section
-      id="how"
-      className="section"
-      aria-label="Decision Ladder and Code Quality"
+      id="compare"
+      className="band-gallery band-pad"
+      aria-label="Code Standard and Decision Ladder"
     >
-      <div className="container">
-        <div className="section-header">
-          <h2 className="heading-lg">
-            The 6-step Decision Ladder in practice.
-          </h2>
-          <p className="text-lead">
-            Every active session applies a strict 6-step filter before writing
-            code, while PostInvocation hooks verify input validation, password
-            hashing, SQL parameterization, and DTO isolation.
-          </p>
+      <div className="studio-container stack-lg">
+        <div className="row-between" style={{ alignItems: "flex-end" }}>
+          <div className="stack-sm" style={{ maxWidth: "660px" }}>
+            <h2 className="heading-studio">
+              Same prompt.{" "}
+              <span className="ink-soft">Different standard.</span>
+            </h2>
+            <p className="lead-studio">
+              Compare a typical unguarded agent endpoint against the output
+              enforced when rules and post-edit checks are active.
+            </p>
+          </div>
+
+          <div
+            className="underline-tabs"
+            role="tablist"
+            aria-label="Code comparison mode"
+          >
+            {DIFF_TABS.map((tab) => {
+              const isSelected = tab.id === mode;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  id={`diff-tab-${tab.id}`}
+                  aria-selected={isSelected}
+                  aria-controls="code-diff-panel"
+                  className="underline-tab-btn"
+                  onClick={() => handleModeChange(tab.id)}
+                >
+                  <span>{tab.label}</span>
+                  {isSelected ? (
+                    <m.span
+                      layoutId="diff-mode-underline"
+                      className="underline-tab-bar"
+                      transition={{
+                        type: "spring",
+                        stiffness: 380,
+                        damping: 32,
+                      }}
+                    />
+                  ) : null}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        <div className="grid-12 grid-align-start">
-          <div className="col-7 code-diff-panel">
-            <div className="code-diff-header">
-              <div className="row-inline">
-                {isWithAsc ? (
-                  <ShieldCheck
-                    size={16}
-                    className="text-live"
-                    aria-hidden="true"
-                  />
-                ) : (
-                  <ShieldAlert
-                    size={16}
-                    className="text-accent"
-                    aria-hidden="true"
-                  />
-                )}
-                <span className="mono-meta text-terminal">
-                  POST /users endpoint · README comparison
-                </span>
-              </div>
-
-              <UnderlineTabs
-                tabs={DIFF_TABS}
-                activeId={mode}
-                onSelect={handleModeChange}
-                ariaLabel="Code comparison mode"
-                layoutId="diff-mode"
-                idPrefix="diff-tab"
-                panelId="code-diff-panel"
-              />
-            </div>
-
-            <div
-              id="code-diff-panel"
-              className="code-lines"
-              role="tabpanel"
-              aria-labelledby={`diff-tab-${mode}`}
-              aria-label="Code snippet"
+        <m.div
+          className="code-workbench"
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.55, ease: [0.2, 0.65, 0.3, 1] }}
+        >
+          <div className="code-workbench-header">
+            <span className="mono-studio">POST /users · Route handler</span>
+            <span
+              className={
+                isWithAsc
+                  ? "flat-stamp flat-stamp-void"
+                  : "flat-stamp flat-stamp-void-crimson"
+              }
             >
-              {lines.map((line) => {
-                const isFocused =
-                  line.issueId !== undefined &&
-                  line.issueId === activeDiagnostic?.id;
-                return (
-                  <div
-                    key={`${mode}-${line.num}`}
-                    className="code-line"
-                    data-highlighted={!isWithAsc && isFocused}
-                    data-highlighted-safe={isWithAsc && isFocused}
-                  >
-                    <span className="code-num">{line.num}</span>
-                    <code>{line.text}</code>
-                  </div>
-                );
-              })}
-            </div>
+              {isWithAsc ? "HARDENED" : "UNGUARDED"}
+            </span>
+          </div>
 
-            <div className="diagnostic-bar">
-              <div className="diagnostic-chips">
-                {diagnostics.map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    className="diagnostic-chip"
-                    aria-pressed={activeDiagnostic?.id === item.id}
-                    onClick={() => setSelectedIssueId(item.id)}
-                  >
-                    {item.label}
-                  </button>
-                ))}
-              </div>
-              {activeDiagnostic ? (
-                <div className="mono-meta text-terminal">
-                  {activeDiagnostic.note}
+          <div
+            id="code-diff-panel"
+            role="tabpanel"
+            aria-labelledby={`diff-tab-${mode}`}
+            className="code-lines"
+          >
+            {lines.map((line) => {
+              const isFocused =
+                line.issueId !== undefined &&
+                line.issueId === activeDiagnostic?.id;
+              return (
+                <div
+                  key={`${mode}-${line.num}`}
+                  className="code-line"
+                  data-highlighted={!isWithAsc && isFocused}
+                  data-highlighted-safe={isWithAsc && isFocused}
+                >
+                  <span className="code-num">{line.num}</span>
+                  <code>{line.text}</code>
                 </div>
-              ) : null}
-            </div>
+              );
+            })}
           </div>
 
-          <div ref={ladderRef} className="col-5 ladder-wrap">
-            <div className="ladder-rail-bg" aria-hidden="true" />
-            <m.div
-              className="ladder-rail-fill"
-              aria-hidden="true"
-              style={{
-                scaleY: shouldReduceMotion ? scrollYProgress : railScale,
-              }}
-            />
-            <ol className="ladder-list">
-              {DECISION_LADDER.map((item) => (
-                <li key={item.step} className="ladder-step">
-                  <span className="ladder-dot" aria-hidden="true" />
-                  <div className="mono-meta">Step {item.step}</div>
-                  <h3 className="heading-sm mt-xs">{item.question}</h3>
-                  <p className="text-body mt-xs">{item.action}</p>
-                </li>
+          <div className="diagnostic-bar">
+            <div className="diagnostic-chips">
+              {diagnostics.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className="diagnostic-chip"
+                  aria-pressed={activeDiagnostic?.id === item.id}
+                  onClick={() => setSelectedIssueId(item.id)}
+                >
+                  {item.label}
+                </button>
               ))}
-            </ol>
+            </div>
+            {activeDiagnostic ? (
+              <p className="body-void">{activeDiagnostic.note}</p>
+            ) : null}
           </div>
+        </m.div>
+
+        <div className="tbs-axis-divider" aria-hidden="true">
+          <span className="mono-studio">+</span>
+          <div className="tbs-axis-line" />
+          <span className="mono-studio">6-STEP DECISION LADDER</span>
+          <div className="tbs-axis-line" />
+          <span className="mono-studio">+</span>
+        </div>
+
+        <div className="stack-md">
+          <div className="stack-sm" style={{ maxWidth: "560px" }}>
+            <h3 className="heading-sub">Think before writing code.</h3>
+            <p className="body-studio">
+              Every session walks a strict six-step decision ladder so agents
+              reuse what exists before creating new abstractions.
+            </p>
+          </div>
+
+          <ol className="ladder-table-list">
+            {DECISION_LADDER.map((item) => (
+              <li key={item.step} className="ladder-table-row">
+                <span className="mono-studio ink-crimson">{item.step}</span>
+                <span className="heading-item">{item.question}</span>
+                <span className="body-studio">{item.action}</span>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>

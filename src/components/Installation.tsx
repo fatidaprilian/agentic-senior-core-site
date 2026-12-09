@@ -1,56 +1,74 @@
 import { useState } from "react";
-import { AnimatePresence, m } from "motion/react";
+import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import CopyCommand from "./CopyCommand";
-import TerminalDemo from "./TerminalDemo";
-import UnderlineTabs from "./UnderlineTabs";
+import { DualDiagonalArrow } from "./StudioIcons";
+import { GITHUB_REPO_URL } from "../constants/release";
 import { INSTALL_PRESETS, type InstallPreset } from "../data/hosts";
 
-const PRESET_TABS = INSTALL_PRESETS.map((preset) => ({
-  id: preset.id,
-  label: preset.label,
-}));
-
-export default function Installation({
-  shortVersion,
-}: {
-  shortVersion: string;
-}) {
+export default function Installation() {
   const [presetId, setPresetId] = useState<InstallPreset["id"]>("all");
+  const shouldReduceMotion = useReducedMotion();
+
   const activePreset =
     INSTALL_PRESETS.find((item) => item.id === presetId) ?? INSTALL_PRESETS[0];
 
   return (
-    <section id="install" className="section" aria-label="Quick Start and CLI">
-      <div className="container">
+    <section
+      id="install"
+      className="band-white band-pad"
+      aria-label="Quick Start"
+    >
+      <div className="studio-container stack-lg">
         <div className="grid-12 grid-align-start">
-          <div className="col-5">
-            <h2 className="heading-lg">Install once, route by host.</h2>
-            <p className="text-lead">{activePreset.summary}</p>
-
-            <div className="mt-md">
-              <UnderlineTabs
-                tabs={PRESET_TABS}
-                activeId={activePreset.id}
-                onSelect={setPresetId}
-                ariaLabel="Choose target host setup"
-                layoutId="install-host"
-                idPrefix="install-tab"
-                panelId="install-stepper-panel"
-              />
+          <div className="col-5 stack-md">
+            <div className="stack-sm">
+              <h2 className="heading-studio">
+                Install once.{" "}
+                <span className="ink-soft">Keep your repo clean.</span>
+              </h2>
+              <p className="lead-studio">{activePreset.summary}</p>
             </div>
 
-            <div className="panel p-panel mt-md">
-              <div className="row-between">
-                <span className="heading-sm">Zero-Footprint Store</span>
-                <span className="badge badge-live">{shortVersion}</span>
-              </div>
-              <p className="text-body mt-xs">
-                Per-project profiles, codebase caches, and evidence logs live
-                outside team repositories under{" "}
-                <code className="inline-code">
-                  ~/.config/agentic-senior-core/projects/&lt;hash&gt;/
-                </code>
-                .
+            <div
+              className="underline-tabs"
+              role="tablist"
+              aria-label="Choose target host setup"
+            >
+              {INSTALL_PRESETS.map((preset) => {
+                const isSelected = preset.id === activePreset.id;
+                return (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    role="tab"
+                    id={`install-tab-${preset.id}`}
+                    aria-selected={isSelected}
+                    aria-controls="install-stepper-panel"
+                    className="underline-tab-btn"
+                    onClick={() => setPresetId(preset.id)}
+                  >
+                    <span>{preset.label}</span>
+                    {isSelected ? (
+                      <m.span
+                        layoutId="install-host-underline"
+                        className="underline-tab-bar"
+                        transition={{
+                          type: "spring",
+                          stiffness: 380,
+                          damping: 32,
+                        }}
+                      />
+                    ) : null}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="zero-footprint-box stack-sm">
+              <div className="heading-item">Zero-footprint by default</div>
+              <p className="body-studio" style={{ fontSize: "0.84rem" }}>
+                Project profiles and local caches stay outside team repositories
+                unless you explicitly opt into shared configuration.
               </p>
             </div>
           </div>
@@ -65,20 +83,28 @@ export default function Installation({
               <m.ol
                 key={activePreset.id}
                 className="install-stepper"
-                initial={{ opacity: 0, y: 6 }}
+                initial={
+                  shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 8 }
+                }
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.16 }}
+                exit={
+                  shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }
+                }
+                transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
               >
                 {activePreset.steps.map((step) => (
                   <li key={step.number} className="install-step">
-                    <div className="install-step-inner">
-                      <span className="badge badge-live">{step.number}</span>
-                      <div className="install-step-content">
-                        <h3 className="heading-sm">{step.title}</h3>
-                        <p className="text-body">{step.body}</p>
-                        <CopyCommand command={step.command} />
+                    <span className="mono-studio ink-crimson">
+                      {step.number}
+                    </span>
+                    <div className="install-step-content">
+                      <div>
+                        <h3 className="heading-item">{step.title}</h3>
+                        <p className="body-studio" style={{ marginTop: "4px" }}>
+                          {step.body}
+                        </p>
                       </div>
+                      <CopyCommand command={step.command} />
                     </div>
                   </li>
                 ))}
@@ -87,7 +113,38 @@ export default function Installation({
           </div>
         </div>
 
-        <TerminalDemo />
+        <div
+          className="row-between"
+          style={{
+            paddingTop: "32px",
+            borderTop: "1px solid var(--st-hairline-light)",
+          }}
+        >
+          <p className="body-studio" style={{ maxWidth: "56ch" }}>
+            Need raw benchmark logs, host capability notes, or empirical rule
+            grounding? Inspect the source manuals directly.
+          </p>
+          <div className="row-inline" style={{ gap: "24px", flexWrap: "wrap" }}>
+            <a
+              href={`${GITHUB_REPO_URL}/blob/main/benchmarks/RESULTS.md`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="cta-dotted"
+            >
+              <span>Benchmark Logs</span>
+              <DualDiagonalArrow size={14} />
+            </a>
+            <a
+              href={`${GITHUB_REPO_URL}/blob/main/docs/INSTALLATION.md`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="cta-dotted"
+            >
+              <span>Full Documentation</span>
+              <DualDiagonalArrow size={14} />
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );

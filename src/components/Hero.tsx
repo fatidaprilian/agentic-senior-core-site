@@ -1,85 +1,90 @@
-import { useState } from "react";
-import { AnimatePresence, m } from "motion/react";
-import { ArrowRight, ArrowUpRight, ShieldAlert } from "lucide-react";
+import { useRef, useState } from "react";
+import {
+  AnimatePresence,
+  m,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "motion/react";
 import CopyCommand from "./CopyCommand";
-import TelemetryStrip from "./TelemetryStrip";
-import UnderlineTabs from "./UnderlineTabs";
-import { GITHUB_REPO_URL, INSTALL_COMMAND } from "../constants/release";
+import { DualDiagonalArrow, HorizontalSwapArrow } from "./StudioIcons";
+import { INSTALL_COMMAND } from "../constants/release";
 import { INTERCEPT_MOMENTS, type InterceptMoment } from "../data/hooks";
-import { ADDITIONAL_HOST_COUNT } from "../data/hosts";
-
-const INTERCEPT_TABS = INTERCEPT_MOMENTS.map((item) => ({
-  id: item.id,
-  label: item.tabLabel,
-}));
 
 export default function Hero() {
   const [activeMomentId, setActiveMomentId] =
     useState<InterceptMoment["id"]>("before-run");
+  const showcaseRef = useRef<HTMLDivElement | null>(null);
+  const shouldReduceMotion = useReducedMotion() ?? false;
+
+  const { scrollYProgress } = useScroll({
+    target: showcaseRef,
+    offset: ["start 92%", "end 15%"],
+  });
+
+  const smoothScroll = useSpring(scrollYProgress, {
+    stiffness: 150,
+    damping: 26,
+    restDelta: 0.001,
+  });
+
+  const frameScale = useTransform(smoothScroll, [0, 0.55], [0.96, 1]);
+  const imageScale = useTransform(smoothScroll, [0, 1], [1.06, 1]);
+  const imageY = useTransform(smoothScroll, [0, 1], [-12, 12]);
 
   const activeMoment =
     INTERCEPT_MOMENTS.find((item) => item.id === activeMomentId) ??
     INTERCEPT_MOMENTS[0];
 
-  const verdictBadgeClass =
-    activeMoment.verdictTone === "accent"
-      ? "badge badge-accent"
+  const verdictLabel =
+    activeMoment.verdictTone === "danger"
+      ? "DENIED"
       : activeMoment.verdictTone === "amber"
-        ? "badge badge-amber"
-        : "badge badge-live";
+        ? "FLAGGED"
+        : "HELD";
+
+  const verdictStampClass =
+    activeMoment.verdictTone === "danger"
+      ? "flat-stamp flat-stamp-crimson"
+      : "flat-stamp";
 
   return (
-    <section id="top" className="hero-section" aria-label="Overview">
-      <div className="container hero-content">
-        <h1 className="display-hero">
+    <section id="top" className="band-paper hero-band" aria-label="Overview">
+      <div className="studio-container">
+        <h1 className="display-studio-hero">
           <m.span
-            className="hero-line-mask"
-            initial={{ y: 12, opacity: 0.88 }}
+            style={{ display: "block" }}
+            initial={shouldReduceMotion ? false : { y: 14, opacity: 0.92 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.36, ease: [0.2, 0.65, 0.3, 1] }}
           >
-            Stop AI coding agents
+            Keep AI coding agents
           </m.span>
           <m.span
-            className="hero-line-mask"
-            initial={{ y: 12, opacity: 0.88 }}
+            className="ink-soft"
+            style={{ display: "block" }}
+            initial={shouldReduceMotion ? false : { y: 14, opacity: 0.92 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{
-              duration: 0.34,
-              delay: 0.05,
-              ease: [0.22, 1, 0.36, 1],
+              duration: 0.38,
+              delay: shouldReduceMotion ? 0 : 0.05,
+              ease: [0.2, 0.65, 0.3, 1],
             }}
           >
-            from shipping <em className="serif-italic">slop or secrets.</em>
+            from shipping{" "}
+            <span className="ink-crimson">slop or secrets.</span>
           </m.span>
         </h1>
 
-        <div className="grid-12 hero-editorial-split">
-          <div className="col-6">
-            <p className="text-lead mt-0">
-              One npm plugin and CLI for Claude Code, Cursor, Codex,
-              Antigravity, and {ADDITIONAL_HOST_COUNT} other editors—blocking
-              unsafe commands, catching security and UI defects on edit, and
-              holding turn stop until tests pass.
+        <div className="grid-12 hero-subrow">
+          <div className="col-7">
+            <p className="lead-studio">
+              Runtime lifecycle hooks and practical engineering standards for
+              Claude Code, Antigravity, Codex, Cursor, and your everyday
+              editors.
             </p>
-
-            <div className="hero-cta-row">
-              <a className="btn btn-primary" href="#install">
-                <span>Start Setup</span>
-                <ArrowRight size={15} aria-hidden="true" />
-              </a>
-              <a
-                className="btn-link"
-                href={GITHUB_REPO_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span>Inspect Source on GitHub</span>
-                <ArrowUpRight size={14} aria-hidden="true" />
-              </a>
-            </div>
-
-            <div className="hero-command-wrap">
+            <div className="hero-copy-wrap">
               <CopyCommand
                 command={INSTALL_COMMAND}
                 label="Copy global install command"
@@ -87,60 +92,123 @@ export default function Hero() {
             </div>
           </div>
 
-          <aside
-            className="col-6 studio-specimen"
-            aria-label="Runtime enforcement examples"
-          >
-            <div className="specimen-plate-header">
-              <span className="mono-meta">{activeMoment.hookStage}</span>
-              <span className="mono-meta">{activeMoment.ruleMeta}</span>
+          <div className="col-5 hero-cta-group">
+            <a href="#install" className="btn-liquid">
+              <span className="btn-liquid-wipe" aria-hidden="true" />
+              <span className="btn-liquid-label">Quick Start</span>
+              <span className="btn-liquid-disc" aria-hidden="true">
+                <HorizontalSwapArrow size={15} />
+              </span>
+            </a>
+
+            <a href="#compare" className="cta-dotted">
+              <span>See Code Standard</span>
+              <DualDiagonalArrow size={14} />
+            </a>
+          </div>
+        </div>
+
+        <m.div
+          ref={showcaseRef}
+          className="hero-banner-frame"
+          style={shouldReduceMotion ? undefined : { scale: frameScale }}
+        >
+          <m.img
+            src="/banner.jpg"
+            alt="ASC — No slop anymore."
+            className="hero-banner-img"
+            style={
+              shouldReduceMotion ? undefined : { scale: imageScale, y: imageY }
+            }
+          />
+        </m.div>
+
+        <div className="tbs-axis-divider" aria-hidden="true">
+          <span className="mono-studio">+</span>
+          <div className="tbs-axis-line" />
+          <span className="mono-studio">RUNTIME INTERCEPT SPECIMEN</span>
+          <div className="tbs-axis-line" />
+          <span className="mono-studio">+</span>
+        </div>
+
+        <aside
+          className="specimen-frame"
+          aria-label="Runtime enforcement examples"
+        >
+          <div className="specimen-bar">
+            <div
+              className="underline-tabs"
+              role="tablist"
+              aria-label="Inspect runtime enforcement moments"
+            >
+              {INTERCEPT_MOMENTS.map((moment) => {
+                const isSelected = moment.id === activeMoment.id;
+                return (
+                  <button
+                    key={moment.id}
+                    type="button"
+                    role="tab"
+                    id={`hero-tab-${moment.id}`}
+                    aria-selected={isSelected}
+                    aria-controls="hero-intercept-panel"
+                    className="underline-tab-btn"
+                    onClick={() => setActiveMomentId(moment.id)}
+                  >
+                    <span>{moment.tabLabel}</span>
+                    {isSelected ? (
+                      <m.span
+                        layoutId="hero-specimen-underline"
+                        className="underline-tab-bar"
+                        transition={{
+                          type: "spring",
+                          stiffness: 380,
+                          damping: 32,
+                        }}
+                      />
+                    ) : null}
+                  </button>
+                );
+              })}
             </div>
 
-            <AnimatePresence mode="wait">
-              <m.div
-                key={activeMoment.id}
-                id="hero-intercept-panel"
-                role="tabpanel"
-                aria-labelledby={`hero-tab-${activeMoment.id}`}
-                className="intercept-body"
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.16 }}
-              >
-                <div className="intercept-attempt">
-                  <div className="mono-meta">{activeMoment.attemptLabel}</div>
-                  <pre className="intercept-code">
+            <span className={verdictStampClass}>{verdictLabel}</span>
+          </div>
+
+          <AnimatePresence mode="wait">
+            <m.div
+              key={activeMoment.id}
+              id="hero-intercept-panel"
+              role="tabpanel"
+              aria-labelledby={`hero-tab-${activeMoment.id}`}
+              className="specimen-body"
+              initial={
+                shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 8 }
+              }
+              animate={{ opacity: 1, y: 0 }}
+              exit={
+                shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }
+              }
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <div className="grid-12 grid-align-center">
+                <div className="col-7 specimen-code-well">
+                  <div className="mono-studio" style={{ color: "#9b9ba3" }}>
+                    {activeMoment.attemptLabel}
+                  </div>
+                  <pre>
                     <code>{activeMoment.attemptSnippet}</code>
                   </pre>
                 </div>
-
-                <div className="intercept-verdict-row">
-                  <span className={verdictBadgeClass}>
-                    <ShieldAlert size={12} aria-hidden="true" />
-                    <span>{activeMoment.verdict}</span>
-                  </span>
-                  <p className="text-body">{activeMoment.summary}</p>
+                <div className="col-5 stack-sm">
+                  <div className="mono-studio ink-crimson">
+                    {activeMoment.hookStage} · {activeMoment.verdict}
+                  </div>
+                  <p className="body-studio">{activeMoment.summary}</p>
                 </div>
-              </m.div>
-            </AnimatePresence>
-
-            <div className="specimen-footer">
-              <UnderlineTabs
-                tabs={INTERCEPT_TABS}
-                activeId={activeMoment.id}
-                onSelect={setActiveMomentId}
-                ariaLabel="Inspect runtime enforcement moments"
-                layoutId="hero-intercept-tab"
-                idPrefix="hero-tab"
-                panelId="hero-intercept-panel"
-                className="specimen-tabs"
-              />
-            </div>
-          </aside>
-        </div>
-
-        <TelemetryStrip />
+              </div>
+            </m.div>
+          </AnimatePresence>
+        </aside>
       </div>
     </section>
   );

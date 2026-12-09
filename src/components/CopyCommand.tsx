@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { AlertCircle, Check, Copy } from "lucide-react";
 
 type CopyState = "idle" | "copied" | "error";
 
@@ -52,73 +51,66 @@ export default function CopyCommand({
     scheduleReset();
   };
 
+  const statusAnnouncement =
+    copyState === "copied"
+      ? `Copied ${command}`
+      : copyState === "error"
+        ? "Copy failed"
+        : "";
+
+  const buttonText =
+    copyState === "copied"
+      ? "COPIED"
+      : copyState === "error"
+        ? "FAILED"
+        : "COPY";
+
   if (variant === "inline") {
     return (
-      <button
-        type="button"
-        className={className ? `inline-copy-btn ${className}` : "inline-copy-btn"}
-        onClick={handleCopy}
-        aria-label={label ?? `Copy command: ${command}`}
-        aria-live="polite"
-        title={command}
-      >
-        {copyState === "copied" ? (
-          <Check
-            size={13}
-            className="icon-inline text-live"
-            aria-hidden="true"
-          />
-        ) : copyState === "error" ? (
-          <AlertCircle
-            size={13}
-            className="icon-inline text-accent"
-            aria-hidden="true"
-          />
-        ) : (
-          <Copy size={13} className="icon-inline" aria-hidden="true" />
-        )}
-        <span className="inline-copy-text">
-          {copyState === "copied"
-            ? "Copied"
-            : copyState === "error"
-              ? "Failed"
-              : "Copy"}
+      <>
+        <button
+          type="button"
+          className={
+            className ? `copy-text-btn ${className}` : "copy-text-btn"
+          }
+          data-state={copyState}
+          onClick={handleCopy}
+          aria-label={label ?? `Copy command: ${command}`}
+          title={command}
+        >
+          {buttonText}
+        </button>
+        <span className="sr-only" role="status" aria-live="polite">
+          {statusAnnouncement}
         </span>
-      </button>
+      </>
     );
   }
 
   return (
-    <div className={className ? `command-box ${className}` : "command-box"}>
-      <span className="command-prefix" aria-hidden="true">
-        $
-      </span>
-      <code title={command}>{command}</code>
+    <div
+      className={
+        className ? `command-hairline ${className}` : "command-hairline"
+      }
+    >
+      <div className="command-hairline-left">
+        <span className="mono-studio ink-crimson" aria-hidden="true">
+          $
+        </span>
+        <code title={command}>{command}</code>
+      </div>
       <button
         type="button"
         onClick={handleCopy}
         data-state={copyState}
-        className="command-copy-btn"
+        className="copy-text-btn"
         aria-label={label ?? `Copy command: ${command}`}
-        aria-live="polite"
       >
-        {copyState === "copied" ? (
-          <>
-            <Check size={15} aria-hidden="true" />
-            <span>Copied</span>
-          </>
-        ) : copyState === "error" ? (
-          <>
-            <AlertCircle size={15} aria-hidden="true" />
-            <span>Copy failed</span>
-          </>
-        ) : (
-          <>
-            <Copy size={15} aria-hidden="true" />
-            <span>Copy</span>
-          </>
-        )}
+        {buttonText}
       </button>
+      <span className="sr-only" role="status" aria-live="polite">
+        {statusAnnouncement}
+      </span>
     </div>
   );
 }

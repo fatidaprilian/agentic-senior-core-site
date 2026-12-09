@@ -23,7 +23,7 @@ export type InstallStepItem = {
 };
 
 export type InstallPreset = {
-  id: "all" | "claude" | "antigravity" | "codex" | "cursor" | "opencode";
+  id: "all" | "antigravity" | "claude" | "codex" | "cursor" | "opencode";
   label: string;
   summary: string;
   steps: readonly InstallStepItem[];
@@ -33,55 +33,55 @@ export const HOST_MATRIX: readonly HostEntry[] = [
   {
     name: "Google Antigravity",
     tier: 1,
-    tierLabel: "Tier 1 · Full Hooks",
+    tierLabel: "Full Hooks",
     delivery: "Native Plugin",
     sessionStart: true,
     preTool: true,
     postTool: true,
     stop: true,
     installCmd: "asc global --antigravity",
-    notes: "App, IDE, and CLI with Stop verification & Scope Drift gates.",
+    notes: "App, IDE, and CLI with Stop verification and Scope Drift gates.",
   },
   {
     name: "Claude Code",
     tier: 1,
-    tierLabel: "Tier 1 · Full Hooks",
+    tierLabel: "Full Hooks",
     delivery: "Native Plugin",
     sessionStart: true,
     preTool: true,
     postTool: true,
     stop: false,
     installCmd: `claude plugin marketplace add ${GITHUB_REPO_SLUG}`,
-    notes: "Marketplace plugin + SubagentStart & PreCompact guards.",
+    notes: "Marketplace plugin with SubagentStart and PreCompact guards.",
   },
   {
     name: "OpenAI Codex CLI",
     tier: 1,
-    tierLabel: "Tier 1 · Full Hooks",
+    tierLabel: "Full Hooks",
     delivery: "Native Plugin",
     sessionStart: true,
     preTool: true,
     postTool: true,
     stop: false,
     installCmd: `codex plugin marketplace add ${GITHUB_REPO_SLUG}`,
-    notes: "Supports apply_patch & commandWindows with SHA-256 trust.",
+    notes: "Supports apply_patch and Windows shell checks with SHA-256 trust.",
   },
   {
     name: "Cursor",
     tier: 1,
-    tierLabel: "Tier 1 · Full Hooks",
+    tierLabel: "Full Hooks",
     delivery: "Adapter",
     sessionStart: true,
     preTool: true,
     postTool: true,
     stop: false,
     installCmd: "asc adapter --cursor",
-    notes: "Emits .cursor/rules/*.mdc (alwaysApply) + Cursor Hooks v1.",
+    notes: "Emits always-applied rules paired with Cursor Agent Hooks.",
   },
   {
     name: "GitHub Copilot CLI",
     tier: 1,
-    tierLabel: "Tier 1 · Full Hooks",
+    tierLabel: "Full Hooks",
     delivery: "Native Plugin",
     sessionStart: true,
     preTool: true,
@@ -93,31 +93,31 @@ export const HOST_MATRIX: readonly HostEntry[] = [
   {
     name: "OpenCode",
     tier: 2,
-    tierLabel: "Tier 2 · JS Plugin",
+    tierLabel: "JS Plugin",
     delivery: "JS Plugin",
     sessionStart: true,
     preTool: true,
     postTool: false,
     stop: false,
     installCmd: "asc global --opencode",
-    notes: "V2 setup(ctx) plugin with host-tagged evidence & auto-demotion.",
+    notes: "V2 setup(ctx) plugin with host-tagged evidence and auto-demotion.",
   },
   {
     name: "Kilo Code",
     tier: 2,
-    tierLabel: "Tier 2 · JS Plugin",
+    tierLabel: "JS Plugin",
     delivery: "JS Plugin",
     sessionStart: true,
     preTool: true,
     postTool: false,
     stop: false,
     installCmd: "asc adapter --kilocode",
-    notes: "JS plugin + Markdown rules under .kilo/.",
+    notes: "JS plugin paired with Markdown rules under .kilo/.",
   },
   {
     name: "Gemini CLI",
     tier: 3,
-    tierLabel: "Tier 3 · Skills Only",
+    tierLabel: "Skills",
     delivery: "Native Plugin",
     sessionStart: false,
     preTool: false,
@@ -129,7 +129,7 @@ export const HOST_MATRIX: readonly HostEntry[] = [
   {
     name: "Roo Code",
     tier: 3,
-    tierLabel: "Tier 3 · Skills Only",
+    tierLabel: "Skills",
     delivery: "Adapter",
     sessionStart: false,
     preTool: false,
@@ -141,7 +141,7 @@ export const HOST_MATRIX: readonly HostEntry[] = [
   {
     name: "Hermes",
     tier: 3,
-    tierLabel: "Tier 3 · Skills Only",
+    tierLabel: "Skills",
     delivery: "Native Plugin",
     sessionStart: false,
     preTool: false,
@@ -153,7 +153,7 @@ export const HOST_MATRIX: readonly HostEntry[] = [
   {
     name: "Devin Desktop",
     tier: 4,
-    tierLabel: "Tier 4 · Instruction",
+    tierLabel: "Adapter",
     delivery: "Adapter",
     sessionStart: false,
     preTool: false,
@@ -165,7 +165,7 @@ export const HOST_MATRIX: readonly HostEntry[] = [
   {
     name: "Windsurf",
     tier: 4,
-    tierLabel: "Tier 4 · Instruction",
+    tierLabel: "Adapter",
     delivery: "Adapter",
     sessionStart: false,
     preTool: false,
@@ -177,7 +177,7 @@ export const HOST_MATRIX: readonly HostEntry[] = [
   {
     name: "Cline",
     tier: 4,
-    tierLabel: "Tier 4 · Instruction",
+    tierLabel: "Adapter",
     delivery: "Adapter",
     sessionStart: false,
     preTool: false,
@@ -189,7 +189,7 @@ export const HOST_MATRIX: readonly HostEntry[] = [
   {
     name: "Copilot (VS Code)",
     tier: 4,
-    tierLabel: "Tier 4 · Instruction",
+    tierLabel: "Adapter",
     delivery: "Adapter",
     sessionStart: false,
     preTool: false,
@@ -201,7 +201,7 @@ export const HOST_MATRIX: readonly HostEntry[] = [
   {
     name: "Kiro",
     tier: 4,
-    tierLabel: "Tier 4 · Instruction",
+    tierLabel: "Adapter",
     delivery: "Adapter",
     sessionStart: false,
     preTool: false,
@@ -213,7 +213,7 @@ export const HOST_MATRIX: readonly HostEntry[] = [
   {
     name: "Zed",
     tier: 4,
-    tierLabel: "Tier 4 · Instruction",
+    tierLabel: "Adapter",
     delivery: "Adapter",
     sessionStart: false,
     preTool: false,
@@ -225,7 +225,7 @@ export const HOST_MATRIX: readonly HostEntry[] = [
   {
     name: "Continue",
     tier: 4,
-    tierLabel: "Tier 4 · Instruction",
+    tierLabel: "Adapter",
     delivery: "Adapter",
     sessionStart: false,
     preTool: false,
@@ -237,7 +237,7 @@ export const HOST_MATRIX: readonly HostEntry[] = [
   {
     name: "Aider",
     tier: 4,
-    tierLabel: "Tier 4 · Instruction",
+    tierLabel: "Adapter",
     delivery: "Adapter",
     sessionStart: false,
     preTool: false,
@@ -259,31 +259,57 @@ export const INSTALL_PRESETS: readonly InstallPreset[] = [
     id: "all",
     label: "All Hosts",
     summary:
-      "Install globally once, configure detected plugin hosts with zero project files, and optionally enable the global Git pre-commit gate.",
+      "Install globally once, configure detected global hosts with zero project clutter, and optionally enable the global Git pre-commit safety net.",
     steps: [
       {
         number: "01",
-        title: "Install or force-update globally",
+        title: "Install or update globally",
         body: "Use @latest so asc, agentic-senior-core, and ascx are immediately updated in PATH.",
         command: INSTALL_COMMAND,
       },
       {
         number: "02",
-        title: "Configure all detected global hosts",
-        body: "Write global rules, skills, and hooks with zero project-root files. Append --with-git-hook for the global pre-commit gate.",
+        title: "Configure detected global hosts",
+        body: "Writes global rules, workflows, and hooks with zero repo files. Append --with-git-hook for the global pre-commit gate.",
         command: "asc global --all --with-git-hook",
       },
       {
         number: "03",
         title: "Emit per-project adapters (optional)",
-        body: "Generate local instruction adapters only for Tier 3/4 editors inside an explicit repository.",
+        body: "Generate local instruction adapters inside a repository when using adapter-tier editors.",
         command: "asc adapter --all",
       },
       {
         number: "04",
-        title: "Verify manifests and hook latency",
-        body: "Run live hook dry-runs and confirm detected host capability tiers.",
+        title: "Verify setup and dry-run hooks",
+        body: "Run live hook dry-runs and confirm detected host setups.",
         command: "asc doctor && asc status",
+      },
+    ],
+  },
+  {
+    id: "antigravity",
+    label: "Antigravity",
+    summary:
+      "Full lifecycle enforcement across App, IDE, and CLI including pre-tool blocks, diff audits, and completion verification.",
+    steps: [
+      {
+        number: "01",
+        title: "Install ASC CLI globally",
+        body: "Install the global package to expose asc and ascx commands.",
+        command: INSTALL_COMMAND,
+      },
+      {
+        number: "02",
+        title: "Wire global Antigravity plugin",
+        body: "Installs rules, workflows, and hooks globally without touching project roots.",
+        command: "asc global --antigravity",
+      },
+      {
+        number: "03",
+        title: "Verify live hooks",
+        body: "Run dry-run checks across installed hooks.",
+        command: "asc doctor",
       },
     ],
   },
@@ -291,7 +317,7 @@ export const INSTALL_PRESETS: readonly InstallPreset[] = [
     id: "claude",
     label: "Claude Code",
     summary:
-      "Native marketplace plugin with SessionStart, SubagentStart, PreToolUse, PostToolUse, and plain-text PreCompact protection.",
+      "Native marketplace plugin with session, subagent, pre-tool, post-tool, and compaction protection.",
     steps: [
       {
         number: "01",
@@ -302,7 +328,7 @@ export const INSTALL_PRESETS: readonly InstallPreset[] = [
       {
         number: "02",
         title: "Install the plugin bundle",
-        body: "Pull the canonical rules, 8 skills, and .claude-plugin hooks.",
+        body: "Pull the canonical rules, workflows, and native hooks.",
         command:
           "claude plugin install agentic-senior-core@agentic-senior-core",
       },
@@ -315,39 +341,7 @@ export const INSTALL_PRESETS: readonly InstallPreset[] = [
       {
         number: "04",
         title: "Check host registration",
-        body: "Confirm Tier 1 plugin status and run hook latency checks.",
-        command: "asc doctor",
-      },
-    ],
-  },
-  {
-    id: "antigravity",
-    label: "Antigravity",
-    summary:
-      "Full 5-stage lifecycle enforcement across App, IDE, and CLI including PreInvocation ladder pulses and Stop verification.",
-    steps: [
-      {
-        number: "01",
-        title: "Install ASC CLI globally",
-        body: "Install the global package to expose asc and ascx commands.",
-        command: INSTALL_COMMAND,
-      },
-      {
-        number: "02",
-        title: "Wire global Antigravity plugin",
-        body: "Installs canonical rules, skills, and hooks.json globally with zero repo files.",
-        command: "asc global --antigravity",
-      },
-      {
-        number: "03",
-        title: "Fingerprint current workspace",
-        body: "Cache stack, layers, and solo/team-guest posture out-of-repo.",
-        command: "asc profile --scan",
-      },
-      {
-        number: "04",
-        title: "Verify hooks & preview tooling",
-        body: "Run live hook dry-runs and inspect millisecond hook latencies.",
+        body: "Confirm active plugin registration and run hook checks.",
         command: "asc doctor",
       },
     ],
@@ -356,18 +350,18 @@ export const INSTALL_PRESETS: readonly InstallPreset[] = [
     id: "codex",
     label: "Codex CLI",
     summary:
-      "Native codex-hooks.json supporting Bash and apply_patch inspection with SHA-256 Trust Review and Windows commandWindows support.",
+      "Native Codex hooks supporting shell commands and patch inspection across macOS, Linux, and Windows.",
     steps: [
       {
         number: "01",
         title: "Add Codex plugin marketplace",
-        body: "Register the official repository marketplace inside OpenAI Codex CLI.",
+        body: "Register the repository marketplace inside OpenAI Codex CLI.",
         command: `codex plugin marketplace add ${GITHUB_REPO_SLUG}`,
       },
       {
         number: "02",
         title: "Install agentic-senior-core",
-        body: "Install the plugin and approve the SHA-256 hook trust prompt once.",
+        body: "Install the plugin and approve the hook trust prompt once.",
         command: "codex plugins install agentic-senior-core",
       },
       {
@@ -378,8 +372,8 @@ export const INSTALL_PRESETS: readonly InstallPreset[] = [
       },
       {
         number: "04",
-        title: "Verify Codex hook manifest",
-        body: "Confirm codex-apply-patch and PreToolUse dry-runs pass.",
+        title: "Verify hook manifest",
+        body: "Confirm patch and shell dry-runs pass.",
         command: "asc doctor",
       },
     ],
@@ -388,7 +382,7 @@ export const INSTALL_PRESETS: readonly InstallPreset[] = [
     id: "cursor",
     label: "Cursor",
     summary:
-      "Generates .cursor/rules/agentic-senior-core.mdc (alwaysApply) paired with Cursor Agent Hooks v1 for shell and tool checks.",
+      "Generates always-applied Cursor rules paired with Agent Hooks for shell and edit checks.",
     steps: [
       {
         number: "01",
@@ -399,19 +393,19 @@ export const INSTALL_PRESETS: readonly InstallPreset[] = [
       {
         number: "02",
         title: "Emit Cursor rules & hooks",
-        body: "Run inside your repository to generate .cursor/rules and .cursor/hooks.json.",
+        body: "Generate local Cursor rules and hook definitions inside your repository.",
         command: "asc adapter --cursor",
       },
       {
         number: "03",
         title: "Add repo pre-commit fallback",
-        body: "Optional Git hook for secrets, oversized blobs, and jscpd clone checks.",
+        body: "Optional Git hook for staged secrets and duplicate code checks.",
         command: "asc install-git-hook",
       },
       {
         number: "04",
-        title: "Verify Cursor Tier 1 detection",
-        body: "Confirm active rule files and hook execution timing.",
+        title: "Verify Cursor detection",
+        body: "Confirm active rule files and hook setup.",
         command: "asc status",
       },
     ],
@@ -420,7 +414,7 @@ export const INSTALL_PRESETS: readonly InstallPreset[] = [
     id: "opencode",
     label: "OpenCode",
     summary:
-      "Tier 2 JS Plugin (setup(ctx)) with standalone host-tagged evidence tracking, permission guards, and auto-demotion parity.",
+      "JS Plugin with permission guards, host-tagged tracking, and automatic noisy-rule adaptation.",
     steps: [
       {
         number: "01",
@@ -431,7 +425,7 @@ export const INSTALL_PRESETS: readonly InstallPreset[] = [
       {
         number: "02",
         title: "Install global OpenCode plugin",
-        body: "Registers the V2 JS plugin globally with zero per-project clutter.",
+        body: "Registers the JS plugin globally with zero per-project clutter.",
         command: "asc global --opencode",
       },
       {
@@ -439,12 +433,6 @@ export const INSTALL_PRESETS: readonly InstallPreset[] = [
         title: "Or emit per-repo OpenCode files",
         body: "Writes AGENTS.md, .opencode/plugins/, and .opencode/skills/ locally.",
         command: "asc adapter --opencode",
-      },
-      {
-        number: "04",
-        title: "Inspect OpenCode evidence telemetry",
-        body: "Review host-tagged hit, fix, and override rates per repo.",
-        command: "asc insights",
       },
     ],
   },

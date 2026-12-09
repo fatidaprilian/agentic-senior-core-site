@@ -8,16 +8,12 @@ import {
   TOTAL_HOST_COUNT,
 } from "../src/data/hosts.ts";
 import {
-  CLI_SAMPLES,
   DEFAULT_SKILL_COUNT,
   OPT_IN_SKILL_COUNT,
   SKILLS_CATALOG,
   TOTAL_SKILL_COUNT,
 } from "../src/data/skills.ts";
-import {
-  INTERCEPT_MOMENTS,
-  SIMULATOR_SCENARIOS,
-} from "../src/data/hooks.ts";
+import { HOOK_STAGES, INTERCEPT_MOMENTS } from "../src/data/hooks.ts";
 
 test("host catalog SSOT counts and CLI flags stay consistent", () => {
   assert.equal(TOTAL_HOST_COUNT, HOST_MATRIX.length);
@@ -49,19 +45,14 @@ test("skills catalog SSOT counts stay consistent", () => {
   assert.equal(DEFAULT_SKILL_COUNT + OPT_IN_SKILL_COUNT, TOTAL_SKILL_COUNT);
 });
 
-test("hero, simulator, and CLI samples omit synthetic millisecond timings", () => {
+test("hero moments and hook stages omit synthetic millisecond timings", () => {
   const msPattern = /\d+\.\d+ms/;
   for (const moment of INTERCEPT_MOMENTS) {
     assert.equal(msPattern.test(moment.ruleMeta), false);
     assert.equal(msPattern.test(moment.summary), false);
   }
-  for (const scenario of SIMULATOR_SCENARIOS) {
-    assert.equal(msPattern.test(scenario.ruleId), false);
-    assert.equal(msPattern.test(scenario.explanation), false);
-  }
-  for (const sample of CLI_SAMPLES) {
-    for (const line of sample.lines) {
-      assert.equal(msPattern.test(line), false);
-    }
+  for (const stage of HOOK_STAGES) {
+    assert.equal(msPattern.test(stage.summary), false);
+    assert.equal(msPattern.test(stage.payload), false);
   }
 });

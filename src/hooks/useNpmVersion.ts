@@ -9,19 +9,15 @@ import {
   toShortVersion,
 } from "../utils/releaseHelpers";
 
-export type NpmVersionStatus = "loading" | "live" | "fallback";
-
 export type NpmVersionState = {
   version: string;
   shortVersion: string;
-  status: NpmVersionStatus;
 };
 
 const FETCH_TIMEOUT_MS = 5000;
 
 export function useNpmVersion(): NpmVersionState {
   const [version, setVersion] = useState(FALLBACK_VERSION);
-  const [status, setStatus] = useState<NpmVersionStatus>("loading");
 
   useEffect(() => {
     const controller = new AbortController();
@@ -39,11 +35,9 @@ export function useNpmVersion(): NpmVersionState {
         const parsed = extractValidatedVersion(payload);
         if (!parsed) throw new Error("Invalid package version");
         setVersion(`v${parsed}`);
-        setStatus("live");
       })
       .catch(() => {
         setVersion(FALLBACK_VERSION);
-        setStatus("fallback");
       })
       .finally(() => {
         window.clearTimeout(timeoutId);
@@ -58,6 +52,5 @@ export function useNpmVersion(): NpmVersionState {
   return {
     version,
     shortVersion: toShortVersion(version, FALLBACK_SHORT_VERSION),
-    status,
   };
 }

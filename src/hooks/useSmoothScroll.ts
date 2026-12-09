@@ -1,14 +1,88 @@
 import { useEffect } from "react";
+import Lenis from "lenis";
+
+let activeLenis: Lenis | null = null;
 
 /**
- * Handles same-page anchor jumps with native smooth scrolling when reduced motion
- * is not requested, updating browser history and skip-link focus cleanly.
+ * Smoothly glides to a target vertical scroll offset using the active Lenis
+ * instance when available, falling back cleanly when reduced motion is active.
+ */
+export function scrollToPosition(top: number, duration = 1.25): void {
+  if (typeof window === "undefined") return;
+  if (activeLenis) {
+    activeLenis.scrollTo(top, { duration });
+    return;
+  }
+  window.scrollTo({ top, behavior: "auto" });
+}
+
+/**
+ * Smoothly scrolls to a DOM element with a fixed header offset.
+ */
+export function scrollToElement(
+  el: HTMLElement | null,
+  offset = -88,
+  duration = 1.3,
+): void {
+  if (typeof window === "undefined" || !el) return;
+  if (activeLenis) {
+    activeLenis.scrollTo(el, { offset, duration });
+    return;
+  }
+  const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY + offset);
+  window.scrollTo({ top, behavior: "auto" });
+}
+
+/**
+ * Configures inertial Lenis smooth scrolling paired with reduced-motion
+ * listener cleanup and smooth same-page anchor navigation.
  */
 export function useSmoothScroll(): void {
   useEffect(() => {
     if (typeof window === "undefined") return;
 
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let lenisInstance: Lenis | null = null;
+    let rafId: number | null = null;
+
+    const destroyLenis = () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      if (lenisInstance) {
+        lenisInstance.destroy();
+        lenisInstance = null;
+      }
+      activeLenis = null;
+    };
+
+    const initLenis = () => {
+      destroyLenis();
+      if (motionQuery.matches) return;
+
+      lenisInstance = new Lenis({
+        duration: 1.25,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        touchMultiplier: 1.4,
+      });
+      activeLenis = lenisInstance;
+
+      const raf = (time: number) => {
+        if (!lenisInstance) return;
+        lenisInstance.raf(time);
+        rafId = window.requestAnimationFrame(raf);
+      };
+      rafId = window.requestAnimationFrame(raf);
+    };
+
+    initLenis();
+
+    const handleMotionChange = () => {
+      initLenis();
+    };
+    motionQuery.addEventListener("change", handleMotionChange);
 
     const handleAnchorClick = (event: MouseEvent) => {
       if (
@@ -35,10 +109,11 @@ export function useSmoothScroll(): void {
       if (!sectionEl) return;
 
       event.preventDefault();
-      sectionEl.scrollIntoView({
-        behavior: motionQuery.matches ? "auto" : "smooth",
-        block: "start",
-      });
+      if (hash === "#top") {
+        scrollToPosition(0, 1.35);
+      } else {
+        scrollToElement(sectionEl, -88, 1.35);
+      }
 
       if (window.location.hash !== hash) {
         window.history.pushState(null, "", hash);
@@ -54,6 +129,8 @@ export function useSmoothScroll(): void {
 
     return () => {
       document.removeEventListener("click", handleAnchorClick);
+      motionQuery.removeEventListener("change", handleMotionChange);
+      destroyLenis();
     };
   }, []);
 }

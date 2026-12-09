@@ -1,52 +1,35 @@
-import { LazyMotion, MotionConfig } from "motion/react";
-
-const loadMotionFeatures = () =>
-  import("motion/react").then((mod) => mod.domMax);
+import { LazyMotion, MotionConfig, domMax } from "motion/react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
+import GateStorySection from "./components/GateStorySection";
 import CodeCraftSection from "./components/CodeCraftSection";
-import Features from "./components/Features";
-import SkillsExplorer from "./components/SkillsExplorer";
-import BenchmarksSection from "./components/BenchmarksSection";
-import HostMatrix from "./components/HostMatrix";
+import WorkflowsAndHostsSection from "./components/WorkflowsAndHostsSection";
 import Installation from "./components/Installation";
-import Documentation from "./components/Documentation";
 import Footer from "./components/Footer";
 import { useActiveSection } from "./hooks/useActiveSection";
 import { useNpmVersion } from "./hooks/useNpmVersion";
 import { useSmoothScroll } from "./hooks/useSmoothScroll";
 
-const SECTION_IDS = [
-  "how",
-  "hooks",
-  "skills",
-  "benchmarks",
-  "hosts",
-  "install",
-  "docs",
-] as const;
+const SECTION_IDS = ["guards", "compare", "workflows", "install"] as const;
 
 function App() {
   useSmoothScroll();
   const activeSection = useActiveSection(SECTION_IDS);
-  const { version, shortVersion } = useNpmVersion();
+  const { version } = useNpmVersion();
 
   return (
-    <LazyMotion features={loadMotionFeatures} strict>
+    <LazyMotion features={domMax} strict>
       <MotionConfig reducedMotion="user">
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>
-        <Navbar shortVersion={shortVersion} activeSection={activeSection} />
+        <Navbar activeSection={activeSection} />
         <main id="main-content" className="page">
           <Hero />
+          <GateStorySection />
           <CodeCraftSection />
-          <Features />
-          <SkillsExplorer />
-          <BenchmarksSection shortVersion={shortVersion} />
-          <HostMatrix />
-          <Installation shortVersion={shortVersion} />
-          <Documentation />
+          <WorkflowsAndHostsSection />
+          <Installation />
         </main>
         <Footer version={version} />
       </MotionConfig>

