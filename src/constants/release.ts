@@ -1,11 +1,13 @@
 export const PACKAGE_NAME = "@ryuenn3123/agentic-senior-core";
-export const FALLBACK_VERSION = "v6.30.1";
+export const FALLBACK_VERSION = "v6.30.2";
 export const FALLBACK_SHORT_VERSION = "v6.30";
 export const CANONICAL_RULE_LINES = 68;
 export const POST_EDIT_CHECK_COUNT = 46;
 export const SECURITY_PATTERN_COUNT = 19;
 export const INSTALL_COMMAND =
   "npm install -g @ryuenn3123/agentic-senior-core@latest";
+export const UNINSTALL_CLI_COMMAND =
+  "npm uninstall -g @ryuenn3123/agentic-senior-core";
 export const UPDATE_COMMAND = "asc update";
 export const GITHUB_REPO_SLUG = "fatidaprilian/Agentic-Senior-Core";
 export const GITHUB_REPO_URL = `https://github.com/${GITHUB_REPO_SLUG}`;

@@ -3,7 +3,11 @@ import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import CopyCommand from "./CopyCommand";
 import { DualDiagonalArrow } from "./StudioIcons";
 import { GITHUB_REPO_URL } from "../constants/release";
-import { INSTALL_PRESETS, type InstallPreset } from "../data/hosts";
+import {
+  INSTALL_PRESETS,
+  UNINSTALL_STEPS,
+  type InstallPreset,
+} from "../data/hosts";
 
 export default function Installation() {
   const [presetId, setPresetId] = useState<InstallPreset["id"]>("all");
@@ -113,6 +117,45 @@ export default function Installation() {
                 ))}
               </m.ol>
             </AnimatePresence>
+          </div>
+        </div>
+
+        <div className="section-subblock grid-12 grid-align-start">
+          <div className="col-5 stack-md">
+            <div className="section-header-block">
+              <h3 className="heading-sub">Clean removal, anytime.</h3>
+              <p className="body-studio">
+                Surgical uninstall removes only files and hooks created by ASC
+                while leaving your custom skills, sibling plugins, and unrelated
+                rules untouched.
+              </p>
+            </div>
+            <p className="body-studio" style={{ fontSize: "0.92rem" }}>
+              Add <code className="mono-studio">--purge-data</code> to also
+              clear local preferences and caches. Marketplace installs can be
+              removed directly via{" "}
+              <code className="mono-studio">claude plugin uninstall</code> or{" "}
+              <code className="mono-studio">codex plugin uninstall</code>.
+            </p>
+          </div>
+
+          <div className="col-7">
+            <ol className="install-stepper">
+              {UNINSTALL_STEPS.map((step) => (
+                <li key={step.number} className="install-step">
+                  <span className="mono-studio ink-accent">{step.number}</span>
+                  <div className="install-step-content">
+                    <div>
+                      <h4 className="heading-item">{step.title}</h4>
+                      <p className="body-studio" style={{ marginTop: "4px" }}>
+                        {step.body}
+                      </p>
+                    </div>
+                    <CopyCommand command={step.command} />
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
 

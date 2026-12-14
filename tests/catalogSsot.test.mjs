@@ -9,6 +9,7 @@ import {
   NATIVE_HOOK_HOST_COUNT,
   SKILLS_HOST_COUNT,
   TOTAL_HOST_COUNT,
+  UNINSTALL_STEPS,
 } from "../src/data/hosts.ts";
 import {
   DEFAULT_SKILL_COUNT,
@@ -35,7 +36,14 @@ test("host catalog SSOT counts and CLI flags stay consistent", () => {
     ...INSTALL_PRESETS.flatMap((preset) =>
       preset.steps.map((step) => step.command),
     ),
+    ...UNINSTALL_STEPS.map((step) => step.command),
   ];
+
+  assert.equal(UNINSTALL_STEPS.length, 3);
+  for (const step of UNINSTALL_STEPS) {
+    assert.ok(step.command.trim().length > 0);
+    assert.equal(/\d+\.\d+ms/.test(`${step.title} ${step.body}`), false);
+  }
 
   for (const cmd of allCommands) {
     assert.equal(

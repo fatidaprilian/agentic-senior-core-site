@@ -1,4 +1,8 @@
-import { GITHUB_REPO_SLUG, INSTALL_COMMAND } from "../constants/release.ts";
+import {
+  GITHUB_REPO_SLUG,
+  INSTALL_COMMAND,
+  UNINSTALL_CLI_COMMAND,
+} from "../constants/release.ts";
 
 export type HostTier = 1 | 2 | 3 | 4;
 
@@ -473,5 +477,26 @@ export const INSTALL_PRESETS: readonly InstallPreset[] = [
         command: "asc adapter --opencode",
       },
     ],
+  },
+];
+
+export const UNINSTALL_STEPS: readonly InstallStepItem[] = [
+  {
+    number: "01",
+    title: "Preview removals first (optional)",
+    body: "List workspace adapters, global installs, and hooks ASC would touch without changing any files.",
+    command: "asc uninstall --all --dry-run",
+  },
+  {
+    number: "02",
+    title: "Remove workspace & global installs",
+    body: "Cleans only ASC-owned files while keeping your custom skills, sibling plugins, and non-ASC hooks intact. Target a single host with --global --antigravity.",
+    command: "asc uninstall --all",
+  },
+  {
+    number: "03",
+    title: "Purge local state & remove CLI",
+    body: "Pass --purge-data to also clear out-of-repo preferences and caches, then remove the global CLI package.",
+    command: UNINSTALL_CLI_COMMAND,
   },
 ];

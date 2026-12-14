@@ -23,7 +23,7 @@ test("extractValidatedVersion rejects malformed or non-object payloads", () => {
 });
 
 test("toShortVersion extracts major.minor and falls back cleanly", () => {
-  assert.equal(toShortVersion("v6.30.1"), "v6.30");
+  assert.equal(toShortVersion("v6.30.2"), "v6.30");
   assert.equal(toShortVersion("6.31.0"), "v6.31");
   assert.equal(toShortVersion("malformed", "v6.30"), "v6.30");
 });
