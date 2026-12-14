@@ -1,6 +1,7 @@
 import { LazyMotion, MotionConfig, domMax } from "motion/react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
+import BenchmarksSection from "./components/BenchmarksSection";
 import GateStorySection from "./components/GateStorySection";
 import CodeCraftSection from "./components/CodeCraftSection";
 import WorkflowsAndHostsSection from "./components/WorkflowsAndHostsSection";
@@ -10,7 +11,13 @@ import { useActiveSection } from "./hooks/useActiveSection";
 import { useNpmVersion } from "./hooks/useNpmVersion";
 import { useSmoothScroll } from "./hooks/useSmoothScroll";
 
-const SECTION_IDS = ["guards", "compare", "workflows", "install"] as const;
+const SECTION_IDS = [
+  "benchmarks",
+  "guards",
+  "compare",
+  "workflows",
+  "install",
+] as const;
 
 function App() {
   useSmoothScroll();
@@ -26,6 +33,7 @@ function App() {
         <Navbar activeSection={activeSection} />
         <main id="main-content" className="page">
           <Hero />
+          <BenchmarksSection />
           <GateStorySection />
           <CodeCraftSection />
           <WorkflowsAndHostsSection />

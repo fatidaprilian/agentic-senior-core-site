@@ -6,6 +6,7 @@ import {
   useScroll,
   useSpring,
 } from "motion/react";
+import { Menu, X } from "lucide-react";
 import { DualDiagonalArrow } from "./StudioIcons";
 import { GITHUB_REPO_URL } from "../constants/release";
 
@@ -13,17 +14,17 @@ type NavbarProps = {
   activeSection: string;
 };
 
-const INDEX_LINKS = [
-  { id: "top", num: "01", href: "#top", label: "Overview" },
-  { id: "guards", num: "02", href: "#guards", label: "Lifecycle Guards" },
-  { id: "compare", num: "03", href: "#compare", label: "Code Standard" },
-  { id: "workflows", num: "04", href: "#workflows", label: "Workflows & Editors" },
-  { id: "install", num: "05", href: "#install", label: "Quick Start" },
+const NAV_LINKS = [
+  { id: "benchmarks", href: "#benchmarks", label: "Benchmarks" },
+  { id: "guards", href: "#guards", label: "How It Works" },
+  { id: "compare", href: "#compare", label: "Code Standard" },
+  { id: "workflows", href: "#workflows", label: "Workflows" },
+  { id: "install", href: "#install", label: "Install" },
 ] as const;
 
 export default function Navbar({ activeSection }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const popoverWrapRef = useRef<HTMLDivElement | null>(null);
+  const mobileWrapRef = useRef<HTMLDivElement | null>(null);
   const shouldReduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, {
@@ -43,9 +44,9 @@ export default function Navbar({ activeSection }: NavbarProps) {
 
     const handlePointerDown = (event: MouseEvent) => {
       if (
-        popoverWrapRef.current &&
+        mobileWrapRef.current &&
         event.target instanceof Node &&
-        !popoverWrapRef.current.contains(event.target)
+        !mobileWrapRef.current.contains(event.target)
       ) {
         setMenuOpen(false);
       }
@@ -76,77 +77,94 @@ export default function Navbar({ activeSection }: NavbarProps) {
           <a href="#top" className="brand-lockup">
             <img
               src="/logo.png"
-              alt="Agentic Senior Core"
-              width={26}
-              height={26}
+              alt=""
+              aria-hidden="true"
+              width={28}
+              height={28}
               className="brand-logo-img"
             />
-            <span>ASC®</span>
-            <span className="brand-name-full ink-soft">
-              AGENTIC-SENIOR-CORE
-            </span>
+            <span>Agentic Senior Core</span>
           </a>
 
-          <div ref={popoverWrapRef} className="header-actions">
+          <nav className="header-nav-desktop" aria-label="Primary navigation">
+            {NAV_LINKS.map((item) => (
+              <a
+                key={item.id}
+                href={item.href}
+                data-active={activeSection === item.id}
+                className="header-nav-link"
+              >
+                {item.label}
+              </a>
+            ))}
             <a
               href={GITHUB_REPO_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="header-link tbs-link"
+              className="header-nav-link tbs-link"
             >
               <span>GitHub</span>
               <DualDiagonalArrow size={13} />
             </a>
+          </nav>
 
+          <div ref={mobileWrapRef} className="mobile-menu-wrap">
             <button
               type="button"
-              className="index-toggle"
+              className="mobile-menu-btn"
               aria-expanded={menuOpen}
-              aria-controls="studio-index-popover"
+              aria-controls="mobile-nav-drawer"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
               onClick={() => setMenuOpen((prev) => !prev)}
             >
-              <span>INDEX [05]</span>
-              <span className="index-plus-icon" aria-hidden="true">
-                +
-              </span>
+              <span>{menuOpen ? "Close" : "Menu"}</span>
+              {menuOpen ? (
+                <X size={16} aria-hidden="true" />
+              ) : (
+                <Menu size={16} aria-hidden="true" />
+              )}
             </button>
 
             <AnimatePresence>
               {menuOpen ? (
                 <m.nav
-                  id="studio-index-popover"
-                  aria-label="Section index"
-                  className="index-menu-panel"
+                  id="mobile-nav-drawer"
+                  aria-label="Mobile navigation"
+                  className="mobile-menu-panel"
                   initial={
                     shouldReduceMotion
                       ? { opacity: 1 }
-                      : { opacity: 0, y: -10, scale: 0.96 }
+                      : { opacity: 0, y: -8 }
                   }
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  animate={{ opacity: 1, y: 0 }}
                   exit={
                     shouldReduceMotion
                       ? { opacity: 0 }
-                      : { opacity: 0, y: -8, scale: 0.96 }
+                      : { opacity: 0, y: -6 }
                   }
-                  transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
                 >
-                  {INDEX_LINKS.map((item) => {
-                    const isActive =
-                      activeSection === item.id ||
-                      (activeSection === "" && item.id === "top");
-                    return (
-                      <a
-                        key={item.id}
-                        href={item.href}
-                        data-active={isActive}
-                        className="index-menu-row"
-                        onClick={() => setMenuOpen(false)}
-                      >
-                        <span>{item.label}</span>
-                        <span className="mono-studio">{item.num}</span>
-                      </a>
-                    );
-                  })}
+                  {NAV_LINKS.map((item) => (
+                    <a
+                      key={item.id}
+                      href={item.href}
+                      data-active={activeSection === item.id}
+                      className="mobile-menu-row"
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      <span>{item.label}</span>
+                    </a>
+                  ))}
+                  <a
+                    href={GITHUB_REPO_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mobile-menu-row tbs-link"
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    <span>GitHub</span>
+                    <DualDiagonalArrow size={13} />
+                  </a>
                 </m.nav>
               ) : null}
             </AnimatePresence>

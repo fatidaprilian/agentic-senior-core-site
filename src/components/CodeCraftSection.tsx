@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { m, useReducedMotion } from "motion/react";
+import { m } from "motion/react";
 import {
   DECISION_LADDER,
   WITHOUT_ASC_LINES,
@@ -20,7 +20,6 @@ export default function CodeCraftSection() {
   const [selectedIssueId, setSelectedIssueId] = useState<string>(
     "parameterized",
   );
-  const shouldReduceMotion = useReducedMotion();
 
   const isWithAsc = mode === "with";
   const lines = isWithAsc ? WITH_ASC_LINES : WITHOUT_ASC_LINES;
@@ -43,14 +42,14 @@ export default function CodeCraftSection() {
     >
       <div className="studio-container stack-lg">
         <div className="row-between" style={{ alignItems: "flex-end" }}>
-          <div className="stack-sm" style={{ maxWidth: "660px" }}>
+          <div className="section-header-block">
             <h2 className="heading-studio">
               Same prompt.{" "}
               <span className="ink-soft">Different standard.</span>
             </h2>
             <p className="lead-studio">
-              Compare a typical unguarded agent endpoint against the output
-              enforced when rules and post-edit checks are active.
+              Compare an unguarded agent endpoint against the code produced when
+              rules and post-edit checks are active.
             </p>
           </div>
 
@@ -90,23 +89,17 @@ export default function CodeCraftSection() {
           </div>
         </div>
 
-        <m.div
-          className="code-workbench"
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.55, ease: [0.2, 0.65, 0.3, 1] }}
-        >
+        <div className="code-workbench">
           <div className="code-workbench-header">
             <span className="mono-studio">POST /users · Route handler</span>
             <span
               className={
                 isWithAsc
-                  ? "flat-stamp flat-stamp-void"
-                  : "flat-stamp flat-stamp-void-crimson"
+                  ? "status-label-void"
+                  : "status-label-void status-label-danger"
               }
             >
-              {isWithAsc ? "HARDENED" : "UNGUARDED"}
+              {isWithAsc ? "With ASC active" : "Default agent output"}
             </span>
           </div>
 
@@ -152,29 +145,21 @@ export default function CodeCraftSection() {
               <p className="body-void">{activeDiagnostic.note}</p>
             ) : null}
           </div>
-        </m.div>
-
-        <div className="tbs-axis-divider" aria-hidden="true">
-          <span className="mono-studio">+</span>
-          <div className="tbs-axis-line" />
-          <span className="mono-studio">6-STEP DECISION LADDER</span>
-          <div className="tbs-axis-line" />
-          <span className="mono-studio">+</span>
         </div>
 
-        <div className="stack-md">
-          <div className="stack-sm" style={{ maxWidth: "560px" }}>
+        <div className="section-subblock stack-md">
+          <div className="section-header-block">
             <h3 className="heading-sub">Think before writing code.</h3>
             <p className="body-studio">
-              Every session walks a strict six-step decision ladder so agents
-              reuse what exists before creating new abstractions.
+              Every session walks a six-step decision ladder so agents reuse
+              what exists before adding new files or dependencies.
             </p>
           </div>
 
           <ol className="ladder-table-list">
             {DECISION_LADDER.map((item) => (
               <li key={item.step} className="ladder-table-row">
-                <span className="mono-studio ink-crimson">{item.step}</span>
+                <span className="mono-studio ink-accent">{item.step}</span>
                 <span className="heading-item">{item.question}</span>
                 <span className="body-studio">{item.action}</span>
               </li>

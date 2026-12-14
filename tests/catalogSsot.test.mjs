@@ -1,10 +1,13 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  ADAPTER_HOST_COUNT,
   ADDITIONAL_HOST_COUNT,
   HOST_MATRIX,
   INSTALL_PRESETS,
+  JS_PLUGIN_HOST_COUNT,
   NATIVE_HOOK_HOST_COUNT,
+  SKILLS_HOST_COUNT,
   TOTAL_HOST_COUNT,
 } from "../src/data/hosts.ts";
 import {
@@ -13,10 +16,18 @@ import {
   SKILLS_CATALOG,
   TOTAL_SKILL_COUNT,
 } from "../src/data/skills.ts";
-import { HOOK_STAGES, INTERCEPT_MOMENTS } from "../src/data/hooks.ts";
+import { HOOK_STAGES, PLATFORM_PILLARS } from "../src/data/hooks.ts";
 
 test("host catalog SSOT counts and CLI flags stay consistent", () => {
   assert.equal(TOTAL_HOST_COUNT, HOST_MATRIX.length);
+  assert.equal(TOTAL_HOST_COUNT, 20);
+  assert.equal(
+    NATIVE_HOOK_HOST_COUNT +
+      JS_PLUGIN_HOST_COUNT +
+      SKILLS_HOST_COUNT +
+      ADAPTER_HOST_COUNT,
+    TOTAL_HOST_COUNT,
+  );
   assert.equal(NATIVE_HOOK_HOST_COUNT + ADDITIONAL_HOST_COUNT, TOTAL_HOST_COUNT);
 
   const allCommands = [
@@ -45,14 +56,36 @@ test("skills catalog SSOT counts stay consistent", () => {
   assert.equal(DEFAULT_SKILL_COUNT + OPT_IN_SKILL_COUNT, TOTAL_SKILL_COUNT);
 });
 
-test("hero moments and hook stages omit synthetic millisecond timings", () => {
+test("hook stages and pillars omit synthetic timings and leaked system chrome", () => {
   const msPattern = /\d+\.\d+ms/;
-  for (const moment of INTERCEPT_MOMENTS) {
-    assert.equal(msPattern.test(moment.ruleMeta), false);
-    assert.equal(msPattern.test(moment.summary), false);
-  }
+  const leakedTokens = [
+    "BEFORE SPAWN",
+    "RUNTIME INTERCEPT",
+    "SPECIMEN",
+    "HOST COVERAGE",
+    "ASC®",
+  ];
+
+  assert.equal(HOOK_STAGES.length, 4);
+  assert.equal(PLATFORM_PILLARS.length, 3);
+
   for (const stage of HOOK_STAGES) {
-    assert.equal(msPattern.test(stage.summary), false);
-    assert.equal(msPattern.test(stage.payload), false);
+    const combined = `${stage.stageLabel} ${stage.title} ${stage.summary} ${stage.payload} ${stage.hosts}`;
+    assert.equal(msPattern.test(combined), false);
+    for (const token of leakedTokens) {
+      assert.equal(
+        combined.includes(token),
+        false,
+        `Leaked system label "${token}" in stage ${stage.id}`,
+      );
+    }
+  }
+
+  for (const pillar of PLATFORM_PILLARS) {
+    const combined = `${pillar.title} ${pillar.summary}`;
+    assert.equal(msPattern.test(combined), false);
+    for (const token of leakedTokens) {
+      assert.equal(combined.includes(token), false);
+    }
   }
 });

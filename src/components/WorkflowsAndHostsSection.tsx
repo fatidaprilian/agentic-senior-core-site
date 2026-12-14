@@ -1,23 +1,33 @@
 import { useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import CopyCommand from "./CopyCommand";
-import { HOST_MATRIX, type HostTier } from "../data/hosts";
+import {
+  ADAPTER_HOST_COUNT,
+  HOST_MATRIX,
+  JS_PLUGIN_HOST_COUNT,
+  NATIVE_HOOK_HOST_COUNT,
+  SKILLS_HOST_COUNT,
+  TOTAL_HOST_COUNT,
+  type HostTier,
+} from "../data/hosts";
 import { SKILLS_CATALOG } from "../data/skills";
 import { filterHosts } from "../utils/hostFilter";
 
 type TierFilter = "all" | HostTier;
 
 const TIER_FILTERS: Array<{ id: TierFilter; label: string }> = [
-  { id: "all", label: "All" },
-  { id: 1, label: "Full Hooks" },
-  { id: 2, label: "JS Plugin" },
-  { id: 3, label: "Skills" },
-  { id: 4, label: "Adapter" },
+  { id: "all", label: `All (${TOTAL_HOST_COUNT})` },
+  { id: 1, label: `Full Hooks (${NATIVE_HOOK_HOST_COUNT})` },
+  { id: 2, label: `JS Plugin (${JS_PLUGIN_HOST_COUNT})` },
+  { id: 3, label: `Skills (${SKILLS_HOST_COUNT})` },
+  { id: 4, label: `Adapter (${ADAPTER_HOST_COUNT})` },
 ];
+
+const DEFAULT_VISIBLE_COUNT = NATIVE_HOOK_HOST_COUNT + JS_PLUGIN_HOST_COUNT;
 
 export default function WorkflowsAndHostsSection() {
   const [selectedCmd, setSelectedCmd] = useState(SKILLS_CATALOG[0].command);
-  const [matrixOpen, setMatrixOpen] = useState(false);
+  const [showAllHosts, setShowAllHosts] = useState(false);
   const [tierFilter, setTierFilter] = useState<TierFilter>("all");
   const [query, setQuery] = useState("");
   const buttonRefs = useRef<Array<HTMLButtonElement | null>>([]);
@@ -27,6 +37,11 @@ export default function WorkflowsAndHostsSection() {
     SKILLS_CATALOG.find((skill) => skill.command === selectedCmd) ??
     SKILLS_CATALOG[0];
   const filteredHosts = filterHosts(HOST_MATRIX, tierFilter, query);
+  const isFiltering = tierFilter !== "all" || query.trim() !== "";
+  const visibleHosts =
+    isFiltering || showAllHosts
+      ? filteredHosts
+      : filteredHosts.slice(0, DEFAULT_VISIBLE_COUNT);
 
   const handleWorkflowKeyDown = (
     event: KeyboardEvent<HTMLButtonElement>,
@@ -61,14 +76,14 @@ export default function WorkflowsAndHostsSection() {
     >
       <div className="studio-container stack-lg">
         <div className="stack-md">
-          <div className="stack-sm" style={{ maxWidth: "660px" }}>
+          <div className="section-header-block">
             <h2 className="heading-studio">
               Focused workflows,{" "}
               <span className="ink-soft">loaded on demand.</span>
             </h2>
             <p className="lead-studio">
-              Core rules stay lean across every turn. Specialized domain
-              workflows activate automatically when needed—or explicitly by
+              Core standards stay lean across every turn. Specialized domain
+              workflows activate automatically when relevant, or directly by
               slash command.
             </p>
           </div>
@@ -102,7 +117,7 @@ export default function WorkflowsAndHostsSection() {
                         <span
                           className={
                             isSelected
-                              ? "mono-studio ink-crimson"
+                              ? "mono-studio ink-accent"
                               : "mono-studio ink-soft"
                           }
                         >
@@ -112,14 +127,12 @@ export default function WorkflowsAndHostsSection() {
                           <div className="row-inline">
                             <code className="mono-studio">{skill.command}</code>
                             {skill.optIn ? (
-                              <span className="flat-stamp flat-stamp-crimson">
-                                OPT-IN
-                              </span>
+                              <span className="opt-in-tag">Opt-in</span>
                             ) : null}
                           </div>
                           <div
                             className="body-studio"
-                            style={{ fontSize: "0.8rem" }}
+                            style={{ fontSize: "0.9rem" }}
                           >
                             {skill.title} · {skill.domain}
                           </div>
@@ -128,7 +141,7 @@ export default function WorkflowsAndHostsSection() {
                       <span
                         className={
                           isSelected
-                            ? "mono-studio ink-crimson"
+                            ? "mono-studio ink-accent"
                             : "mono-studio ink-soft"
                         }
                         aria-hidden="true"
@@ -145,7 +158,7 @@ export default function WorkflowsAndHostsSection() {
               id="workflow-preview-panel"
               role="tabpanel"
               aria-labelledby={`wf-tab-${activeSkill.command.slice(1)}`}
-              className="col-7 workflow-preview-card"
+              className="col-7 workflow-preview-panel"
             >
               <AnimatePresence mode="wait">
                 <m.div
@@ -161,11 +174,13 @@ export default function WorkflowsAndHostsSection() {
                   className="stack-md"
                 >
                   <div className="row-between">
-                    <span className="flat-stamp">{activeSkill.domain}</span>
+                    <span className="mono-studio ink-accent">
+                      {activeSkill.domain}
+                    </span>
                     <span className="mono-studio ink-soft">
                       {activeSkill.optIn
-                        ? "Explicit slash invocation only"
-                        : "Active automatically + slash command"}
+                        ? "Explicit slash command only"
+                        : "Active automatically or by command"}
                     </span>
                   </div>
 
@@ -181,9 +196,11 @@ export default function WorkflowsAndHostsSection() {
                       borderTop: "1px solid var(--st-hairline-light)",
                     }}
                   >
-                    <div className="mono-studio ink-soft">EXAMPLE PROMPT</div>
+                    <div className="body-studio" style={{ fontWeight: 500 }}>
+                      Example prompt
+                    </div>
                     <div className="prompt-well">
-                      <span className="ink-crimson-void" aria-hidden="true">
+                      <span className="ink-accent-void" aria-hidden="true">
                         &gt;{" "}
                       </span>
                       {activeSkill.examplePrompt}
@@ -195,156 +212,124 @@ export default function WorkflowsAndHostsSection() {
           </div>
         </div>
 
-        <div
-          className="stack-md"
-          style={{
-            paddingTop: "48px",
-            borderTop: "1px solid var(--st-hairline-light)",
-          }}
-        >
-          <div className="stack-sm" style={{ maxWidth: "600px" }}>
+        <div className="section-subblock stack-md">
+          <div className="section-header-block">
             <h3 className="heading-sub">
-              Works across the tools you already use.
+              Works across the editors you already use.
             </h3>
             <p className="body-studio">
-              Native lifecycle hooks where editors support them, paired with
-              clean adapters and Git fallbacks everywhere else.
+              Native runtime hooks where editors support them, paired with clean
+              adapters and Git fallbacks across {TOTAL_HOST_COUNT} tools.
             </p>
           </div>
 
-          <div
-            className="marquee-viewport"
-            aria-label="Supported AI coding editors"
-          >
-            <div className="marquee-track">
-              {[...HOST_MATRIX, ...HOST_MATRIX].map((host, idx) => (
-                <span key={`${host.name}-${idx}`} className="marquee-item">
-                  <span>{host.name}</span>
-                  <span className="mono-studio ink-crimson" aria-hidden="true">
-                    /
-                  </span>
-                </span>
-              ))}
+          <div className="matrix-controls">
+            <div
+              className="row-inline"
+              style={{ flexWrap: "wrap" }}
+              role="group"
+              aria-label="Filter editors by capability tier"
+            >
+              {TIER_FILTERS.map((filter) => {
+                const isSelected = filter.id === tierFilter;
+                return (
+                  <button
+                    key={String(filter.id)}
+                    type="button"
+                    className="filter-rect-btn"
+                    aria-pressed={isSelected}
+                    onClick={() => setTierFilter(filter.id)}
+                  >
+                    {filter.label}
+                  </button>
+                );
+              })}
             </div>
+
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Filter editors..."
+              aria-label="Filter editors"
+              className="search-underline-input"
+            />
           </div>
 
-          <details
-            className="matrix-details"
-            open={matrixOpen}
-            onToggle={(event) => setMatrixOpen(event.currentTarget.open)}
+          <div
+            className="table-scroll table-scroll-light"
+            style={{ overflowX: "auto" }}
           >
-            <summary>
-              <span>
-                Inspect full editor compatibility matrix &amp; setup commands
-              </span>
-              <span className="mono-studio ink-crimson">
-                {matrixOpen ? "COLLAPSE −" : "EXPAND +"}
-              </span>
-            </summary>
-
-            {matrixOpen ? (
-              <div className="matrix-body">
-                <div className="matrix-controls">
-                  <div
-                    className="row-inline"
-                    style={{ flexWrap: "wrap" }}
-                    role="group"
-                    aria-label="Filter editors by capability tier"
-                  >
-                    {TIER_FILTERS.map((filter) => {
-                      const isSelected = filter.id === tierFilter;
-                      return (
-                        <button
-                          key={String(filter.id)}
-                          type="button"
-                          className="filter-rect-btn"
-                          aria-pressed={isSelected}
-                          onClick={() => setTierFilter(filter.id)}
-                        >
-                          {filter.label}
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  <input
-                    type="search"
-                    value={query}
-                    onChange={(event) => setQuery(event.target.value)}
-                    placeholder="Filter editors..."
-                    aria-label="Filter editors"
-                    className="search-underline-input"
-                  />
-                </div>
-
-                <div
-                  className="matrix-table-wrap"
-                  style={{ overflowX: "auto" }}
+            {filteredHosts.length === 0 ? (
+              <div
+                className="stack-sm"
+                style={{ padding: "32px", alignItems: "center" }}
+              >
+                <p className="body-studio">No matching editors found.</p>
+                <button
+                  type="button"
+                  className="copy-text-btn"
+                  onClick={() => {
+                    setTierFilter("all");
+                    setQuery("");
+                  }}
                 >
-                  {filteredHosts.length === 0 ? (
-                    <div
-                      className="stack-sm"
-                      style={{ padding: "32px", alignItems: "center" }}
-                    >
-                      <p className="body-studio">No matching editors found.</p>
-                      <button
-                        type="button"
-                        className="copy-text-btn"
-                        onClick={() => {
-                          setTierFilter("all");
-                          setQuery("");
-                        }}
-                      >
-                        RESET FILTERS
-                      </button>
-                    </div>
-                  ) : (
-                    <table className="matrix-table">
-                      <thead>
-                        <tr>
-                          <th scope="col">Editor</th>
-                          <th scope="col">Integration</th>
-                          <th scope="col">Setup Command</th>
-                          <th scope="col" style={{ textAlign: "right" }}>
-                            Action
-                          </th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {filteredHosts.map((host) => (
-                          <tr key={host.name}>
-                            <td
-                              style={{ fontWeight: 500, whiteSpace: "nowrap" }}
-                            >
-                              {host.name}
-                            </td>
-                            <td
-                              className="ink-soft"
-                              style={{ whiteSpace: "nowrap" }}
-                            >
-                              {host.delivery} · {host.tierLabel}
-                            </td>
-                            <td>
-                              <code className="mono-studio">
-                                {host.installCmd}
-                              </code>
-                            </td>
-                            <td style={{ textAlign: "right" }}>
-                              <CopyCommand
-                                variant="inline"
-                                command={host.installCmd}
-                                label={`Copy setup command for ${host.name}`}
-                              />
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  )}
-                </div>
+                  Reset filters
+                </button>
               </div>
-            ) : null}
-          </details>
+            ) : (
+              <table className="data-table data-table-light">
+                <thead>
+                  <tr>
+                    <th scope="col">Editor</th>
+                    <th scope="col">Integration</th>
+                    <th scope="col">Setup Command</th>
+                    <th scope="col">Capabilities</th>
+                    <th scope="col" className="num-col">
+                      Action
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {visibleHosts.map((host) => (
+                    <tr key={host.name}>
+                      <td style={{ fontWeight: 500, whiteSpace: "nowrap" }}>
+                        {host.name}
+                      </td>
+                      <td className="ink-soft" style={{ whiteSpace: "nowrap" }}>
+                        {host.delivery} · {host.tierLabel}
+                      </td>
+                      <td>
+                        <code className="mono-studio">{host.installCmd}</code>
+                      </td>
+                      <td className="ink-soft">{host.notes}</td>
+                      <td className="num-col">
+                        <CopyCommand
+                          variant="inline"
+                          command={host.installCmd}
+                          label={`Copy setup command for ${host.name}`}
+                        />
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </div>
+
+          {!isFiltering && filteredHosts.length > DEFAULT_VISIBLE_COUNT ? (
+            <div>
+              <button
+                type="button"
+                className="filter-rect-btn"
+                onClick={() => setShowAllHosts((prev) => !prev)}
+              >
+                {showAllHosts
+                  ? `Show hook-enabled editors (${DEFAULT_VISIBLE_COUNT})`
+                  : `Show all ${TOTAL_HOST_COUNT} editors`}
+              </button>
+            </div>
+          ) : null}
         </div>
       </div>
     </section>

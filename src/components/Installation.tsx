@@ -21,7 +21,7 @@ export default function Installation() {
       <div className="studio-container stack-lg">
         <div className="grid-12 grid-align-start">
           <div className="col-5 stack-md">
-            <div className="stack-sm">
+            <div className="section-header-block">
               <h2 className="heading-studio">
                 Install once.{" "}
                 <span className="ink-soft">Keep your repo clean.</span>
@@ -65,10 +65,13 @@ export default function Installation() {
             </div>
 
             <div className="zero-footprint-box stack-sm">
-              <div className="heading-item">Zero-footprint by default</div>
-              <p className="body-studio" style={{ fontSize: "0.84rem" }}>
-                Project profiles and local caches stay outside team repositories
-                unless you explicitly opt into shared configuration.
+              <div className="heading-item">
+                Zero-footprint &amp; single-command updates
+              </div>
+              <p className="body-studio" style={{ fontSize: "0.92rem" }}>
+                Project profiles and caches stay outside team repositories
+                unless opted in. Updating globally automatically re-syncs only
+                your already-configured editors.
               </p>
             </div>
           </div>
@@ -94,7 +97,7 @@ export default function Installation() {
               >
                 {activePreset.steps.map((step) => (
                   <li key={step.number} className="install-step">
-                    <span className="mono-studio ink-crimson">
+                    <span className="mono-studio ink-accent">
                       {step.number}
                     </span>
                     <div className="install-step-content">
@@ -121,15 +124,15 @@ export default function Installation() {
           }}
         >
           <p className="body-studio" style={{ maxWidth: "56ch" }}>
-            Need raw benchmark logs, host capability notes, or empirical rule
-            grounding? Inspect the source manuals directly.
+            Need full benchmark logs, host capability notes, or rule citations?
+            Inspect the source documentation directly.
           </p>
           <div className="row-inline" style={{ gap: "24px", flexWrap: "wrap" }}>
             <a
               href={`${GITHUB_REPO_URL}/blob/main/benchmarks/RESULTS.md`}
               target="_blank"
               rel="noopener noreferrer"
-              className="cta-dotted"
+              className="cta-secondary-link"
             >
               <span>Benchmark Logs</span>
               <DualDiagonalArrow size={14} />
@@ -138,7 +141,7 @@ export default function Installation() {
               href={`${GITHUB_REPO_URL}/blob/main/docs/INSTALLATION.md`}
               target="_blank"
               rel="noopener noreferrer"
-              className="cta-dotted"
+              className="cta-secondary-link"
             >
               <span>Full Documentation</span>
               <DualDiagonalArrow size={14} />

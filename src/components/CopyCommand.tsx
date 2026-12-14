@@ -60,14 +60,14 @@ export default function CopyCommand({
 
   const buttonText =
     copyState === "copied"
-      ? "COPIED"
+      ? "Copied"
       : copyState === "error"
-        ? "FAILED"
-        : "COPY";
+        ? "Failed"
+        : "Copy";
 
   if (variant === "inline") {
     return (
-      <>
+      <span className="copy-inline-wrap">
         <button
           type="button"
           className={
@@ -83,7 +83,7 @@ export default function CopyCommand({
         <span className="sr-only" role="status" aria-live="polite">
           {statusAnnouncement}
         </span>
-      </>
+      </span>
     );
   }
 
@@ -94,7 +94,7 @@ export default function CopyCommand({
       }
     >
       <div className="command-hairline-left">
-        <span className="mono-studio ink-crimson" aria-hidden="true">
+        <span className="mono-studio ink-accent" aria-hidden="true">
           $
         </span>
         <code title={command}>{command}</code>

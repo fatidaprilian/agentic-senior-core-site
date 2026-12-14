@@ -16,7 +16,7 @@ export function extractValidatedVersion(payload: unknown): string | null {
 
 export function toShortVersion(
   version: string,
-  fallbackShortVersion = "v6.28",
+  fallbackShortVersion = "v6.30",
 ): string {
   const match = version.replace(/^v/, "").match(SEMVER_PREFIX_RE);
   if (!match) return fallbackShortVersion;

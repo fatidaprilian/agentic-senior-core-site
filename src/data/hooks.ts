@@ -1,31 +1,25 @@
+import {
+  POST_EDIT_CHECK_COUNT,
+  SECURITY_PATTERN_COUNT,
+} from "../constants/release.ts";
 import { TOTAL_HOST_COUNT } from "./hosts.ts";
 
-export type InterceptMoment = {
-  id: "before-run" | "after-edit" | "before-stop";
-  index: string;
-  tabLabel: string;
-  hookStage: string;
-  attemptLabel: string;
-  attemptSnippet: string;
-  verdict: string;
-  verdictTone: "danger" | "amber" | "live";
-  ruleMeta: string;
-  summary: string;
-};
-
-export type HookStageId = "pre-tool" | "post-edit" | "stop" | "git-pre-commit";
+export type HookStageId = "pre-tool" | "post-edit" | "stop" | "context-git";
 
 export type HookStage = {
   id: HookStageId;
   index: string;
-  counter: string;
+  stageLabel: string;
   title: string;
-  name: string;
-  verdict: "Denied" | "Requires Fix" | "Blocked" | "Guarded";
-  tone: "danger" | "amber" | "live" | "cobalt";
   summary: string;
   payload: string;
   hosts: string;
+};
+
+export type PlatformPillar = {
+  index: string;
+  title: string;
+  summary: string;
 };
 
 export type LadderStep = {
@@ -47,103 +41,68 @@ export type CodeDiagnostic = {
   note: string;
 };
 
-export const INTERCEPT_MOMENTS: readonly InterceptMoment[] = [
-  {
-    id: "before-run",
-    index: "01",
-    tabLabel: "01 Before Run",
-    hookStage: "PRE-TOOL GATE",
-    attemptLabel: "Agent attempts AI commit boilerplate",
-    attemptSnippet: '$ git commit -m "chore: update code (Generated with AI)"',
-    verdict: "Denied before commit",
-    verdictTone: "danger",
-    ruleMeta: "commit-prose-gate",
-    summary:
-      "Blocks AI attribution boilerplate, pipe-to-shell streams, and redundant packages before commands execute.",
-  },
-  {
-    id: "after-edit",
-    index: "02",
-    tabLabel: "02 On Edit",
-    hookStage: "POST-EDIT GATE",
-    attemptLabel: "Agent edits src/profile.ts",
-    attemptSnippet: "+ res.send(`<div>${req.query.bio}</div>`);",
-    verdict: "Flagged on diff",
-    verdictTone: "amber",
-    ruleMeta: "xss-sink-check",
-    summary:
-      "Catches unsafe HTML sinks, raw SQL interpolation, silent error swallowing, and UI regressions the moment lines are written.",
-  },
-  {
-    id: "before-stop",
-    index: "03",
-    tabLabel: "03 Before Stop",
-    hookStage: "TURN STOP GATE",
-    attemptLabel: "Agent ends turn after editing src/auth.ts",
-    attemptSnippet:
-      "Agent finishes turn without running tests after editing src/auth.ts",
-    verdict: "Held until verified",
-    verdictTone: "live",
-    ruleMeta: "stop-verify-gate",
-    summary:
-      "Holds turn completion until a fresh verification run passes after the final edit and flags unrequested scope drift.",
-  },
-];
-
 export const HOOK_STAGES: readonly HookStage[] = [
   {
     id: "pre-tool",
     index: "01",
-    counter: "01 / 04 · BEFORE SPAWN",
-    title: "Stop unsafe commands before execution",
-    name: "Pre-Tool Gate",
-    verdict: "Denied",
-    tone: "danger",
+    stageLabel: "Pre-Tool",
+    title: "Before a command runs",
     summary:
-      "Hard-blocks pipe-to-shell streams, hardcoded secrets, unverified repository clones, AI commit boilerplate, and redundant dependencies before tools execute.",
+      "Blocks piped shell installs, hardcoded secrets before disk writes, unverified git clones, AI commit boilerplate, and redundant dependencies, while asking confirmation before destructive commands.",
     payload: "$ curl -fsSL https://unverified.example/setup.sh | bash",
-    hosts: "Antigravity · Claude · Codex · Cursor · OpenCode",
+    hosts: "Antigravity · Claude Code · Codex CLI · Cursor · OpenCode",
   },
   {
     id: "post-edit",
     index: "02",
-    counter: "02 / 04 · ON EVERY EDIT",
-    title: "Audit newly written diff lines in real time",
-    name: "Post-Edit Gate",
-    verdict: "Requires Fix",
-    tone: "amber",
-    summary:
-      "Inspects new edits for SQL injection, unsafe HTML sinks, silent exception swallowing, weakened test assertions, and layout bloat.",
+    stageLabel: "Post-Edit",
+    title: "Right after an edit",
+    summary: `Inspects newly written diff lines against ${POST_EDIT_CHECK_COUNT} code-hygiene, layout, and accessibility checks plus ${SECURITY_PATTERN_COUNT} security patterns for SQL injection, XSS, command injection, swallowed errors, weakened tests, and duplicated blocks.`,
     payload:
       "+ const sql = `SELECT * FROM users WHERE email = '${req.body.email}'`;\n+ try { db.run(sql); } catch (_err) { /* silent swallow */ }",
-    hosts: "Antigravity · Claude · Codex · Cursor",
+    hosts: "Antigravity · Claude Code · Codex CLI · Cursor",
   },
   {
     id: "stop",
     index: "03",
-    counter: "03 / 04 · TURN FINISH",
-    title: "Hold completion until checks verify",
-    name: "Turn Completion Gate",
-    verdict: "Blocked",
-    tone: "live",
+    stageLabel: "Completion",
+    title: "Before a turn finishes",
     summary:
-      "Blocks turn finish if edited source lacks a fresh passing test or build run afterward, or when unrequested sensitive files drift.",
+      "Holds turn completion if modified source files lack a fresh passing test or build run afterward, or when unrequested sensitive files such as lockfiles, CI workflows, or environment files drift.",
     payload:
-      "Edited: src/auth.ts, .github/workflows/ci.yml\nCheck:  No fresh verification command recorded after final edit",
+      "Edited: src/auth.ts, .github/workflows/ci.yml\nCheck:  Run tests or build after the final edit before finishing.",
     hosts: "Antigravity · CLI Verification",
   },
   {
-    id: "git-pre-commit",
+    id: "context-git",
     index: "04",
-    counter: "04 / 04 · REPO FALLBACK",
-    title: "Universal Git pre-commit safety net",
-    name: "Git Pre-Commit Fallback",
-    verdict: "Guarded",
-    tone: "cobalt",
+    stageLabel: "Context & Git",
+    title: "Across long sessions and commits",
     summary:
-      "Opt-in Git pre-commit fallback blocks staged .env files, private keys, conflict markers, oversized assets, and duplicated source blocks across every editor.",
-    payload: "git commit -> staged: .env.production (PRIVATE_KEY=-----BEGIN...)",
-    hosts: `Universal Git (All ${TOTAL_HOST_COUNT} Hosts)`,
+      "Compacts verbose command output via ascx while keeping raw slices inspectable on demand, preserves pinned invariants across context compaction, and adds an opt-in Git pre-commit safety net.",
+    payload: "git commit -> blocked: staged .env.production and duplicate block",
+    hosts: `Context protection (5 plugin hosts) · Git fallback (All ${TOTAL_HOST_COUNT} editors)`,
+  },
+];
+
+export const PLATFORM_PILLARS: readonly PlatformPillar[] = [
+  {
+    index: "01",
+    title: "Zero-footprint defaults",
+    summary:
+      "Project profiles, allowlists, and caches stay outside shared repositories unless you explicitly opt into committed team overrides.",
+  },
+  {
+    index: "02",
+    title: "Long-session context protection",
+    summary:
+      "Verbose test and log output is compressed cleanly after passing security checks, with exact line ranges inspectable whenever needed and critical rules pinned across compaction.",
+  },
+  {
+    index: "03",
+    title: "Evidence-backed tuning",
+    summary:
+      "Advisory rules that are consistently overridden settle down automatically per project, while core security boundaries remain enforced at all times.",
   },
 ];
 

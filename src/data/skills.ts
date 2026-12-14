@@ -16,7 +16,7 @@ export const SKILLS_CATALOG: readonly SkillItem[] = [
     domain: "Features & Refactoring",
     optIn: false,
     summary:
-      "Guides new feature design, crisp execution plans, subagent delegation, and clean commit prose without AI boilerplate.",
+      "Guides greenfield scaffolding, brownfield features, crisp 1-hop execution plans, subagent delegation, and clean commit prose without boilerplate.",
     examplePrompt: "/asc-develop break down tasks for invoice approval endpoint",
   },
   {
@@ -26,7 +26,7 @@ export const SKILLS_CATALOG: readonly SkillItem[] = [
     domain: "PR Triage & Deduplication",
     optIn: false,
     summary:
-      "Audits changes for security boundaries, unhandled errors, caller impact, and duplicated code with concrete test cases.",
+      "Audits changes with bounded review passes for security boundaries, unhandled errors, caller impact, and duplicated code using concrete proof.",
     examplePrompt: "/asc-review audit recent diff for security gaps and clones",
   },
   {
@@ -36,17 +36,17 @@ export const SKILLS_CATALOG: readonly SkillItem[] = [
     domain: "Root Cause & Verification",
     optIn: false,
     summary:
-      "Enforces reproduction-first debugging and real verification runs while blocking weakened assertions or mocked-out targets.",
+      "Enforces 4-phase root-cause debugging, Playwright E2E, Testcontainers integration, and calibrated AI evals while blocking weakened assertions.",
     examplePrompt: "/asc-test investigate flaky auth end-to-end failure",
   },
   {
     num: "04",
     command: "/asc-ui",
     title: "Frontend Engineering",
-    domain: "Layout, Tokens & A11y",
+    domain: "Layout, Tokens & Accessibility",
     optIn: false,
     summary:
-      "Prevents monotonous card grids, enforces design token reuse, responsive overflow safety, and single-language copy.",
+      "Maps data to semantic tables and lists instead of card grids, enforces design token reuse, responsive containment, WCAG 2.2 AA contrast, and single-language copy.",
     examplePrompt: "/asc-ui audit dashboard layout for contrast and card soup",
   },
   {
@@ -56,17 +56,17 @@ export const SKILLS_CATALOG: readonly SkillItem[] = [
     domain: "APIs, SQL & Resilience",
     optIn: false,
     summary:
-      "Guides clean API contracts, safe database pooling, transactional outbox patterns, and graceful failure handling.",
+      "Guides 6-step architecture decisions, clean API contracts, safe database pooling, transactional outbox patterns, outbound timeouts, and graceful failure handling.",
     examplePrompt: "/asc-backend design idempotent billing webhook handler",
   },
   {
     num: "06",
     command: "/asc-deploy",
-    title: "Deployment & Infra",
+    title: "Deployment & Infrastructure",
     domain: "Containers & Hosting",
     optIn: false,
     summary:
-      "Hardens multi-stage Docker builds, CI pipelines, health probes, and zero-downtime rollouts across cloud or VPS targets.",
+      "Hardens multi-stage Docker builds, CI pipelines, health probes, and zero-downtime rollouts across cloud, Kubernetes, or VPS targets.",
     examplePrompt: "/asc-deploy harden multi-stage Dockerfile and healthchecks",
   },
   {
@@ -76,7 +76,7 @@ export const SKILLS_CATALOG: readonly SkillItem[] = [
     domain: "Codebase Fingerprinting",
     optIn: false,
     summary:
-      "Learns repository stack, layer boundaries, and team preferences silently outside the project root.",
+      "Profiles repository stack, layer boundaries, and team preferences silently outside the project root with evidence-backed rule tuning.",
     examplePrompt: "/asc map this codebase and document our layer patterns",
   },
   {
@@ -86,7 +86,7 @@ export const SKILLS_CATALOG: readonly SkillItem[] = [
     domain: "Authorized Probes",
     optIn: true,
     summary:
-      "Explicit slash command only. Runs authorized authorization, session, and agentic security verification against staging targets.",
+      "Explicit slash command only. Runs authorized authorization, OAuth 2.1/Passkey, session, and agentic security verification against staging targets.",
     examplePrompt: "/asc-pentest verify authorization boundaries on staging",
   },
 ];

@@ -1,27 +1,27 @@
 :root {
   color-scheme: light;
-  --st-paper: #f4f4f2;
+  --st-paper: #f7f7f5;
   --st-white: #ffffff;
-  --st-gallery: #e9e9e6;
-  --st-void: #111113;
-  --st-void-elevated: #18181b;
-  --st-void-well: #0a0a0c;
+  --st-gallery: #eeeeeb;
+  --st-void: #121214;
+  --st-void-elevated: #1b1b1f;
+  --st-void-well: #0c0c0e;
 
-  --st-ink: #111113;
-  --st-ink-soft: #64646a;
-  --st-ink-on-void: #f4f4f2;
-  --st-ink-void-muted: #9b9ba3;
+  --st-ink: #121214;
+  --st-ink-soft: #4a4a50;
+  --st-ink-on-void: #f7f7f5;
+  --st-ink-void-muted: #b4b4bc;
 
-  --st-crimson: #e11d48;
-  --st-crimson-on-void: #fb375c;
-  --st-crimson-tint: rgba(225, 29, 72, 0.08);
+  --st-accent: #be123c;
+  --st-accent-on-void: #fb6f84;
+  --st-accent-tint: rgba(190, 18, 60, 0.08);
 
-  --st-hairline-light: rgba(17, 17, 19, 0.13);
-  --st-hairline-strong: rgba(17, 17, 19, 0.28);
-  --st-hairline-void: rgba(244, 244, 242, 0.14);
+  --st-hairline-light: rgba(18, 18, 20, 0.12);
+  --st-hairline-strong: rgba(18, 18, 20, 0.26);
+  --st-hairline-void: rgba(247, 247, 245, 0.14);
 
-  --st-radius-frame: clamp(14px, 1.8vw, 20px);
-  --st-radius-sm: 2px;
+  --st-radius-frame: clamp(12px, 1.5vw, 18px);
+  --st-radius-sm: 4px;
   --st-radius-pill: 9999px;
 
   --font-display: "Space Grotesk", "Plus Jakarta Sans", sans-serif;

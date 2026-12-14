@@ -40,7 +40,8 @@ export const HOST_MATRIX: readonly HostEntry[] = [
     postTool: true,
     stop: true,
     installCmd: "asc global --antigravity",
-    notes: "App, IDE, and CLI with Stop verification and Scope Drift gates.",
+    notes:
+      "App, IDE, and CLI with Stop verification, Scope Drift checks, and post-compaction recovery.",
   },
   {
     name: "Claude Code",
@@ -52,7 +53,8 @@ export const HOST_MATRIX: readonly HostEntry[] = [
     postTool: true,
     stop: false,
     installCmd: `claude plugin marketplace add ${GITHUB_REPO_SLUG}`,
-    notes: "Marketplace plugin with SubagentStart and PreCompact guards.",
+    notes:
+      "Marketplace plugin with SubagentStart, auto-wrapped output, and PreCompact recovery.",
   },
   {
     name: "OpenAI Codex CLI",
@@ -64,7 +66,8 @@ export const HOST_MATRIX: readonly HostEntry[] = [
     postTool: true,
     stop: false,
     installCmd: `codex plugin marketplace add ${GITHUB_REPO_SLUG}`,
-    notes: "Supports apply_patch and Windows shell checks with SHA-256 trust.",
+    notes:
+      "Supports apply_patch, context protection, and Windows shell checks with SHA-256 trust.",
   },
   {
     name: "Cursor",
@@ -76,7 +79,8 @@ export const HOST_MATRIX: readonly HostEntry[] = [
     postTool: true,
     stop: false,
     installCmd: "asc adapter --cursor",
-    notes: "Emits always-applied rules paired with Cursor Agent Hooks.",
+    notes:
+      "Always-applied rules paired with Cursor Agent Hooks and shell command protection.",
   },
   {
     name: "GitHub Copilot CLI",
@@ -100,7 +104,8 @@ export const HOST_MATRIX: readonly HostEntry[] = [
     postTool: false,
     stop: false,
     installCmd: "asc global --opencode",
-    notes: "V2 setup(ctx) plugin with host-tagged evidence and auto-demotion.",
+    notes:
+      "JS plugin with permission guards, compaction recovery, and automatic noisy-rule tuning.",
   },
   {
     name: "Kilo Code",
@@ -149,6 +154,18 @@ export const HOST_MATRIX: readonly HostEntry[] = [
     stop: false,
     installCmd: INSTALL_COMMAND,
     notes: "Python plugin entrypoint (__init__.py + plugin.yaml).",
+  },
+  {
+    name: "OpenClaw",
+    tier: 3,
+    tierLabel: "Skills",
+    delivery: "Native Plugin",
+    sessionStart: false,
+    preTool: false,
+    postTool: false,
+    stop: false,
+    installCmd: INSTALL_COMMAND,
+    notes: "Auto-discovers bundled .openclaw/skills/ workflows.",
   },
   {
     name: "Devin Desktop",
@@ -246,11 +263,32 @@ export const HOST_MATRIX: readonly HostEntry[] = [
     installCmd: "asc adapter --aider",
     notes: "Emits CONVENTIONS.md; pair with asc install-git-hook.",
   },
+  {
+    name: "OpenHands",
+    tier: 4,
+    tierLabel: "Adapter",
+    delivery: "Adapter",
+    sessionStart: false,
+    preTool: false,
+    postTool: false,
+    stop: false,
+    installCmd: "asc adapter --openhands",
+    notes: "Writes .openhands/microagents/agentic-senior-core.md.",
+  },
 ];
 
 export const TOTAL_HOST_COUNT = HOST_MATRIX.length;
 export const NATIVE_HOOK_HOST_COUNT = HOST_MATRIX.filter(
   (host) => host.tier === 1,
+).length;
+export const JS_PLUGIN_HOST_COUNT = HOST_MATRIX.filter(
+  (host) => host.tier === 2,
+).length;
+export const SKILLS_HOST_COUNT = HOST_MATRIX.filter(
+  (host) => host.tier === 3,
+).length;
+export const ADAPTER_HOST_COUNT = HOST_MATRIX.filter(
+  (host) => host.tier === 4,
 ).length;
 export const ADDITIONAL_HOST_COUNT = TOTAL_HOST_COUNT - NATIVE_HOOK_HOST_COUNT;
 
@@ -259,12 +297,12 @@ export const INSTALL_PRESETS: readonly InstallPreset[] = [
     id: "all",
     label: "All Hosts",
     summary:
-      "Install globally once, configure detected global hosts with zero project clutter, and optionally enable the global Git pre-commit safety net.",
+      "Install globally once, configure detected global hosts with zero project clutter, and keep every installed target refreshed with asc update.",
     steps: [
       {
         number: "01",
         title: "Install or update globally",
-        body: "Use @latest so asc, agentic-senior-core, and ascx are immediately updated in PATH.",
+        body: "Use @latest so asc, agentic-senior-core, and ascx are immediately available in PATH.",
         command: INSTALL_COMMAND,
       },
       {
@@ -275,9 +313,9 @@ export const INSTALL_PRESETS: readonly InstallPreset[] = [
       },
       {
         number: "03",
-        title: "Emit per-project adapters (optional)",
-        body: "Generate local instruction adapters inside a repository when using adapter-tier editors.",
-        command: "asc adapter --all",
+        title: "Keep installed hosts synced later",
+        body: "Run asc update anytime to pull the latest release and re-sync only already-configured global and local targets.",
+        command: "asc update",
       },
       {
         number: "04",
@@ -291,7 +329,7 @@ export const INSTALL_PRESETS: readonly InstallPreset[] = [
     id: "antigravity",
     label: "Antigravity",
     summary:
-      "Full lifecycle enforcement across App, IDE, and CLI including pre-tool blocks, diff audits, and completion verification.",
+      "Full lifecycle enforcement across App, IDE, and CLI including pre-tool blocks, diff audits, completion verification, and compaction recovery.",
     steps: [
       {
         number: "01",
@@ -350,7 +388,7 @@ export const INSTALL_PRESETS: readonly InstallPreset[] = [
     id: "codex",
     label: "Codex CLI",
     summary:
-      "Native Codex hooks supporting shell commands and patch inspection across macOS, Linux, and Windows.",
+      "Native Codex hooks supporting shell commands, context protection, and patch inspection across macOS, Linux, and Windows.",
     steps: [
       {
         number: "01",
@@ -362,7 +400,7 @@ export const INSTALL_PRESETS: readonly InstallPreset[] = [
         number: "02",
         title: "Install agentic-senior-core",
         body: "Install the plugin and approve the hook trust prompt once.",
-        command: "codex plugins install agentic-senior-core",
+        command: "codex plugin install agentic-senior-core",
       },
       {
         number: "03",
@@ -414,7 +452,7 @@ export const INSTALL_PRESETS: readonly InstallPreset[] = [
     id: "opencode",
     label: "OpenCode",
     summary:
-      "JS Plugin with permission guards, host-tagged tracking, and automatic noisy-rule adaptation.",
+      "JS Plugin with permission guards, compaction recovery, host-tagged tracking, and automatic noisy-rule adaptation.",
     steps: [
       {
         number: "01",

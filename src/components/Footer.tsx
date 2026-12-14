@@ -1,34 +1,24 @@
-import { useRef } from "react";
-import { m, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { DualDiagonalArrow } from "./StudioIcons";
 import { GITHUB_REPO_URL, NPM_PACKAGE_URL } from "../constants/release";
 
 export default function Footer({ version }: { version: string }) {
-  const footerRef = useRef<HTMLElement | null>(null);
-  const shouldReduceMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: footerRef,
-    offset: ["start end", "end end"],
-  });
-  const wordmarkY = useTransform(scrollYProgress, [0, 0.45], [18, 0]);
-  const wordmarkOpacity = useTransform(scrollYProgress, [0, 0.3], [0.65, 1]);
-
   const year = new Date().getFullYear();
 
   return (
-    <footer ref={footerRef} className="studio-footer" aria-label="Footer">
+    <footer className="studio-footer" aria-label="Footer">
       <div className="studio-container">
         <div className="footer-top-row">
           <div className="row-inline" style={{ gap: "12px" }}>
             <img
               src="/logo.png"
-              alt="Agentic Senior Core"
+              alt=""
+              aria-hidden="true"
               width={28}
               height={28}
               className="brand-logo-img"
             />
             <div className="stack-sm" style={{ gap: "2px" }}>
-              <span className="heading-item">Agentic-Senior-Core</span>
+              <span className="heading-item">Agentic Senior Core</span>
               <span className="mono-studio ink-soft">
                 © {year} MIT License · fatidaprilian · {version}
               </span>
@@ -36,14 +26,20 @@ export default function Footer({ version }: { version: string }) {
           </div>
 
           <nav className="footer-links" aria-label="Footer navigation">
+            <a className="footer-link" href="#benchmarks">
+              Benchmarks
+            </a>
             <a className="footer-link" href="#guards">
-              Guards
+              How It Works
             </a>
             <a className="footer-link" href="#compare">
-              Compare
+              Code Standard
             </a>
             <a className="footer-link" href="#workflows">
               Workflows
+            </a>
+            <a className="footer-link" href="#install">
+              Install
             </a>
             <a
               className="footer-link tbs-link"
@@ -51,7 +47,7 @@ export default function Footer({ version }: { version: string }) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <span>NPM</span>
+              <span>npm</span>
               <DualDiagonalArrow size={13} />
             </a>
             <a
@@ -66,29 +62,13 @@ export default function Footer({ version }: { version: string }) {
           </nav>
         </div>
 
-        <div className="footer-monument" aria-hidden="true">
-          <m.div
-            className="footer-wordmark"
-            style={
-              shouldReduceMotion
-                ? undefined
-                : { y: wordmarkY, opacity: wordmarkOpacity }
-            }
-          >
-            <span>
-              ASC<span className="ink-crimson">®</span>
-            </span>
-            <span
-              className="mono-studio ink-soft"
-              style={{
-                fontWeight: 400,
-                letterSpacing: "0.06em",
-                paddingBottom: "10px",
-              }}
-            >
-              NO SLOP ANYMORE.
-            </span>
-          </m.div>
+        <div className="footer-colophon" aria-hidden="true">
+          <span className="footer-wordmark">
+            Agentic Senior Core<span className="ink-accent">.</span>
+          </span>
+          <span className="mono-studio ink-soft">
+            Engineering standards &amp; runtime hooks for AI coding agents
+          </span>
         </div>
       </div>
     </footer>
