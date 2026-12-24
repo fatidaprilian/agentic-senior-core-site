@@ -55,7 +55,7 @@ export default function CopyCommand({
     copyState === "copied"
       ? `Copied ${command}`
       : copyState === "error"
-        ? "Copy failed"
+        ? "Copy failed. Select the command and copy manually."
         : "";
 
   const buttonText =

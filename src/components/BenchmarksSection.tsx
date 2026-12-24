@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import { DualDiagonalArrow } from "./StudioIcons";
 import { GITHUB_REPO_URL } from "../constants/release";
@@ -7,10 +7,33 @@ import { BENCHMARK_TABS, type BenchmarkTabId } from "../data/benchmarks";
 export default function BenchmarksSection() {
   const [activeTabId, setActiveTabId] =
     useState<BenchmarkTabId>("context-protection");
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const shouldReduceMotion = useReducedMotion();
 
   const activeTab =
     BENCHMARK_TABS.find((tab) => tab.id === activeTabId) ?? BENCHMARK_TABS[0];
+
+  const handleTabKeyDown = (
+    event: KeyboardEvent<HTMLButtonElement>,
+    index: number,
+  ) => {
+    let nextIndex: number | null = null;
+    if (event.key === "ArrowRight") {
+      nextIndex = (index + 1) % BENCHMARK_TABS.length;
+    } else if (event.key === "ArrowLeft") {
+      nextIndex = (index - 1 + BENCHMARK_TABS.length) % BENCHMARK_TABS.length;
+    } else if (event.key === "Home") {
+      nextIndex = 0;
+    } else if (event.key === "End") {
+      nextIndex = BENCHMARK_TABS.length - 1;
+    }
+    if (nextIndex === null) return;
+    event.preventDefault();
+    const nextTab = BENCHMARK_TABS[nextIndex];
+    if (!nextTab) return;
+    setActiveTabId(nextTab.id);
+    tabRefs.current[nextIndex]?.focus();
+  };
 
   return (
     <section
@@ -35,29 +58,38 @@ export default function BenchmarksSection() {
           role="tablist"
           aria-label="Benchmark categories"
         >
-          {BENCHMARK_TABS.map((tab) => {
+          {BENCHMARK_TABS.map((tab, index) => {
             const isSelected = tab.id === activeTab.id;
             return (
               <button
+                ref={(el) => {
+                  tabRefs.current[index] = el;
+                }}
                 key={tab.id}
                 type="button"
                 role="tab"
                 id={`bench-tab-${tab.id}`}
                 aria-selected={isSelected}
                 aria-controls="benchmark-panel"
+                tabIndex={isSelected ? 0 : -1}
                 className="underline-tab-btn underline-tab-btn-void"
                 onClick={() => setActiveTabId(tab.id)}
+                onKeyDown={(event) => handleTabKeyDown(event, index)}
               >
                 <span>{tab.label}</span>
                 {isSelected ? (
                   <m.span
                     layoutId="benchmark-tab-underline"
                     className="underline-tab-bar underline-tab-bar-void"
-                    transition={{
-                      type: "spring",
-                      stiffness: 380,
-                      damping: 32,
-                    }}
+                    transition={
+                      shouldReduceMotion
+                        ? { duration: 0 }
+                        : {
+                            type: "spring",
+                            stiffness: 380,
+                            damping: 32,
+                          }
+                    }
                   />
                 ) : null}
               </button>

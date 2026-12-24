@@ -20,6 +20,12 @@
   --st-hairline-strong: rgba(18, 18, 20, 0.26);
   --st-hairline-void: rgba(247, 247, 245, 0.14);
 
+  --st-void-highlight: rgba(251, 111, 132, 0.14);
+  --st-void-highlight-safe: rgba(247, 247, 245, 0.08);
+  --st-shadow-menu: 0 8px 24px rgba(18, 18, 20, 0.08);
+  --st-disc-surface: rgba(255, 255, 255, 0.14);
+  --st-row-hover: rgba(255, 255, 255, 0.65);
+
   --st-radius-frame: clamp(12px, 1.5vw, 18px);
   --st-radius-sm: 4px;
   --st-radius-pill: 9999px;

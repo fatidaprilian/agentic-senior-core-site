@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import CopyCommand from "./CopyCommand";
 import { DualDiagonalArrow } from "./StudioIcons";
@@ -11,10 +11,33 @@ import {
 
 export default function Installation() {
   const [presetId, setPresetId] = useState<InstallPreset["id"]>("all");
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const shouldReduceMotion = useReducedMotion();
 
   const activePreset =
     INSTALL_PRESETS.find((item) => item.id === presetId) ?? INSTALL_PRESETS[0];
+
+  const handleTabKeyDown = (
+    event: KeyboardEvent<HTMLButtonElement>,
+    index: number,
+  ) => {
+    let nextIndex: number | null = null;
+    if (event.key === "ArrowRight") {
+      nextIndex = (index + 1) % INSTALL_PRESETS.length;
+    } else if (event.key === "ArrowLeft") {
+      nextIndex = (index - 1 + INSTALL_PRESETS.length) % INSTALL_PRESETS.length;
+    } else if (event.key === "Home") {
+      nextIndex = 0;
+    } else if (event.key === "End") {
+      nextIndex = INSTALL_PRESETS.length - 1;
+    }
+    if (nextIndex === null) return;
+    event.preventDefault();
+    const nextPreset = INSTALL_PRESETS[nextIndex];
+    if (!nextPreset) return;
+    setPresetId(nextPreset.id);
+    tabRefs.current[nextIndex]?.focus();
+  };
 
   return (
     <section
@@ -38,29 +61,38 @@ export default function Installation() {
               role="tablist"
               aria-label="Choose target host setup"
             >
-              {INSTALL_PRESETS.map((preset) => {
+              {INSTALL_PRESETS.map((preset, index) => {
                 const isSelected = preset.id === activePreset.id;
                 return (
                   <button
+                    ref={(el) => {
+                      tabRefs.current[index] = el;
+                    }}
                     key={preset.id}
                     type="button"
                     role="tab"
                     id={`install-tab-${preset.id}`}
                     aria-selected={isSelected}
                     aria-controls="install-stepper-panel"
+                    tabIndex={isSelected ? 0 : -1}
                     className="underline-tab-btn"
                     onClick={() => setPresetId(preset.id)}
+                    onKeyDown={(event) => handleTabKeyDown(event, index)}
                   >
                     <span>{preset.label}</span>
                     {isSelected ? (
                       <m.span
                         layoutId="install-host-underline"
                         className="underline-tab-bar"
-                        transition={{
-                          type: "spring",
-                          stiffness: 380,
-                          damping: 32,
-                        }}
+                        transition={
+                          shouldReduceMotion
+                            ? { duration: 0 }
+                            : {
+                                type: "spring",
+                                stiffness: 380,
+                                damping: 32,
+                              }
+                        }
                       />
                     ) : null}
                   </button>
@@ -159,13 +191,7 @@ export default function Installation() {
           </div>
         </div>
 
-        <div
-          className="row-between"
-          style={{
-            paddingTop: "32px",
-            borderTop: "1px solid var(--st-hairline-light)",
-          }}
-        >
+        <div className="row-between install-docs-row">
           <p className="body-studio" style={{ maxWidth: "56ch" }}>
             Need full benchmark logs, host capability notes, or rule citations?
             Inspect the source documentation directly.

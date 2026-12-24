@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { m } from "motion/react";
+import { useRef, useState, type KeyboardEvent } from "react";
+import { m, useReducedMotion } from "motion/react";
 import {
   DECISION_LADDER,
   WITHOUT_ASC_LINES,
@@ -20,6 +20,8 @@ export default function CodeCraftSection() {
   const [selectedIssueId, setSelectedIssueId] = useState<string>(
     "parameterized",
   );
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const shouldReduceMotion = useReducedMotion();
 
   const isWithAsc = mode === "with";
   const lines = isWithAsc ? WITH_ASC_LINES : WITHOUT_ASC_LINES;
@@ -32,6 +34,28 @@ export default function CodeCraftSection() {
     setSelectedIssueId(
       nextMode === "with" ? WITH_DIAGNOSTICS[0].id : WITHOUT_DIAGNOSTICS[0].id,
     );
+  };
+
+  const handleTabKeyDown = (
+    event: KeyboardEvent<HTMLButtonElement>,
+    index: number,
+  ) => {
+    let nextIndex: number | null = null;
+    if (event.key === "ArrowRight") {
+      nextIndex = (index + 1) % DIFF_TABS.length;
+    } else if (event.key === "ArrowLeft") {
+      nextIndex = (index - 1 + DIFF_TABS.length) % DIFF_TABS.length;
+    } else if (event.key === "Home") {
+      nextIndex = 0;
+    } else if (event.key === "End") {
+      nextIndex = DIFF_TABS.length - 1;
+    }
+    if (nextIndex === null) return;
+    event.preventDefault();
+    const nextTab = DIFF_TABS[nextIndex];
+    if (!nextTab) return;
+    handleModeChange(nextTab.id);
+    tabRefs.current[nextIndex]?.focus();
   };
 
   return (
@@ -58,29 +82,38 @@ export default function CodeCraftSection() {
             role="tablist"
             aria-label="Code comparison mode"
           >
-            {DIFF_TABS.map((tab) => {
+            {DIFF_TABS.map((tab, index) => {
               const isSelected = tab.id === mode;
               return (
                 <button
+                  ref={(el) => {
+                    tabRefs.current[index] = el;
+                  }}
                   key={tab.id}
                   type="button"
                   role="tab"
                   id={`diff-tab-${tab.id}`}
                   aria-selected={isSelected}
                   aria-controls="code-diff-panel"
+                  tabIndex={isSelected ? 0 : -1}
                   className="underline-tab-btn"
                   onClick={() => handleModeChange(tab.id)}
+                  onKeyDown={(event) => handleTabKeyDown(event, index)}
                 >
                   <span>{tab.label}</span>
                   {isSelected ? (
                     <m.span
                       layoutId="diff-mode-underline"
                       className="underline-tab-bar"
-                      transition={{
-                        type: "spring",
-                        stiffness: 380,
-                        damping: 32,
-                      }}
+                      transition={
+                        shouldReduceMotion
+                          ? { duration: 0 }
+                          : {
+                              type: "spring",
+                              stiffness: 380,
+                              damping: 32,
+                            }
+                      }
                     />
                   ) : null}
                 </button>

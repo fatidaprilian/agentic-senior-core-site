@@ -16,7 +16,7 @@ export const SKILLS_CATALOG: readonly SkillItem[] = [
     domain: "Features & Refactoring",
     optIn: false,
     summary:
-      "Guides greenfield scaffolding, brownfield features, crisp 1-hop execution plans, subagent delegation, and clean commit prose without boilerplate.",
+      "Guides greenfield scaffolding, brownfield features, 3-tier slice-gated execution plans, subagent delegation, and clean commit prose without boilerplate.",
     examplePrompt: "/asc-develop break down tasks for invoice approval endpoint",
   },
   {
@@ -26,7 +26,7 @@ export const SKILLS_CATALOG: readonly SkillItem[] = [
     domain: "PR Triage & Deduplication",
     optIn: false,
     summary:
-      "Audits changes with bounded review passes for security boundaries, unhandled errors, caller impact, and duplicated code using concrete proof.",
+      "Audits changes with bounded passes and cross-session audit watermarks for security boundaries, unhandled errors, caller impact, and duplicated code using concrete proof.",
     examplePrompt: "/asc-review audit recent diff for security gaps and clones",
   },
   {
@@ -36,7 +36,7 @@ export const SKILLS_CATALOG: readonly SkillItem[] = [
     domain: "Root Cause & Verification",
     optIn: false,
     summary:
-      "Enforces 4-phase root-cause debugging, Playwright E2E, Testcontainers integration, and calibrated AI evals while blocking weakened assertions.",
+      "Enforces 4-phase root-cause debugging, vertical-slice TDD, Playwright E2E, Testcontainers integration, and calibrated AI evals while blocking weakened assertions.",
     examplePrompt: "/asc-test investigate flaky auth end-to-end failure",
   },
   {
@@ -46,7 +46,7 @@ export const SKILLS_CATALOG: readonly SkillItem[] = [
     domain: "Layout, Tokens & Accessibility",
     optIn: false,
     summary:
-      "Maps data to semantic tables and lists instead of card grids, enforces design token reuse, responsive containment, WCAG 2.2 AA contrast, and single-language copy.",
+      "Maps data to semantic tables and lists instead of card grids, enforces design token reuse, responsive containment, WCAG 2.2 AA contrast, and single-language human microcopy contracts.",
     examplePrompt: "/asc-ui audit dashboard layout for contrast and card soup",
   },
   {
@@ -76,7 +76,7 @@ export const SKILLS_CATALOG: readonly SkillItem[] = [
     domain: "Codebase Fingerprinting",
     optIn: false,
     summary:
-      "Profiles repository stack, layer boundaries, and team preferences silently outside the project root with evidence-backed rule tuning.",
+      "Profiles repository stack, layer boundaries, and undo-first provisional preferences outside the project root with evidence-backed rule tuning.",
     examplePrompt: "/asc map this codebase and document our layer patterns",
   },
   {
@@ -86,8 +86,19 @@ export const SKILLS_CATALOG: readonly SkillItem[] = [
     domain: "Authorized Probes",
     optIn: true,
     summary:
-      "Explicit slash command only. Runs authorized authorization, OAuth 2.1/Passkey, session, and agentic security verification against staging targets.",
+      "Explicit slash command only. Runs source-to-sink recon, dual-view session ledgers, BOLA/IDOR, OAuth 2.1, and agentic probes with strict scope brakes and regression handoff to /asc-test.",
     examplePrompt: "/asc-pentest verify authorization boundaries on staging",
+  },
+  {
+    num: "09",
+    command: "/asc-qa",
+    title: "Exploratory QA & Release",
+    domain: "Browser Audit & Go/No-Go",
+    optIn: true,
+    summary:
+      "Explicit slash command only. Runs audit-only exploratory QA charters, live browser checks, Proof-of-Bug triage, ISO/IEC 25010 scoring, and Go/No-Go release gates.",
+    examplePrompt:
+      "/asc-qa run release readiness QA on checkout and mobile navigation",
   },
 ];
 

@@ -61,7 +61,36 @@ test("host catalog SSOT counts and CLI flags stay consistent", () => {
 
 test("skills catalog SSOT counts stay consistent", () => {
   assert.equal(TOTAL_SKILL_COUNT, SKILLS_CATALOG.length);
+  assert.equal(TOTAL_SKILL_COUNT, 9);
+  assert.equal(DEFAULT_SKILL_COUNT, 7);
+  assert.equal(OPT_IN_SKILL_COUNT, 2);
   assert.equal(DEFAULT_SKILL_COUNT + OPT_IN_SKILL_COUNT, TOTAL_SKILL_COUNT);
+  assert.deepEqual(
+    SKILLS_CATALOG.filter((skill) => skill.optIn).map((skill) => skill.command),
+    ["/asc-pentest", "/asc-qa"],
+  );
+});
+
+test("cross-host Stop verification parity stays synced between matrix and hook stages", () => {
+  const expectedStopHosts = [
+    "Google Antigravity",
+    "Claude Code",
+    "OpenAI Codex CLI",
+    "Cursor",
+  ];
+  assert.deepEqual(
+    HOST_MATRIX.filter((host) => host.stop).map((host) => host.name),
+    expectedStopHosts,
+  );
+
+  const stopStage = HOOK_STAGES.find((stage) => stage.id === "stop");
+  assert.ok(stopStage, "Expected stop stage in HOOK_STAGES");
+  for (const label of ["Antigravity", "Claude Code", "Codex CLI", "Cursor"]) {
+    assert.ok(
+      stopStage.hosts.includes(label),
+      `Expected "${label}" in stop stage hosts: ${stopStage.hosts}`,
+    );
+  }
 });
 
 test("hook stages and pillars omit synthetic timings and leaked system chrome", () => {

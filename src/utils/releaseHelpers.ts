@@ -1,3 +1,5 @@
+import { FALLBACK_SHORT_VERSION } from "../constants/release.ts";
+
 const SEMVER_PREFIX_RE = /^(\d+)\.(\d+)\.\d+/;
 
 export function extractValidatedVersion(payload: unknown): string | null {
@@ -16,7 +18,7 @@ export function extractValidatedVersion(payload: unknown): string | null {
 
 export function toShortVersion(
   version: string,
-  fallbackShortVersion = "v6.30",
+  fallbackShortVersion = FALLBACK_SHORT_VERSION,
 ): string {
   const match = version.replace(/^v/, "").match(SEMVER_PREFIX_RE);
   if (!match) return fallbackShortVersion;

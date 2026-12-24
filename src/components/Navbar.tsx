@@ -25,6 +25,7 @@ const NAV_LINKS = [
 export default function Navbar({ activeSection }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const mobileWrapRef = useRef<HTMLDivElement | null>(null);
+  const menuButtonRef = useRef<HTMLButtonElement | null>(null);
   const shouldReduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, {
@@ -39,6 +40,7 @@ export default function Navbar({ activeSection }: NavbarProps) {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setMenuOpen(false);
+        menuButtonRef.current?.focus();
       }
     };
 
@@ -110,6 +112,7 @@ export default function Navbar({ activeSection }: NavbarProps) {
 
           <div ref={mobileWrapRef} className="mobile-menu-wrap">
             <button
+              ref={menuButtonRef}
               type="button"
               className="mobile-menu-btn"
               aria-expanded={menuOpen}

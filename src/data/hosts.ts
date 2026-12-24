@@ -45,7 +45,7 @@ export const HOST_MATRIX: readonly HostEntry[] = [
     stop: true,
     installCmd: "asc global --antigravity",
     notes:
-      "App, IDE, and CLI with Stop verification, Scope Drift checks, and post-compaction recovery.",
+      "App, IDE, and CLI with Stop verification, Scope Drift checks, audit watermarks, and post-compaction recovery.",
   },
   {
     name: "Claude Code",
@@ -55,10 +55,10 @@ export const HOST_MATRIX: readonly HostEntry[] = [
     sessionStart: true,
     preTool: true,
     postTool: true,
-    stop: false,
+    stop: true,
     installCmd: `claude plugin marketplace add ${GITHUB_REPO_SLUG}`,
     notes:
-      "Marketplace plugin with SubagentStart, auto-wrapped output, and PreCompact recovery.",
+      "Marketplace plugin with SubagentStart, Stop verification, auto-wrapped output, and PreCompact recovery.",
   },
   {
     name: "OpenAI Codex CLI",
@@ -68,10 +68,10 @@ export const HOST_MATRIX: readonly HostEntry[] = [
     sessionStart: true,
     preTool: true,
     postTool: true,
-    stop: false,
+    stop: true,
     installCmd: `codex plugin marketplace add ${GITHUB_REPO_SLUG}`,
     notes:
-      "Supports apply_patch, context protection, and Windows shell checks with SHA-256 trust.",
+      "Supports apply_patch, Stop verification, context protection, and Windows shell checks with SHA-256 trust.",
   },
   {
     name: "Cursor",
@@ -81,10 +81,10 @@ export const HOST_MATRIX: readonly HostEntry[] = [
     sessionStart: true,
     preTool: true,
     postTool: true,
-    stop: false,
+    stop: true,
     installCmd: "asc adapter --cursor",
     notes:
-      "Always-applied rules paired with Cursor Agent Hooks and shell command protection.",
+      "Always-applied rules paired with Cursor Agent Hooks, shell protection, and Stop verification.",
   },
   {
     name: "GitHub Copilot CLI",
@@ -109,7 +109,7 @@ export const HOST_MATRIX: readonly HostEntry[] = [
     stop: false,
     installCmd: "asc global --opencode",
     notes:
-      "JS plugin with permission guards, compaction recovery, and automatic noisy-rule tuning.",
+      "JS plugin with permission guards, compaction recovery, audit watermarks, and automatic noisy-rule tuning.",
   },
   {
     name: "Kilo Code",
@@ -359,7 +359,7 @@ export const INSTALL_PRESETS: readonly InstallPreset[] = [
     id: "claude",
     label: "Claude Code",
     summary:
-      "Native marketplace plugin with session, subagent, pre-tool, post-tool, and compaction protection.",
+      "Native marketplace plugin with session, subagent, pre-tool, post-tool, Stop verification, and compaction protection.",
     steps: [
       {
         number: "01",
@@ -392,7 +392,7 @@ export const INSTALL_PRESETS: readonly InstallPreset[] = [
     id: "codex",
     label: "Codex CLI",
     summary:
-      "Native Codex hooks supporting shell commands, context protection, and patch inspection across macOS, Linux, and Windows.",
+      "Native Codex hooks supporting shell commands, Stop verification, context protection, and patch inspection across macOS, Linux, and Windows.",
     steps: [
       {
         number: "01",
@@ -424,7 +424,7 @@ export const INSTALL_PRESETS: readonly InstallPreset[] = [
     id: "cursor",
     label: "Cursor",
     summary:
-      "Generates always-applied Cursor rules paired with Agent Hooks for shell and edit checks.",
+      "Generates always-applied Cursor rules paired with Agent Hooks for shell, edit, and Stop verification checks.",
     steps: [
       {
         number: "01",

@@ -52,7 +52,7 @@ export default function Hero() {
 
           <div className="col-5 hero-cta-group">
             <a href="#install" className="btn-primary-studio">
-              <span>Get Started</span>
+              <span>Install ASC</span>
               <span className="btn-primary-disc" aria-hidden="true">
                 <HorizontalSwapArrow size={15} />
               </span>

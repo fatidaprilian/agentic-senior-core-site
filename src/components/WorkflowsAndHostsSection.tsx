@@ -10,7 +10,11 @@ import {
   TOTAL_HOST_COUNT,
   type HostTier,
 } from "../data/hosts";
-import { SKILLS_CATALOG } from "../data/skills";
+import {
+  DEFAULT_SKILL_COUNT,
+  OPT_IN_SKILL_COUNT,
+  SKILLS_CATALOG,
+} from "../data/skills";
 import { filterHosts } from "../utils/hostFilter";
 
 type TierFilter = "all" | HostTier;
@@ -82,9 +86,10 @@ export default function WorkflowsAndHostsSection() {
               <span className="ink-soft">loaded on demand.</span>
             </h2>
             <p className="lead-studio">
-              Core standards stay lean across every turn. Specialized domain
-              workflows activate automatically when relevant, or directly by
-              slash command.
+              Core standards stay lean across every turn. {DEFAULT_SKILL_COUNT}{" "}
+              domain workflows activate automatically when relevant, plus{" "}
+              {OPT_IN_SKILL_COUNT} opt-in workflows invoked directly by slash
+              command.
             </p>
           </div>
 
@@ -265,7 +270,11 @@ export default function WorkflowsAndHostsSection() {
                 className="stack-sm"
                 style={{ padding: "32px", alignItems: "center" }}
               >
-                <p className="body-studio">No matching editors found.</p>
+                <p className="body-studio">
+                  {query.trim()
+                    ? `No editors match "${query.trim()}".`
+                    : "No editors match this capability filter."}
+                </p>
                 <button
                   type="button"
                   className="copy-text-btn"
@@ -278,7 +287,7 @@ export default function WorkflowsAndHostsSection() {
                 </button>
               </div>
             ) : (
-              <table className="data-table data-table-light">
+              <table className="data-table data-table-light host-matrix-table">
                 <thead>
                   <tr>
                     <th scope="col">Editor</th>
@@ -293,17 +302,23 @@ export default function WorkflowsAndHostsSection() {
                 <tbody>
                   {visibleHosts.map((host) => (
                     <tr key={host.name}>
-                      <td style={{ fontWeight: 500, whiteSpace: "nowrap" }}>
+                      <td
+                        className="host-cell-name"
+                        style={{ fontWeight: 500, whiteSpace: "nowrap" }}
+                      >
                         {host.name}
                       </td>
-                      <td className="ink-soft" style={{ whiteSpace: "nowrap" }}>
+                      <td
+                        className="ink-soft host-cell-tier"
+                        style={{ whiteSpace: "nowrap" }}
+                      >
                         {host.delivery} · {host.tierLabel}
                       </td>
-                      <td>
+                      <td className="host-cell-cmd">
                         <code className="mono-studio">{host.installCmd}</code>
                       </td>
-                      <td className="ink-soft">{host.notes}</td>
-                      <td className="num-col">
+                      <td className="ink-soft host-cell-notes">{host.notes}</td>
+                      <td className="num-col host-cell-action">
                         <CopyCommand
                           variant="inline"
                           command={host.installCmd}

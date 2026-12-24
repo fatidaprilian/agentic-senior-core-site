@@ -57,7 +57,7 @@ export const HOOK_STAGES: readonly HookStage[] = [
     index: "02",
     stageLabel: "Post-Edit",
     title: "Right after an edit",
-    summary: `Inspects newly written diff lines against ${POST_EDIT_CHECK_COUNT} code-hygiene, layout, and accessibility checks plus ${SECURITY_PATTERN_COUNT} security patterns for SQL injection, XSS, command injection, swallowed errors, weakened tests, and duplicated blocks.`,
+    summary: `Inspects newly written diff lines against ${POST_EDIT_CHECK_COUNT} code-hygiene, layout, and accessibility checks, advisory microcopy checks, plus ${SECURITY_PATTERN_COUNT} security patterns for SQL injection, XSS, command injection, swallowed errors, weakened tests, and duplicated blocks.`,
     payload:
       "+ const sql = `SELECT * FROM users WHERE email = '${req.body.email}'`;\n+ try { db.run(sql); } catch (_err) { /* silent swallow */ }",
     hosts: "Antigravity · Claude Code · Codex CLI · Cursor",
@@ -68,10 +68,10 @@ export const HOOK_STAGES: readonly HookStage[] = [
     stageLabel: "Completion",
     title: "Before a turn finishes",
     summary:
-      "Holds turn completion if modified source files lack a fresh passing test or build run afterward, or when unrequested sensitive files such as lockfiles, CI workflows, or environment files drift.",
+      "Holds turn completion if modified source files lack a fresh passing test or build run afterward, runs UI copy checks, guards unrequested sensitive files from Scope Drift, and supports event-gated reflection.",
     payload:
       "Edited: src/auth.ts, .github/workflows/ci.yml\nCheck:  Run tests or build after the final edit before finishing.",
-    hosts: "Antigravity · CLI Verification",
+    hosts: "Antigravity · Claude Code · Codex CLI · Cursor",
   },
   {
     id: "context-git",
@@ -102,7 +102,7 @@ export const PLATFORM_PILLARS: readonly PlatformPillar[] = [
     index: "03",
     title: "Evidence-backed tuning",
     summary:
-      "Advisory rules that are consistently overridden settle down automatically per project, while core security boundaries remain enforced at all times.",
+      "Provisional project preferences stay undo-first with automatic expiry, while consistently ignored advisory rules quiet down to passive shadow mode without relaxing security.",
   },
 ];
 
