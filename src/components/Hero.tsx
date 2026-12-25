@@ -79,6 +79,10 @@ export default function Hero() {
           <img
             src="/banner.jpg"
             alt="Agentic Senior Core studio banner"
+            width={1280}
+            height={640}
+            fetchPriority="high"
+            decoding="async"
             className="hero-banner-img"
           />
         </div>

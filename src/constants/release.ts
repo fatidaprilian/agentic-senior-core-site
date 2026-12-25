@@ -1,7 +1,8 @@
 export const PACKAGE_NAME = "@ryuenn3123/agentic-senior-core";
-export const FALLBACK_VERSION = "v6.33.0";
-export const FALLBACK_SHORT_VERSION = "v6.33";
-export const CANONICAL_RULE_LINES = 70;
+export const FALLBACK_VERSION = "v6.34.0";
+export const FALLBACK_SHORT_VERSION = "v6.34";
+export const CANONICAL_RULE_LINES = 71;
+export const SITE_URL = "https://agenticsenior.vercel.app";
 export const POST_EDIT_CHECK_COUNT = 46;
 export const SECURITY_PATTERN_COUNT = 19;
 export const INSTALL_COMMAND =

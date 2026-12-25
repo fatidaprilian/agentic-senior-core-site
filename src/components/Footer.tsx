@@ -2,7 +2,7 @@ import { DualDiagonalArrow } from "./StudioIcons";
 import { GITHUB_REPO_URL, NPM_PACKAGE_URL } from "../constants/release";
 
 export default function Footer({ version }: { version: string }) {
-  const year = new Date().getFullYear();
+  const year = new Date().getUTCFullYear();
 
   return (
     <footer className="studio-footer" aria-label="Footer">

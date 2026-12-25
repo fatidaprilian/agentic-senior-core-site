@@ -318,7 +318,7 @@ export const INSTALL_PRESETS: readonly InstallPreset[] = [
       {
         number: "03",
         title: "Keep installed hosts synced later",
-        body: "Run asc update anytime to pull the latest release and re-sync only already-configured global and local targets.",
+        body: "Run asc update anytime to pull the latest release, re-sync only already-configured targets, and prune obsolete asc-* skill folders without touching custom skills.",
         command: "asc update",
       },
       {

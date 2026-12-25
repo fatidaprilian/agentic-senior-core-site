@@ -61,13 +61,17 @@ test("host catalog SSOT counts and CLI flags stay consistent", () => {
 
 test("skills catalog SSOT counts stay consistent", () => {
   assert.equal(TOTAL_SKILL_COUNT, SKILLS_CATALOG.length);
-  assert.equal(TOTAL_SKILL_COUNT, 9);
+  assert.equal(TOTAL_SKILL_COUNT, 10);
   assert.equal(DEFAULT_SKILL_COUNT, 7);
-  assert.equal(OPT_IN_SKILL_COUNT, 2);
+  assert.equal(OPT_IN_SKILL_COUNT, 3);
   assert.equal(DEFAULT_SKILL_COUNT + OPT_IN_SKILL_COUNT, TOTAL_SKILL_COUNT);
   assert.deepEqual(
     SKILLS_CATALOG.filter((skill) => skill.optIn).map((skill) => skill.command),
-    ["/asc-pentest", "/asc-qa"],
+    ["/asc-qa", "/asc-pentest", "/asc-seo"],
+  );
+  assert.deepEqual(
+    [...new Set(SKILLS_CATALOG.map((skill) => skill.category))],
+    ["Workflow (HOW)", "Domain (WHAT)", "Opt-In Audit", "Meta & Setup"],
   );
 });
 

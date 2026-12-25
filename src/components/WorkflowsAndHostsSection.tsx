@@ -86,10 +86,10 @@ export default function WorkflowsAndHostsSection() {
               <span className="ink-soft">loaded on demand.</span>
             </h2>
             <p className="lead-studio">
-              Core standards stay lean across every turn. {DEFAULT_SKILL_COUNT}{" "}
-              domain workflows activate automatically when relevant, plus{" "}
-              {OPT_IN_SKILL_COUNT} opt-in workflows invoked directly by slash
-              command.
+              Core standards stay lean across every turn. Workflow skills (HOW)
+              and Domain skills (WHAT) compose together: {DEFAULT_SKILL_COUNT}{" "}
+              active by default, plus {OPT_IN_SKILL_COUNT} opt-in audits invoked
+              explicitly by slash command.
             </p>
           </div>
 
@@ -180,7 +180,7 @@ export default function WorkflowsAndHostsSection() {
                 >
                   <div className="row-between">
                     <span className="mono-studio ink-accent">
-                      {activeSkill.domain}
+                      {activeSkill.category} · {activeSkill.domain}
                     </span>
                     <span className="mono-studio ink-soft">
                       {activeSkill.optIn
