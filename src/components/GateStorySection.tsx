@@ -10,8 +10,7 @@ export default function GateStorySection() {
       <div className="studio-container">
         <div className="section-header-block">
           <h2 className="heading-studio">
-            Rules guide the session.{" "}
-            <span className="ink-soft">Hooks enforce the floor.</span>
+            How runtime hooks check every step
           </h2>
           <p className="lead-studio">
             Prompt instructions fade over long threads. Runtime hooks verify
@@ -49,7 +48,7 @@ export default function GateStorySection() {
         </ol>
 
         <div className="section-subblock stack-md">
-          <h3 className="heading-sub">Built to stay out of your way.</h3>
+          <h3 className="heading-sub">Low overhead by design</h3>
           <div className="pillar-strip">
             {PLATFORM_PILLARS.map((pillar) => (
               <div key={pillar.index} className="pillar-cell">

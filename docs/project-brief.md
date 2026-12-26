@@ -1,22 +1,24 @@
-# Project Brief: Agentic-Senior-Core Site
+# Project Brief: Agentic Senior Core Site
 
 ## Scope And Objective
 
-This project implements the public landing page for **Agentic-Senior-Core**, the npm package at `E:\Project\Agentic-Senior-Core` (`v6.28.2`).
+This repository implements the public landing page for **Agentic Senior Core** (`@ryuenn3123/agentic-senior-core`, fallback version `v6.34.0`).
 
-The site should:
+The site covers:
 
-1. Explain the v6.28.2 product surface immediately above the fold: runtime guardrails for AI coding agents across Claude Code, Google Antigravity, OpenAI Codex CLI, Cursor, OpenCode, and 18+ editors, backed by 65-line canonical core rules (`~1.5k tokens`), 8 domain skills (`7 default + 1 opt-in /asc-pentest`), 46 post-edit slop/OWASP checks, and zero-footprint out-of-repo configuration (`asc profile --scan`, `asc insights`, `asc learn`).
-2. Demonstrate concrete enforcement moments (`01 Before Run`, `02 After Edit`, `03 Before Stop`), the 6-step Decision Ladder, interactive 4-stage hook simulator, 4-tier host portability matrix, and indicative benchmarks with methodology caveats.
-3. Provide host-tailored setup commands (`All Hosts`, `Claude Code`, `Antigravity`, `Codex CLI`, `Cursor`, `OpenCode`) paired with authentic CLI output samples (`asc status`, `asc doctor`, `asc insights`, `asc profile`, `ascx`).
-4. Link directly to the source repository manuals (`INSTALLATION.md`, `architecture.md`, `CONFIGURATION.md`, `agent-portability.md`, `benchmarks/RESULTS.md`, `GROUNDING.md`).
+1. Above-the-fold overview with global install command, primary CTA, four measured highlights, and the studio banner.
+2. Paired benchmark results (`Long-Session Context`, `Core Coding Tasks`, `Safety, UI & Reliability`) with methodology caveats and links to `benchmarks/RESULTS.md`.
+3. Four runtime hook stages (`Pre-Tool`, `Post-Edit`, `Completion`, `Context & Git`), `46` post-edit checks, `19` security patterns, and three platform pillars.
+4. Interactive `Without ASC` / `With ASC` code comparison and the six-step decision ladder.
+5. On-demand catalog of `10` skills (`7` default + `3` opt-in: `/asc-qa`, `/asc-pentest`, `/asc-seo`), `71`-line core rules, and a filterable matrix of `20` supported editors and CLIs.
+6. Editor-tailored setup and uninstall steppers (`All Editors`, `Antigravity`, `Claude Code`, `Codex CLI`, `Cursor`, `OpenCode`) with single-command updates (`asc update`).
 
 ## Target Audience
 
-Developers and engineering teams who use AI coding agents across terminal CLIs and IDEs and want deterministic runtime enforcement without polluting repository roots.
+Developers and engineering teams using AI coding agents across CLIs and IDEs who want runtime guardrails without adding config files to shared repositories.
 
 ## Technical Parameters
 
 - Stack: React 19, TypeScript 6, Vite 8, Motion (`LazyMotion` + `domMax`), Lenis smooth scroll, Lucide React.
-- Design system: Atelier Editorial / UI Design Studio aesthetic with warm archival paper light mode default (`#f5f3ef` / `#fdfcfa`), deep charcoal dark mode (`#111110`), `Instrument Serif` + `Plus Jakarta Sans` + `IBM Plex Mono`, hairline borders (`2px` radius), and zero AI-slop telemetry boxes.
-- Verification & accessibility: `node:test` unit suite for pure release and host-filter helpers, WCAG 2.2 AA contrast, WAI-ARIA APG keyboard navigation (`ArrowLeft`/`ArrowRight`/`Home`/`End`) in `UnderlineTabs`, `min-h-dvh`, `overflow-x: clip`, `44px` minimum touch targets, and `prefers-reduced-motion` support.
+- Styling: Light archival paper palette (`#f7f7f5` / `#ffffff` / `#eeeeeb`) paired with dark charcoal (`#121214`) bands, crimson accent (`#be123c` / `#fb6f84`), `Space Grotesk` + `Plus Jakarta Sans` + `IBM Plex Mono`, hairline borders, and zero fabricated telemetry chrome.
+- Quality & rendering: Static HTML prerendering (`scripts/prerender.mjs`), `node --test` SSOT and unit tests, WCAG 2.2 AA contrast, keyboard-navigable tabs, `min-h-dvh`, `overflow-x: clip`, `44px` minimum touch targets, and `prefers-reduced-motion` support.

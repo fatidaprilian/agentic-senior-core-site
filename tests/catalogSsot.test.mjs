@@ -71,7 +71,7 @@ test("skills catalog SSOT counts stay consistent", () => {
   );
   assert.deepEqual(
     [...new Set(SKILLS_CATALOG.map((skill) => skill.category))],
-    ["Workflow (HOW)", "Domain (WHAT)", "Opt-In Audit", "Meta & Setup"],
+    ["Workflow", "Domain", "Opt-In Audit", "Meta & Setup"],
   );
 });
 

@@ -2,42 +2,42 @@
 
 ## 1. NPM Version Fetch
 
-The site displays the latest published package version from the public NPM registry via a single shared `useNpmVersion` hook in `App.tsx`, delegating parsing to `src/utils/releaseHelpers.ts`.
+The site fetches the latest published package version once via `useNpmVersion` in `src/App.tsx`, delegating validation and formatting to `src/utils/releaseHelpers.ts`.
 
 - Endpoint URL: `https://registry.npmjs.org/@ryuenn3123/agentic-senior-core/latest`
-- Method: `GET` (5-second `AbortController` timeout + strict runtime semver validation)
+- Method: `GET` (5-second `AbortController` timeout + strict semver validation)
 - Expected response:
 
 ```json
 {
   "name": "@ryuenn3123/agentic-senior-core",
-  "version": "6.28.2"
+  "version": "6.34.0"
 }
 ```
 
-- Fallback: if the request fails, times out, or returns an invalid payload, display the compiled fallback version `v6.28.2` (`v6.28` short badge in Navbar, Installation, and Footer).
-- UX rule: rendering must not block while the version loads.
+- Fallback: if the request fails, times out, or returns an invalid payload, display `FALLBACK_VERSION` (`v6.34.0`, short `v6.34`) from `src/constants/release.ts`.
+- UX rule: initial render never blocks on the version fetch.
 
-## 2. Theme Token API
+## 2. CSS Design Tokens (`src/styles/tokens.css`)
 
-The site uses CSS custom properties on `:root` and `html.dark`. Warm archival paper light mode is default; dark mode is opt-in through `ThemeToggle`.
+Light mode is the sole root color scheme; dark sections use inverted `.band-void` surfaces with explicit ink overrides.
 
-| Variable | Light mode | Dark mode | Purpose |
-|---|---:|---:|---|
-| `--bg-base` | `#f5f3ef` | `#111110` | Page background |
-| `--bg-surface` | `#fdfcfa` | `#181715` | Studio surface panels |
-| `--bg-muted` | `#eae6df` | `#22211e` | Table headers and secondary fills |
-| `--text-primary` | `#141311` | `#f4f1eb` | Main ink |
-| `--text-muted` | `#57534e` | `#a8a29e` | Secondary ink |
-| `--border-strong` | `#141311` | `rgba(244, 241, 235, 0.3)` | Primary hairline controls |
-| `--border-soft` | `rgba(20, 19, 17, 0.14)` | `rgba(244, 241, 235, 0.12)` | Section and cell dividers |
-| `--accent` | `#c83e1b` | `#eb5e38` | Editorial italic accent and primary hover |
-| `--accent-live` | `#1f6e43` | `#52c482` | Verified status and passing checks |
-| `--accent-violet` | `#4f46a8` | `#b4a8f8` | Shadow/filter secondary indicator |
-| `--surface-terminal` | `#181715` | `#0c0b0a` | Code diff and CLI workbench background |
+| Variable | Value | Purpose |
+|---|---:|---|
+| `--st-paper` | `#f7f7f5` | Primary page background (Hero, Skills, Footer) |
+| `--st-white` | `#ffffff` | Alternating section and panel surface |
+| `--st-gallery` | `#eeeeeb` | Comparison band and light table header fill |
+| `--st-void` | `#121214` | Dark band, code workbench, and prompt well background |
+| `--st-void-elevated` | `#1b1b1f` | Dark table header and workbench chrome |
+| `--st-ink` | `#121214` | Primary text on light bands |
+| `--st-ink-soft` | `#4a4a50` | Secondary text on light bands |
+| `--st-ink-on-void` | `#f7f7f5` | Primary text on dark bands |
+| `--st-ink-void-muted` | `#b4b4bc` | Secondary text on dark bands |
+| `--st-accent` | `#be123c` | Accent ink, active underlines, and focus ring (light) |
+| `--st-accent-on-void` | `#fb6f84` | Accent ink, highlights, and focus ring (dark) |
 
-## 3. Responsive Recomposition
+## 3. Responsive Breakpoints (`src/index.css`)
 
-- Mobile `<= 768px`: single-column grids (`minmax(0, 1fr)`), mobile drawer navigation with `Escape` handling, wrapped command strips, and `overflow-x-auto` table containment.
-- Tablet `<= 1024px`: 12-column grid collapses cleanly to `minmax(0, 1fr)` and sticky inspector unpins.
-- Desktop `> 1024px`: 12-column editorial grid with `LazyMotion` (`domMax` async chunk) and Lenis smooth scroll (`prefers-reduced-motion` aware).
+- `<= 1024px`: 12-column grids collapse to a single column, sticky preview unpins, stat strip switches to 2 columns, and checkpoint/pillar grids stack.
+- `<= 900px`: desktop navigation bar collapses into the accessible mobile menu drawer (`Escape` and outside-click dismissal).
+- `<= 700px`: hero display size scales down, stat strip and decision ladder rows stack to 1 column, and the editor matrix table reflows into compact labeled rows without horizontal clipping.

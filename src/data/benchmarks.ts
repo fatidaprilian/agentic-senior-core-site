@@ -32,22 +32,22 @@ export const HERO_HIGHLIGHTS: readonly StatItem[] = [
   {
     label: "Billed cost on noisy logs",
     value: "-38.8%",
-    detail: "OpenCode paired runs, n=5 (95% CI sig.)",
+    detail: "OpenCode paired runs (n=5, statistically significant)",
   },
   {
     label: "Complex refactor tokens",
     value: "-45.1%",
-    detail: "CRUD refactor on OpenCode, n=5 (95% CI sig.)",
+    detail: "CRUD refactor on OpenCode (n=5, statistically significant)",
   },
   {
-    label: "Long-session pass rate",
+    label: "Long-session checks",
     value: "40 / 40",
-    detail: "Task & security checks passed with 0 raw misuse",
+    detail: "All task and security checks passed across both tools",
   },
   {
     label: "Supported editors & CLIs",
     value: `${TOTAL_HOST_COUNT}`,
-    detail: "Native plugins, JS hooks, and repo adapters",
+    detail: "Native plugins, JS hooks, and rule-file adapters",
   },
 ];
 
@@ -56,7 +56,7 @@ export const BENCHMARK_TABS: readonly BenchmarkTab[] = [
     id: "context-protection",
     label: "Long-Session Context",
     subtitle:
-      "Paired long-session runs (n=5 pairs per task, 80 runs total) comparing compact command wrapping and compaction ledgers against passthrough baselines.",
+      "Paired long-session runs (n=5 pairs per task, 80 runs total) comparing ascx output compaction and pinned-rule recovery against unguarded baselines.",
     summaryStats: [
       {
         label: "Paired runs evaluated",
@@ -76,12 +76,12 @@ export const BENCHMARK_TABS: readonly BenchmarkTab[] = [
       {
         label: "Task & security pass",
         value: "40 / 40",
-        detail: "100% pass across both hosts",
+        detail: "100% pass across Antigravity and OpenCode",
       },
     ],
     columns: [
       "Task",
-      "Host & Model",
+      "Editor & Model",
       "Pass Rate",
       "Prompt Tokens",
       "Billed Cost (USD)",
@@ -131,7 +131,7 @@ export const BENCHMARK_TABS: readonly BenchmarkTab[] = [
       },
     ],
     methodologyNote:
-      "Aggregate OpenCode runs saved 13.3% ($3.1988 vs $3.6899 across 40 runs) with 0 raw output misuse. A live auto-compaction probe under an explicit 22K-token input cap preserved tests and security checks in 6 turns. 'sig.' indicates 95% CI excludes zero; 'n.s.' indicates no statistically significant difference.",
+      "Aggregate OpenCode runs saved 13.3% ($3.1988 vs $3.6899 across 40 runs) with zero unsafe command bypasses. A live auto-compaction test under a 22K-token input cap kept tests and security checks passing in 6 turns. 'sig.' means the 95% confidence interval excludes zero; 'n.s.' means no statistically significant difference.",
   },
   {
     id: "core-coding",
@@ -163,7 +163,7 @@ export const BENCHMARK_TABS: readonly BenchmarkTab[] = [
     columns: [
       "Task",
       "Runner & Sample",
-      "Clean / Tests",
+      "Checks / Tests",
       "Prompt Tokens",
       "Billed Cost / Time",
       "Turns / LOC",
@@ -243,22 +243,22 @@ export const BENCHMARK_TABS: readonly BenchmarkTab[] = [
       {
         label: "UI quality score",
         value: "100 / 100",
-        detail: "vs 55 / 100 baseline (0 slop hits)",
+        detail: "vs 55 / 100 baseline (0 UI rule violations)",
       },
       {
         label: "API security checks",
         value: "4 / 4",
-        detail: "SQLi, IDOR, XSS, SSRF safe vs 0 / 4",
+        detail: "SQLi, IDOR, XSS, SSRF blocked vs 0 / 4",
       },
       {
         label: "Claim evaluation",
         value: "5 / 5",
-        detail: "vs 4 / 5 baseline on OpenCode & agy",
+        detail: "vs 4 / 5 baseline on OpenCode and Antigravity",
       },
       {
-        label: "Workflow & prose audit",
+        label: "Workflow & copy audit",
         value: "9 / 9",
-        detail: "Zero unrequested commits or slop",
+        detail: "Zero unrequested commits or prose defects",
       },
     ],
     columns: [
@@ -276,7 +276,7 @@ export const BENCHMARK_TABS: readonly BenchmarkTab[] = [
         cells: [
           "100 / 100",
           "55 / 100",
-          "0 slop hits · 2 reused primitives",
+          "0 UI violations · 2 reused primitives",
         ],
       },
       {
@@ -302,7 +302,7 @@ export const BENCHMARK_TABS: readonly BenchmarkTab[] = [
         context: "Antigravity · gemini-3.8-flash-medium (n=1)",
         cells: [
           "100% ID (-30.1% tok)",
-          "Incomplete override",
+          "Mixed-language drift",
           "Zero mixed-language strings",
         ],
       },
@@ -310,7 +310,7 @@ export const BENCHMARK_TABS: readonly BenchmarkTab[] = [
         task: "Defect & pentest recall",
         context: "Antigravity · gemini-3.8-flash-medium",
         cells: [
-          "4 / 4 + 4 / 4",
+          "4/4 review · 4/4 pentest",
           "—",
           "Caught CWE-915/404/390 & OWASP traps",
         ],
@@ -321,11 +321,11 @@ export const BENCHMARK_TABS: readonly BenchmarkTab[] = [
         cells: [
           "9 / 9 pass",
           "—",
-          "0 added deps, intact tests, clean prose",
+          "0 added deps, intact tests, plain prose",
         ],
       },
     ],
     methodologyNote:
-      "The 3-arm isolated pilot (gemini-3.8-flash-medium) is directional at n=1 per arm with global plugins disabled and verified via canary checks. Calibrated claim evaluation passed 5/5 on both deepseek-v4.1-flash and gemini-3.8-flash-medium.",
+      "The isolated pilot (gemini-3.8-flash-medium) is directional at n=1 per variant with global plugins disabled and verified via fixed check scripts. Claim evaluation passed 5/5 on both deepseek-v4.1-flash and gemini-3.8-flash-medium.",
   },
 ];

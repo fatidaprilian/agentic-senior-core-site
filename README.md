@@ -1,73 +1,37 @@
-# React + TypeScript + Vite
+# Agentic Senior Core Site
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Static-prerendered landing page for [`@ryuenn3123/agentic-senior-core`](https://www.npmjs.com/package/@ryuenn3123/agentic-senior-core) (compiled fallback `v6.34.0`).
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19 + TypeScript 6 + Vite 8
+- Motion (`LazyMotion` + `domMax` strict mode) and Lenis smooth scroll
+- Lucide React icons
+- Node built-in test runner (`node --test`)
+- Build-time HTML prerendering via `scripts/prerender.mjs`
 
-## React Compiler
+## Commands
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run dev      # Start Vite dev server
+npm run test     # Run catalog, benchmark, filter, release, and SEO SSOT tests
+npm run lint     # Run ESLint across the repository
+npm run build    # Type-check, bundle, and prerender dist/index.html
+npm run preview  # Serve the production build locally
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Project Layout
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```text
+index.html                  Metadata, Open Graph tags, and JSON-LD schema
+public/                     logo.png, banner.jpg, robots.txt, sitemap.xml
+scripts/prerender.mjs       Injects SSR markup into dist/index.html during build
+src/constants/release.ts    Package constants, fallback version, and check counts
+src/data/                   Benchmark rows, hook stages, skills catalog, editor matrix
+src/components/             Page sections, navbar, footer, copy control, icons
+src/hooks/                  Active section tracking, NPM version fetch, smooth scroll
+src/styles/                 CSS tokens (tokens.css) and transitions (motion.css)
+src/utils/                  Pure hostFilter and releaseHelpers functions
+tests/                      SSOT and unit tests (.test.mjs)
+docs/                       Project brief, ADR, flow overview, and API/token contract
 ```

@@ -1,6 +1,7 @@
 import { useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import CopyCommand from "./CopyCommand";
+import { CANONICAL_RULE_LINES } from "../constants/release";
 import {
   ADAPTER_HOST_COUNT,
   HOST_MATRIX,
@@ -76,20 +77,17 @@ export default function WorkflowsAndHostsSection() {
     <section
       id="workflows"
       className="band-paper band-pad"
-      aria-label="Workflows and Supported Editors"
+      aria-label="Skills and Supported Editors"
     >
       <div className="studio-container stack-lg">
         <div className="stack-md">
           <div className="section-header-block">
-            <h2 className="heading-studio">
-              Focused workflows,{" "}
-              <span className="ink-soft">loaded on demand.</span>
-            </h2>
+            <h2 className="heading-studio">On-demand skills by task</h2>
             <p className="lead-studio">
-              Core standards stay lean across every turn. Workflow skills (HOW)
-              and Domain skills (WHAT) compose together: {DEFAULT_SKILL_COUNT}{" "}
-              active by default, plus {OPT_IN_SKILL_COUNT} opt-in audits invoked
-              explicitly by slash command.
+              Core rules stay compact ({CANONICAL_RULE_LINES} lines) on every
+              turn. Workflow and domain skills compose together:{" "}
+              {DEFAULT_SKILL_COUNT} active by default, plus {OPT_IN_SKILL_COUNT}{" "}
+              opt-in audits triggered by slash command.
             </p>
           </div>
 
@@ -98,7 +96,7 @@ export default function WorkflowsAndHostsSection() {
               className="col-5 workflow-roster"
               role="tablist"
               aria-orientation="vertical"
-              aria-label="Domain workflows"
+              aria-label="Skill catalog"
             >
               {SKILLS_CATALOG.map((skill, index) => {
                 const isSelected = skill.command === activeSkill.command;
@@ -219,12 +217,11 @@ export default function WorkflowsAndHostsSection() {
 
         <div className="section-subblock stack-md">
           <div className="section-header-block">
-            <h3 className="heading-sub">
-              Works across the editors you already use.
-            </h3>
+            <h3 className="heading-sub">Supported editors and CLIs</h3>
             <p className="body-studio">
-              Native runtime hooks where editors support them, paired with clean
-              adapters and Git fallbacks across {TOTAL_HOST_COUNT} tools.
+              Native runtime hooks where editors support them, paired with
+              rule-file adapters and Git fallbacks across {TOTAL_HOST_COUNT}{" "}
+              editors.
             </p>
           </div>
 

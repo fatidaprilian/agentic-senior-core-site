@@ -68,8 +68,7 @@ export default function CodeCraftSection() {
         <div className="row-between" style={{ alignItems: "flex-end" }}>
           <div className="section-header-block">
             <h2 className="heading-studio">
-              Same prompt.{" "}
-              <span className="ink-soft">Different standard.</span>
+              What changes in generated code
             </h2>
             <p className="lead-studio">
               Compare an unguarded agent endpoint against the code produced when
@@ -182,10 +181,10 @@ export default function CodeCraftSection() {
 
         <div className="section-subblock stack-md">
           <div className="section-header-block">
-            <h3 className="heading-sub">Think before writing code.</h3>
+            <h3 className="heading-sub">The six-step decision ladder</h3>
             <p className="body-studio">
-              Every session walks a six-step decision ladder so agents reuse
-              what exists before adding new files or dependencies.
+              Every session follows six checks so agents reuse existing code
+              before adding files or packages.
             </p>
           </div>
 

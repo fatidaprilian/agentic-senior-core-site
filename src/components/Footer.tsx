@@ -36,7 +36,7 @@ export default function Footer({ version }: { version: string }) {
               Code Standard
             </a>
             <a className="footer-link" href="#workflows">
-              Workflows
+              Skills
             </a>
             <a className="footer-link" href="#install">
               Install

@@ -48,8 +48,8 @@ export default function BenchmarksSection() {
           </h2>
           <p className="lead-void">
             Paired runs across long debugging threads, core refactoring, and
-            adversarial safety checks show lower token waste and higher test
-            reliability without relaxing security.
+            adversarial safety checks measure token spend, pass rates, and
+            security outcomes.
           </p>
         </div>
 

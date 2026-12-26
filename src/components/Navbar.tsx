@@ -18,7 +18,7 @@ const NAV_LINKS = [
   { id: "benchmarks", href: "#benchmarks", label: "Benchmarks" },
   { id: "guards", href: "#guards", label: "How It Works" },
   { id: "compare", href: "#compare", label: "Code Standard" },
-  { id: "workflows", href: "#workflows", label: "Workflows" },
+  { id: "workflows", href: "#workflows", label: "Skills" },
   { id: "install", href: "#install", label: "Install" },
 ] as const;
 

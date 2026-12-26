@@ -62,7 +62,7 @@ export default function CopyCommand({
     copyState === "copied"
       ? "Copied"
       : copyState === "error"
-        ? "Failed"
+        ? "Copy manually"
         : "Copy";
 
   if (variant === "inline") {

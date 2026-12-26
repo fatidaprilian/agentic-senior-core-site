@@ -1,22 +1,19 @@
-# Architecture Decision Record: v6.28.2 Atelier Editorial & LazyMotion Architecture
+# Architecture Decision Record: v6.34.0 Static Studio Site
 
 ## Context
 
-The source project at `E:\Project\Agentic-Senior-Core` reached v6.28.2 with 3-bucket evidence insights (`overrideRate`, `fixRate`, `ignoreRate`), passive `SHADOW` tracking, Host-LLM Scout payloads (`asc insights --scout-payload`, `asc learn candidates/approve`), weekly `evidence-rollup.json` summaries, AI-agent bot and `.mailmap` author filtering, and headless `asc preview` hardening.
+The landing page targets `@ryuenn3123/agentic-senior-core` `v6.34.0`, which ships `71`-line canonical core rules, `10` skills (`7` default + `3` opt-in: `/asc-qa`, `/asc-pentest`, `/asc-seo`), `46` post-edit checks, `19` security patterns, and support across `20` editors and CLIs.
 
-Previously, the landing page used a v6.27.1 neo-brutalist static sheet, then a dark system-telemetry prototype with a 1.28 MB unoptimized `public/logo.png`, eager `motion` bundle imports, and duplicated tablist markup across 7 components.
+## Decisions
 
-## Decision
-
-Adopt a cohesive **Atelier Editorial / UI Design Studio** architecture synced to v6.28.2:
-
-1. **Clarity-First Hero & Consolidated IA:** Lead with AI coding agents and major hosts (`Claude Code`, `Antigravity`, `Codex`, `Cursor`, `OpenCode`) above the fold alongside an interactive 3-moment Runtime Enforcement Specimen (`01 Before Run`, `02 After Edit`, `03 Before Stop`) and integrated `<TelemetryStrip />`. Consolidate navigation to 6 landmarks (`Code`, `Hooks`, `Skills`, `Hosts`, `Install`, `Docs`) and embed `<TerminalDemo />` inside `#install`.
-2. **Performance & Bundle Hygiene:** Compress `public/logo.png` to `64x64` (`~9.3 KB`), remove unused Vite starter assets, and migrate `App.tsx` to `<LazyMotion features={loadMotionFeatures} strict>` with `m.*` components.
-3. **Reusable Primitives & Pure Unit Tests:** Extract `UnderlineTabs.tsx` with full WAI-ARIA APG keyboard support (`ArrowLeft`, `ArrowRight`, `Home`, `End`) and extract pure `src/utils/releaseHelpers.ts` and `src/utils/hostFilter.ts` tested via `node --test ./tests/*.test.mjs`.
-4. **Warm Archival Light Default + Dark Mode Parity:** Default to warm archival paper (`#f5f3ef`) with optional dark mode (`#111110`), single neutral warm-stone scale, `Instrument Serif` + `Plus Jakarta Sans` + `IBM Plex Mono`, and `scroll-padding-top: 84px`.
+1. **Single-Source-of-Truth Data Modules:** Keep version constants and check counts in `src/constants/release.ts`, benchmark rows in `src/data/benchmarks.ts`, hook stages and code comparisons in `src/data/hooks.ts`, skill catalog entries in `src/data/skills.ts`, and editor/install definitions in `src/data/hosts.ts`. Guard cross-file consistency via `tests/*.test.mjs`.
+2. **Modular Section Components:** Compose the page from focused components (`Navbar`, `Hero`, `BenchmarksSection`, `GateStorySection`, `CodeCraftSection`, `WorkflowsAndHostsSection`, `Installation`, `Footer`, `CopyCommand`, `StudioIcons`) with `LazyMotion` (`domMax`, `strict`) and `MotionConfig reducedMotion="user"`.
+3. **Static HTML Prerendering:** Render `src/entry-server.tsx` during `npm run build` via `scripts/prerender.mjs` so crawlers and slow connections receive complete semantic HTML inside `#root` immediately.
+4. **Restrained Editorial Light/Dark Banding:** Alternate light archival paper (`--st-paper`), white (`--st-white`), gallery (`--st-gallery`), and dark charcoal (`--st-void`) bands using `Space Grotesk`, `Plus Jakarta Sans`, and `IBM Plex Mono`, omitting dark-mode toggles, small-caps kickers, card soup, and simulated live telemetry.
+5. **Single-Language Plain Copy & Glossary Lock:** Lock UI copy to English with canonical terms (`editors`, `Skills`), concise descriptions free of internal subsystem jargon, and no adjacent copy echoing.
 
 ## Consequences
 
-- First-5-second comprehension improves without sacrificing design-studio craft.
-- Main bundle size and image payload drop sharply, while `LazyMotion strict` prevents accidental full-bundle `motion.*` imports.
-- Bottom-of-page scroll highlighting resolves accurately via explicit scroll-edge detection in `useActiveSection.ts`.
+- `npm test` catches drift in editor counts, skill counts, SEO metadata, JSON-LD version, and benchmark column parity.
+- Crawlers and screen readers receive prerendered landmarks with zero layout shift on initial load.
+- Changes to release counts or editor integrations require updating only one constant or data entry.

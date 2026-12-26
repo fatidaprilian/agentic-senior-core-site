@@ -50,8 +50,7 @@ export default function Installation() {
           <div className="col-5 stack-md">
             <div className="section-header-block">
               <h2 className="heading-studio">
-                Install once.{" "}
-                <span className="ink-soft">Keep your repo clean.</span>
+                Install globally without repo clutter
               </h2>
               <p className="lead-studio">{activePreset.summary}</p>
             </div>
@@ -59,7 +58,7 @@ export default function Installation() {
             <div
               className="underline-tabs"
               role="tablist"
-              aria-label="Choose target host setup"
+              aria-label="Choose editor setup"
             >
               {INSTALL_PRESETS.map((preset, index) => {
                 const isSelected = preset.id === activePreset.id;
@@ -101,13 +100,11 @@ export default function Installation() {
             </div>
 
             <div className="zero-footprint-box stack-sm">
-              <div className="heading-item">
-                Zero-footprint &amp; single-command updates
-              </div>
+              <div className="heading-item">Single-command updates</div>
               <p className="body-studio" style={{ fontSize: "0.92rem" }}>
-                Project profiles and caches stay outside team repositories
-                unless opted in. Updating globally automatically re-syncs only
-                your already-configured editors.
+                Running asc update pulls the latest release, refreshes only
+                editors you already configured, and prunes retired asc-* skill
+                folders without touching custom skills.
               </p>
             </div>
           </div>
@@ -155,11 +152,13 @@ export default function Installation() {
         <div className="section-subblock grid-12 grid-align-start">
           <div className="col-5 stack-md">
             <div className="section-header-block">
-              <h3 className="heading-sub">Clean removal, anytime.</h3>
+              <h3 className="heading-sub">
+                Uninstall without touching your config
+              </h3>
               <p className="body-studio">
-                Surgical uninstall removes only files and hooks created by ASC
-                while leaving your custom skills, sibling plugins, and unrelated
-                rules untouched.
+                Remove ASC files and hooks from your workspace or global setup
+                without affecting your custom skills, sibling plugins, or other
+                rules.
               </p>
             </div>
             <p className="body-studio" style={{ fontSize: "0.92rem" }}>
@@ -193,8 +192,8 @@ export default function Installation() {
 
         <div className="row-between install-docs-row">
           <p className="body-studio" style={{ maxWidth: "56ch" }}>
-            Need full benchmark logs, host capability notes, or rule citations?
-            Inspect the source documentation directly.
+            Raw benchmark logs, editor capability notes, and rule citations live
+            in the source repository.
           </p>
           <div className="row-inline" style={{ gap: "24px", flexWrap: "wrap" }}>
             <a
@@ -203,7 +202,7 @@ export default function Installation() {
               rel="noopener noreferrer"
               className="cta-secondary-link"
             >
-              <span>Benchmark Logs</span>
+              <span>Full Benchmark Report</span>
               <DualDiagonalArrow size={14} />
             </a>
             <a

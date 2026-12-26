@@ -2,6 +2,7 @@ import {
   GITHUB_REPO_SLUG,
   INSTALL_COMMAND,
   UNINSTALL_CLI_COMMAND,
+  UPDATE_COMMAND,
 } from "../constants/release.ts";
 
 export type HostTier = 1 | 2 | 3 | 4;
@@ -45,7 +46,7 @@ export const HOST_MATRIX: readonly HostEntry[] = [
     stop: true,
     installCmd: "asc global --antigravity",
     notes:
-      "App, IDE, and CLI with Stop verification, Scope Drift checks, audit watermarks, and post-compaction recovery.",
+      "App, IDE, and CLI with completion checks, sensitive-file guards, and post-compaction recovery.",
   },
   {
     name: "Claude Code",
@@ -58,7 +59,7 @@ export const HOST_MATRIX: readonly HostEntry[] = [
     stop: true,
     installCmd: `claude plugin marketplace add ${GITHUB_REPO_SLUG}`,
     notes:
-      "Marketplace plugin with SubagentStart, Stop verification, auto-wrapped output, and PreCompact recovery.",
+      "Marketplace plugin with subagent hooks, completion checks, output wrapping, and compaction recovery.",
   },
   {
     name: "OpenAI Codex CLI",
@@ -71,7 +72,7 @@ export const HOST_MATRIX: readonly HostEntry[] = [
     stop: true,
     installCmd: `codex plugin marketplace add ${GITHUB_REPO_SLUG}`,
     notes:
-      "Supports apply_patch, Stop verification, context protection, and Windows shell checks with SHA-256 trust.",
+      "Supports apply_patch, completion checks, output wrapping, and Windows shell verification.",
   },
   {
     name: "Cursor",
@@ -84,7 +85,7 @@ export const HOST_MATRIX: readonly HostEntry[] = [
     stop: true,
     installCmd: "asc adapter --cursor",
     notes:
-      "Always-applied rules paired with Cursor Agent Hooks, shell protection, and Stop verification.",
+      "Always-applied rules paired with Cursor Agent Hooks, shell guards, and completion checks.",
   },
   {
     name: "GitHub Copilot CLI",
@@ -109,7 +110,7 @@ export const HOST_MATRIX: readonly HostEntry[] = [
     stop: false,
     installCmd: "asc global --opencode",
     notes:
-      "JS plugin with permission guards, compaction recovery, audit watermarks, and automatic noisy-rule tuning.",
+      "JS plugin with permission guards, compaction recovery, and automatic noisy-rule silencing.",
   },
   {
     name: "Kilo Code",
@@ -299,9 +300,9 @@ export const ADDITIONAL_HOST_COUNT = TOTAL_HOST_COUNT - NATIVE_HOOK_HOST_COUNT;
 export const INSTALL_PRESETS: readonly InstallPreset[] = [
   {
     id: "all",
-    label: "All Hosts",
+    label: "All Editors",
     summary:
-      "Install globally once, configure detected global hosts with zero project clutter, and keep every installed target refreshed with asc update.",
+      "Install the CLI once, wire detected global editors with zero repo files, and verify hooks with a dry run.",
     steps: [
       {
         number: "01",
@@ -311,20 +312,20 @@ export const INSTALL_PRESETS: readonly InstallPreset[] = [
       },
       {
         number: "02",
-        title: "Configure detected global hosts",
-        body: "Writes global rules, workflows, and hooks with zero repo files. Append --with-git-hook for the global pre-commit gate.",
+        title: "Configure detected global editors",
+        body: "Writes global rules, skills, and hooks with zero repo files. Append --with-git-hook for the global pre-commit gate.",
         command: "asc global --all --with-git-hook",
       },
       {
         number: "03",
-        title: "Keep installed hosts synced later",
-        body: "Run asc update anytime to pull the latest release, re-sync only already-configured targets, and prune obsolete asc-* skill folders without touching custom skills.",
-        command: "asc update",
+        title: "Update configured editors",
+        body: "Pull the latest release and refresh existing global setups later.",
+        command: UPDATE_COMMAND,
       },
       {
         number: "04",
         title: "Verify setup and dry-run hooks",
-        body: "Run live hook dry-runs and confirm detected host setups.",
+        body: "Run live hook dry-runs and confirm detected editor setups.",
         command: "asc doctor && asc status",
       },
     ],
@@ -344,7 +345,7 @@ export const INSTALL_PRESETS: readonly InstallPreset[] = [
       {
         number: "02",
         title: "Wire global Antigravity plugin",
-        body: "Installs rules, workflows, and hooks globally without touching project roots.",
+        body: "Installs rules, skills, and hooks globally without touching project roots.",
         command: "asc global --antigravity",
       },
       {
@@ -370,7 +371,7 @@ export const INSTALL_PRESETS: readonly InstallPreset[] = [
       {
         number: "02",
         title: "Install the plugin bundle",
-        body: "Pull the canonical rules, workflows, and native hooks.",
+        body: "Pull the canonical rules, skills, and native hooks.",
         command:
           "claude plugin install agentic-senior-core@agentic-senior-core",
       },
@@ -382,7 +383,7 @@ export const INSTALL_PRESETS: readonly InstallPreset[] = [
       },
       {
         number: "04",
-        title: "Check host registration",
+        title: "Check editor registration",
         body: "Confirm active plugin registration and run hook checks.",
         command: "asc doctor",
       },
@@ -456,7 +457,7 @@ export const INSTALL_PRESETS: readonly InstallPreset[] = [
     id: "opencode",
     label: "OpenCode",
     summary:
-      "JS Plugin with permission guards, compaction recovery, host-tagged tracking, and automatic noisy-rule adaptation.",
+      "JS plugin with permission guards, compaction recovery, and automatic noisy-rule silencing.",
     steps: [
       {
         number: "01",
@@ -490,7 +491,7 @@ export const UNINSTALL_STEPS: readonly InstallStepItem[] = [
   {
     number: "02",
     title: "Remove workspace & global installs",
-    body: "Cleans only ASC-owned files while keeping your custom skills, sibling plugins, and non-ASC hooks intact. Target a single host with --global --antigravity.",
+    body: "Deletes only files and hook entries created by ASC. Target a single editor with --global --antigravity.",
     command: "asc uninstall --all",
   },
   {

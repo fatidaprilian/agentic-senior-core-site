@@ -3,6 +3,7 @@ import CopyCommand from "./CopyCommand";
 import { DualDiagonalArrow, HorizontalSwapArrow } from "./StudioIcons";
 import { INSTALL_COMMAND } from "../constants/release";
 import { HERO_HIGHLIGHTS } from "../data/benchmarks";
+import { TOTAL_HOST_COUNT } from "../data/hosts";
 
 export default function Hero() {
   const shouldReduceMotion = useReducedMotion() ?? false;
@@ -38,9 +39,9 @@ export default function Hero() {
         <div className="grid-12 hero-subrow">
           <div className="col-7">
             <p className="lead-studio">
-              Practical engineering standards and runtime hooks for Claude Code,
-              Google Antigravity, Codex CLI, Cursor, OpenCode, and your everyday
-              editors.
+              Engineering rules and runtime hooks for Claude Code, Google
+              Antigravity, Codex CLI, Cursor, OpenCode, and{" "}
+              {TOTAL_HOST_COUNT - 5} more editors.
             </p>
             <div className="hero-copy-wrap">
               <CopyCommand
@@ -78,7 +79,7 @@ export default function Hero() {
         <div className="hero-banner-frame">
           <img
             src="/banner.jpg"
-            alt="Agentic Senior Core studio banner"
+            alt="Agentic Senior Core banner illustrating blocked SECRET, empty catch {}, and git push cards beside the caption ASC — No slop anymore."
             width={1280}
             height={640}
             fetchPriority="high"
